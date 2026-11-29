@@ -1573,7 +1573,6 @@ def page_phx_fees() -> None:
         ("kaelric-appliance-solutions", "Service-call fee waived if you approve the repair; if you decline, you pay only the service-call fee. The site says you will know the fee before the appointment is confirmed.", "https://www.kappliancesolutions.com/"),
         ("jazz-appliance-repair", "A service charge applies for travel and diagnosis, and is waived if you go ahead with the complete repair (parts and labor). Free advice by phone first.", "https://jazzappliancerepair.com/home-appliance-repair/about-us/"),
         ("lux-appliance-care", "Charges a service-call fee, applied to the repair cost if you proceed.", "https://luxappliancecare.com/"),
-        ("elite-sub-zero-appliance-repair", "The service call includes diagnosis, and you get a complete quote before any repair work begins.", "https://www.subzerorepairtempe.com/"),
         ("hometech-appliance-repair", "Asks you to discuss the diagnosis charge, proposed repair, and warranty with the owner (Joe) before arranging service.", "https://hometechappliancerepair.com/"),
     ]
     no_number = [r for r in no_number if r[0] in by_slug]

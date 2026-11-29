@@ -9,5 +9,16 @@
     "phone": "4804331766",
     "removedDate": "2026-11-18",
     "reason": "Removed from site per their reply 'not interested', do not contact again"
+  },
+  {
+    "id": "elite-sub-zero-appliance-repair",
+    "slug": "elite-sub-zero-appliance-repair",
+    "name": "Elite Sub-Zero Appliance Repair",
+    "citySlug": "phoenix",
+    "website": "https://www.subzerorepairtempe.com/",
+    "email": null,
+    "phone": "6027800903",
+    "removedDate": "2026-11-29",
+    "reason": "Removed from site per owner decision after review flagged a likely lead-generation site (no address or owner, brand-city domain, round stats). Do not contact. Never re-add."
   }
 ]

@@ -394,34 +394,7 @@ listings = [
       src("https://jerrysaffordableappliancerepair.com/about-us/", "solely owned and operated, opened 2016, 30 years of experience, licensed and insured claim, free estimates")
     ]
   },
-  {
-    "id": "elite-sub-zero-appliance-repair",
-    "name": "Elite Sub-Zero Appliance Repair",
-    "slug": "elite-sub-zero-appliance-repair",
-    "citySlug": "phoenix",
-    "phone": "6027800903",
-    "phoneDisplay": "(602) 780-0903",
-    "website": "https://www.subzerorepairtempe.com/about/",
-    "email": None,
-    "address": {"street": None, "city": "Tempe", "state": "AZ", "zip": None},
-    "addressNotes": "The about page we opened did not publish a street address. The site's domain and copy emphasize Tempe and the Phoenix metro; confirm the dispatch location when you call.",
-    "serviceAreas": ["Phoenix", "Tempe", "Scottsdale", "Paradise Valley", "Chandler"],
-    "appliances": ["refrigerator", "oven-range", "dishwasher"],
-    "brands": ["Sub-Zero", "Wolf", "Thermador", "Viking", "Miele", "Gaggenau"],
-    "brandsNote": "The about page says the company specializes exclusively in luxury brands such as Sub-Zero, Wolf, Thermador, Viking, Miele, Gaggenau, and other high-end brands, and that it is not affiliated with any manufacturer.",
-    "hours": "Monday–Saturday 7:00 a.m.–8:00 p.m.; Sunday 9:00 a.m.–5:00 p.m.",
-    "flags": ["independent-specialist"],
-    "license": "The about page says the company is registered with the Arizona Registrar of Contractors but does not publish the license number on that page.",
-    "facts": [
-      "The about page says the company has been serving the Phoenix metro area for over 15 years and specializes exclusively in premium / luxury brands.",
-      "The company states it is not affiliated with any manufacturer — it is an independent specialist.",
-      "The page says the company is Arizona ROC licensed, fully insured, and EPA 608 certified, and that repairs are backed by a 90-day warranty on parts and labor (confirm current terms when you call).",
-      "The page advertises same-day service throughout the Phoenix metro area."
-    ],
-    "sources": [
-      src("https://www.subzerorepairtempe.com/about/", "name, phone, hours, luxury-brand specialty, independence claim, service cities named, ROC/insured/EPA 608 claims, 90-day warranty, same-day claim")
-    ]
-  },
+  # Elite Sub-Zero Appliance Repair is in data/do-not-list.json — never re-add.
   {
     "id": "united-appliances-and-air",
     "name": "United Appliances & Air",
