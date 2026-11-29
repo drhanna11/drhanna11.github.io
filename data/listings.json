@@ -1086,11 +1086,11 @@
     "email": null,
     "address": {
       "street": null,
-      "city": "Tempe",
+      "city": null,
       "state": "AZ",
       "zip": null
     },
-    "addressNotes": "The about page we opened did not publish a street address. The site's domain and copy emphasize Tempe and the Phoenix metro; confirm the dispatch location when you call.",
+    "addressNotes": "The about page we opened (re-checked 2026-11-28) did not publish a street address or a base city. The domain name mentions Tempe and Tempe is first in its service-area list, but the site only says it is “based in the Valley.” Confirm the dispatch location when you call.",
     "serviceAreas": [
       "Phoenix",
       "Tempe",
@@ -3809,6 +3809,81 @@
         "url": "https://jimsplaceappliance.com/appliance-repair/",
         "accessed": "2026-11-26",
         "facts": "appliance types, estimate before work, second phone, 8-5 hours"
+      }
+    ]
+  },
+  {
+    "id": "valley-wide-appliance-repair",
+    "name": "Valley Wide Appliance Repair",
+    "slug": "valley-wide-appliance-repair",
+    "citySlug": "phoenix",
+    "phone": "4802261620",
+    "phoneDisplay": "(480) 226-1620",
+    "website": "https://www.valleywideappliancerepair.com/",
+    "email": "info@valleywideappliancerepair.com",
+    "address": {
+      "street": null,
+      "city": null,
+      "state": "AZ",
+      "zip": null
+    },
+    "addressNotes": "The pages we opened did not publish a street address or base city; the site describes it as a local company serving the greater Valley of the Sun. Confirm the dispatch location when you call.",
+    "serviceAreas": [
+      "Apache Junction",
+      "San Tan Valley",
+      "Queen Creek",
+      "Mesa",
+      "Gilbert",
+      "Chandler",
+      "Tempe",
+      "Sun Lakes",
+      "Scottsdale",
+      "South Scottsdale",
+      "Phoenix",
+      "Glendale",
+      "Peoria",
+      "Sun City",
+      "Sun City West",
+      "Surprise",
+      "El Mirage",
+      "Laveen",
+      "Goodyear",
+      "Avondale",
+      "Litchfield Park",
+      "Ahwatukee"
+    ],
+    "appliances": [
+      "refrigerator",
+      "washer",
+      "dryer",
+      "dishwasher",
+      "oven-range",
+      "microwave"
+    ],
+    "brands": [],
+    "brandsNote": "The site says its technicians can work on any brand of appliance but does not list brands; confirm your brand and model when you call.",
+    "hours": "Monday–Friday 8:00 a.m.–4:00 p.m.; Saturday and Sunday closed (per the homepage).",
+    "flags": [
+      "locally-owned"
+    ],
+    "license": null,
+    "facts": [
+      "The homepage says the company has served the greater Valley of the Sun for over 30 years and calls itself “a local company.”",
+      "The homepage and About page publish an $85 service call and say the service call is free if you choose the company to do the repair (accessed 2026-11-28; confirm the current fee when you call).",
+      "The homepage describes a “no surprises billing policy”: a written quote in person before work starts.",
+      "Appliances named: washers (including front-load and stackable), dryers, refrigerators, ovens and wall ovens, gas ranges, stoves and cooktops, dishwashers, microwave ovens, and garbage disposals.",
+      "Published service areas run from Apache Junction and San Tan Valley across Mesa, Gilbert, Chandler, Tempe, Scottsdale, and Phoenix to the West Valley (Glendale, Peoria, Surprise, Goodyear, Avondale, and others)."
+    ],
+    "sources": [
+      {
+        "url": "https://www.valleywideappliancerepair.com/",
+        "accessed": "2026-11-28",
+        "facts": "name, phone, email, years serving the Valley, local-company claim, $85 service call free with repair, written quote policy, appliances, service areas, hours"
+      },
+      {
+        "url": "https://www.valleywideappliancerepair.com/about",
+        "accessed": "2026-11-28",
+        "facts": "about text, $85 service call, free with repair"
       }
     ]
   }

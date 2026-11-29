@@ -122,6 +122,41 @@
           }
         ],
         "splitBased": true
+      },
+      {
+        "slug": "tempe",
+        "name": "Tempe",
+        "match": [
+          "Tempe"
+        ],
+        "blurb": "Tempe sits in the middle of the Valley, bordered by Phoenix, Scottsdale, Mesa, and Chandler, and runs from downtown and the neighborhoods around Arizona State University south through Kiwanis Park, The Lakes, and Warner Ranch. That central spot means shops from both the East Valley and central Phoenix name it in their service areas. This page lists every shop in the directory that names Tempe on a source we opened, with shops whose published address is in Tempe first. Renting near campus or anywhere else? Read the renter tip below before you book anyone. Always confirm your ZIP when you call.",
+        "tips": [
+          "Tempe's water is hard, and it varies. Table 7 of the City of Tempe's 2025 Consumer Confidence and Water Quality Report lists hardness averaging 12.3 grains per gallon (211 ppm), with a range of 10.4 to 32.6 grains per gallon (177 to 557 ppm). The city says the blend of Salt River, Verde River, Colorado River (CAP), and well water changes by season, and that Verde River water is higher in hardness. Scale is a common factor in dishwasher, ice maker, and refrigerator water-line problems, so mention white buildup or slow water flow when you call. The same report covers Guadalupe, which Tempe also serves.",
+          "If you rent, call your landlord or property manager first. Arizona's landlord-tenant law (A.R.S. 33-1324) says a landlord must keep appliances the landlord supplied in good and safe working order. If the fridge or washer came with the unit, report the problem in writing before you hire a repair shop yourself, and check your lease. This is general information, not legal advice.",
+          "Ask about the service-call or diagnosis fee up front. One shop below publishes an $85 service call that it says is free if you go ahead with the repair. Our Phoenix service-call fees page lists the fees other Valley shops have published, with the date we read them.",
+          "Check the license claim. Arizona contractors are licensed by the Registrar of Contractors (ROC). One Tempe-based shop below publishes its ROC number on its website, and you can confirm any number in the ROC's public contractor search before you book.",
+          "Need a part or a stopgap appliance? One Tempe-based shop below says its Tempe store sells original and aftermarket appliance parts as well as refurbished used appliances. Call before you drive over.",
+          "Under a manufacturer warranty? The brand may require its own authorized servicer. Call the manufacturer first, then use an independent shop for out-of-warranty work."
+        ],
+        "tipSources": [
+          {
+            "label": "City of Tempe 2025 Consumer Confidence and Water Quality Report (Table 7)",
+            "url": "https://www.tempe.gov/ccr"
+          },
+          {
+            "label": "City of Tempe water FAQ (source blend and hardness)",
+            "url": "https://www.tempe.gov/government/public-works/water/water-quality/faq-water"
+          },
+          {
+            "label": "Arizona Revised Statutes 33-1324 (landlord to maintain fit premises)",
+            "url": "https://www.azleg.gov/ars/33/01324.htm"
+          },
+          {
+            "label": "Phoenix service-call fees (this site)",
+            "url": "https://indieappliancerepair.com/phoenix/service-call-fees/"
+          }
+        ],
+        "splitBased": true
       }
     ],
     "licenseSearchUrl": "https://azroc.my.site.com/AZRoc/s/contractor-search",
