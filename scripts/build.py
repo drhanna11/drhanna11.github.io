@@ -277,6 +277,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/service-call-fees/"))}">Phoenix service-call fees</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/service-call-fees/"))}">Riverside County service-call fees</a></li>
         <li><a href="{e(href(page_file, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-generation site</a></li>
+        <li><a href="{e(href(page_file, "/guides/refrigerator-not-cooling-coachella-valley/"))}">Fridge not cooling? (Coachella Valley)</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -680,6 +681,10 @@ def page_home() -> None:
           <h3>Spot a lead-generation repair site</h3>
           <p>A Riverside County checklist: business name and address, BHGS registration, “24/7” and “factory authorized” claims, fees, and reviews.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/guides/refrigerator-not-cooling-coachella-valley/"))}">
+          <h3>Fridge not cooling in the Coachella Valley?</h3>
+          <p>Food-safety steps from the USDA, quick checks from the manufacturers, why 110 °F matters, and local shops with their published hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -889,6 +894,22 @@ def page_metro(metro: dict) -> None:
     ))
 
 
+FRIDGE_CV_PATH = "/guides/refrigerator-not-cooling-coachella-valley/"
+# (metro slug, subcity or appliance slug) -> guides to surface near the top of that page.
+RELATED_GUIDES = {
+    ("riverside-county", key): [(FRIDGE_CV_PATH, "Refrigerator not cooling in the Coachella Valley? What to do first")]
+    for key in ("coachella-valley", "palm-springs", "palm-desert", "indio", "cathedral-city", "refrigerator")
+}
+
+
+def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
+    guides = RELATED_GUIDES.get((metro_slug, key)) or []
+    if not guides:
+        return ""
+    links = " · ".join(f'<a href="{e(href(page_file, path))}">{e(label)}</a>' for path, label in guides)
+    return f'<p class="note">Related guide: {links}</p>'
+
+
 def page_subcity(metro: dict, subcity: dict) -> None:
     page = f"{metro['slug']}/{subcity['slug']}/index.html"
     names = subcity.get("match") or [subcity["name"]]
@@ -1007,6 +1028,7 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     {thin}
     <p><a href="{e(href(page, f'/{metro["slug"]}/'))}">All {e(label)} shops</a></p>
     <p>{app_nav}</p>
+    {related_guides_html(page, metro["slug"], subcity["slug"])}
     {listing_sections}
     {tips_html}
     {faq_html}
@@ -1060,6 +1082,7 @@ def page_appliance(metro: dict, app: dict) -> None:
     <p>
       <a href="{e(href(page, f"/{metro["slug"]}/"))}">All shops</a>
     </p>
+    {related_guides_html(page, metro["slug"], app["slug"])}
     <section class="section">
       <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that mention {e(app["name"].lower())} repair</h2>
       <div class="grid grid-2">{cards}</div>
@@ -1829,6 +1852,164 @@ def page_leadmill_guide() -> None:
     write_page(page, layout(page, "How to tell a real local appliance repair shop from a lead-generation site (Riverside County) — Indie Appliance Repair", desc, body, "guides", crumbs, extra_head=faq))
 
 
+def page_fridge_cv_guide() -> None:
+    """Riverside County (Coachella Valley): refrigerator stopped cooling in desert heat — what to do first, then who to call."""
+    page = "guides/refrigerator-not-cooling-coachella-valley/index.html"
+    accessed = "2026-11-29"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL&dataset=normals-monthly-1991-2020&format=pdf&stations=USW00093138",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "wp_vents": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/How_to_Check_the_Air_Vents_for_Blockage_-_Ensuring_Proper_Air_Flow",
+        "frigidaire": "https://frigidaire.bynder.com/asset/f656a666-19e4-4d00-9a21-db9971b9098e/A28483801en-pdf.pdf",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or ""
+
+    shops = [l for l in listings_for_metro("riverside-county")
+             if base(l) in COACHELLA_AREAS and "refrigerator" in l.get("appliances", [])]
+    if not shops:
+        return
+    # What each shop's own site says about urgent / same-day visits and hours (re-checked on `accessed`).
+    urgent = {
+        "solvanta-home-services": ("Mon–Sun 7:00 a.m.–10:00 p.m.", "Homepage advertises “Same-Day Appliance Repair” for urgent problems and a $0 service call with a completed repair.", "https://www.solvanta-appliancerepair.com/"),
+        "precision-appliance-repair": ("Every day 7:00 a.m.–9:00 p.m. (site footer)", "Palm Springs page says it strives to provide same-day repair whenever possible.", "https://www.precision-appliance-repair.com/service-areas/appliance-repair-palm-springs"),
+        "quick-n-easy-appliance": ("Mon–Fri 8:00 a.m.–6:00 p.m.; Sat 9:00 a.m.–5:00 p.m.; Sun closed", "FAQ says a same-day emergency call is available and that the service fee for it is higher than the regular one.", "https://www.quickneasy.net/"),
+        "synergy-appliance-repair": ("Mon–Fri 8:00 a.m.–6:00 p.m.; Sat 9:00 a.m.–4:00 p.m.; Sun closed", "Site header says “Same-day appliance repair.”", "https://synergyservice.co/about"),
+        "all-valley-appliances": ("Mon–Fri 7:30 a.m.–4:30 p.m. in one place, 8:00 a.m.–5:00 p.m. in another; Sat 8:00 a.m.–12:00 p.m.; Sun closed", "Homepage says same-day service “in most cases” and a free house call with any repair.", "https://www.allvalleyappliances.com/"),
+        "desertech-appliance-service": ("Office 8:00 a.m.–4:00 p.m.; service hours start at 8:00 a.m. and vary with the time of year", "No same-day claim on the homepage we opened; says techs carry common parts.", "https://desertech.net/"),
+        "master-tech-mechanical": ("Mon–Fri 8:30 a.m.–5:00 p.m.; Sat 8:30 a.m.–12:00 p.m.; Sun closed", "No same-day claim on the appliance-repair page we opened; says no work is done unless you approve a written estimate.", "https://www.mastertechca.com/appliance-repair"),
+    }
+    order = list(urgent.keys())
+    shops.sort(key=lambda l: order.index(l["slug"]) if l["slug"] in order else len(order))
+    rows = []
+    for l in shops:
+        hours, note, url = urgent.get(l["slug"], (l.get("hours") or "Not published on the page we opened", "See the profile for what the shop publishes.", l.get("website") or ""))
+        src_cell = f'<a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span>' if url else ""
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">{e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(hours)}</td><td>{e(note)}</td><td>{src_cell}</td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    cv = href(page, "/riverside-county/coachella-valley/")
+    rc_fridge = href(page, "/riverside-county/refrigerator-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Guide · Coachella Valley · Riverside County, California</p>
+      <h1>Refrigerator not cooling in the Coachella Valley? What to do first</h1>
+      <p class="lede">When a refrigerator quits in Palm Springs, Palm Desert, or Indio, the clock on your food starts right away. Here is what the USDA says to do with the food, a few checks the manufacturers say you can make yourself, why desert heat matters, and the {len(shops)} Coachella Valley shops in our directory that list refrigerator repair — with the hours and same-day wording each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: November 29, 2026.</p>
+
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>Know the safe number: 40 °F.</strong> The USDA says a refrigerator should hold 40 °F or below, and that food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS, Refrigeration &amp; Food Safety")}.</li>
+        <li><strong>Keep the doors shut.</strong> In a power outage, the USDA says an unopened refrigerator keeps food safe for about 4 hours, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). A refrigerator that is running but not cooling is not the same as a dead one, but the same rule applies: every opening lets cold out. {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>Move what matters.</strong> If the thermometer is creeping up, put meat, dairy, eggs, and leftovers in a cooler with ice. Frozen food that still has ice crystals, or is at 40 °F or below, can be refrozen, though quality may suffer.</li>
+        <li><strong>When in doubt, throw it out.</strong> FoodSafety.gov’s chart lists which foods to discard after more than 2 hours at 40 °F or above (meat, poultry, seafood, soft cheeses, milk, eggs, cooked leftovers, cut fruit) and which can usually be kept (hard cheeses, butter, uncut fruit and vegetables, most condiments). Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Checks you can make in a few minutes</h2>
+      <p>These come from Whirlpool’s and Frigidaire’s own help pages and manuals. Your model may differ, so check your owner’s manual.</p>
+      <ol>
+        <li><strong>Is cooling turned on?</strong> Whirlpool notes that some refrigerators have to be turned back on by hand after a power outage or power surge, and that cooling can be switched off by accident during cleaning. {a("wp_cool", "Whirlpool: Not Cooling")}.</li>
+        <li><strong>Check the setting, then give it time.</strong> Controls ship at a middle setting. If you change it, Whirlpool says to wait at least 24 hours before adjusting again. A refrigerator that was just installed also needs about 24 hours to reach temperature.</li>
+        <li><strong>Clear the vents inside.</strong> Cold air moves between the freezer and the fresh-food section through vents. Food packed against them can cause warm spots, frost, or freezing in one area and warm shelves in another. {a("wp_vents", "Whirlpool: checking the air vents")}.</li>
+        <li><strong>Check the door seal.</strong> Make sure a bin, shelf, or package is not holding a door slightly open.</li>
+        <li><strong>Clear the grille at the bottom front.</strong> Frigidaire’s manual says not to block the toe grille, because enough air flow is essential for the refrigerator to work properly. {a("frigidaire", "Frigidaire use &amp; care manual (PDF)")}.</li>
+        <li><strong>Look at the condenser coils.</strong> Whirlpool’s Not Cooling page says coils may need cleaning as often as every other month in a dusty or greasy home or one with pets: unplug the refrigerator, remove the base grille, vacuum with a soft brush, and replace the grille. Some models do not need coil cleaning, and on some only a technician can reach them.</li>
+      </ol>
+
+      <h2>3. Why the desert is harder on refrigerators</h2>
+      <p>Most of a refrigerator’s job is moving heat out of the box and into the room. The hotter the room, the harder that gets.</p>
+      <ul>
+        <li><strong>Summer highs here sit near the limit in many manuals.</strong> NOAA’s 1991–2020 climate normals for Palm Springs Regional Airport put the average daily high at 103.6 °F in June, 108.6 °F in July, 108.1 °F in August, and 101.8 °F in September, with about 115 days a year reaching 100 °F. {a("noaa", "Source: NOAA NCEI monthly normals (PDF)")}.</li>
+        <li><strong>Manufacturers name a temperature range.</strong> Whirlpool says its full-size refrigerators are meant for a location between 55 °F and 110 °F, and that the best range for performance and electricity use is 60–90 °F. Frigidaire’s manual says not to install where the temperature will rise above 110 °F, because the compressor will not be able to keep proper temperatures inside. {a("wp_loc", "Whirlpool: proper location")}; {a("frigidaire", "Frigidaire manual")}.</li>
+        <li><strong>Garage refrigerators.</strong> Whirlpool says garages often fall outside the right range, that summer garage heat can overwork the cooling system, and that unless the space is insulated and climate-controlled, it does not recommend a garage for a standard refrigerator. If your second refrigerator lives in the garage and struggles every July, it may not be broken — it may be working outside the range it was built for. Your manual will say whether your model is rated for a garage.</li>
+        <li><strong>Heat sources and sun.</strong> Both brands say to keep a refrigerator away from ovens and other heat sources, and Frigidaire adds direct sunlight. In a kitchen with west-facing windows, that is worth a look.</li>
+      </ul>
+
+      <h2>4. When to stop and call a technician</h2>
+      <ul>
+        <li>The checks above did not help and the thermometer keeps rising, or both the freezer and the fresh-food section are warm.</li>
+        <li>You hear unusual clicking, buzzing, or no fan or compressor sound at all, or the refrigerator runs constantly without getting cold.</li>
+        <li><strong>A tech says it needs refrigerant.</strong> That is sealed-system work. Under the Clean Air Act Section 608 rules, anyone who adds or removes refrigerant from a small appliance such as a household refrigerator must hold EPA Section 608 certification (Type I or Universal), and refrigerant for this equipment can only be sold to certified technicians or their employers. It is fair to ask the tech about their certification. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store first, so you do not pay for a repair that should have been covered. Sub-Zero owners: see our <a href="{e(href(page, RC_SUBZERO_PATH))}">Sub-Zero and Wolf page for Riverside County</a> for what the factory warranty requires.</li>
+      </ul>
+      <p>In California, appliance repair dealers must be registered with the Bureau of Household Goods and Services, and the BHGS consumer guide says the shop must give you a written estimate, including the total price, before repairs. {a("bhgs", "BHGS consumer guide")}. Ask for the registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>. If the first result you find for “fridge repair Palm Desert” has no business name or address, read our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before you call.</p>
+
+      <h2>5. Coachella Valley shops that list refrigerator repair ({len(shops)})</h2>
+      <p>Every shop below is in our directory, is based in the Coachella Valley by the address or city on its own site, and names refrigerators among the appliances it repairs. Hours and same-day wording are copied from each shop’s website on the date shown. “Same-day” on a website is a claim, not a promise from us — in July, ask when the soonest visit really is. This list is not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop (base)</th><th scope="col">Phone</th><th scope="col">Published hours</th><th scope="col">What the site says about urgent visits</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      <div class="grid grid-2">{cards}</div>
+      <p>Some of these shops publish a service-call fee or say the fee is waived when you go ahead with the repair. Compare them on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page. More shops: the <a href="{e(cv)}">Coachella Valley directory page</a> and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether to fix an older unit at all? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Coachella Valley shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a>.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {accessed})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {accessed})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Palm Springs Regional Airport (USW00093138), PDF")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {accessed})</li>
+          <li>{a("wp_vents", "Whirlpool Product Help — How to check the air vents for blockage")} (accessed {accessed})</li>
+          <li>{a("frigidaire", "Frigidaire refrigerator use &amp; care manual A28483801 (May 2024, PDF)")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {accessed})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed 2026-11-23)</li>
+          {"".join(f'<li><a href="{e(urgent[l["slug"]][2])}" rel="noopener noreferrer">{e(l["name"])} — hours and service wording</a> (accessed {accessed})</li>' for l in shops if l["slug"] in urgent)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = (
+        "Refrigerator stopped cooling in Palm Springs, Palm Desert, or Indio? USDA food-safety steps, manufacturer checks, "
+        f"why desert heat matters, and {len(shops)} local Coachella Valley shops with their published hours."
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Coachella Valley appliance shops that list refrigerator repair",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says refrigerated food held above 40 °F for more than 2 hours should not be eaten, and that during a power outage an unopened refrigerator keeps food safe for about 4 hours. Keep the doors closed, check with an appliance thermometer, and move perishables to a cooler with ice if the temperature is rising."}},
+            {"@type": "Question", "name": "Can Coachella Valley heat stop a refrigerator from cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "It can make it harder. NOAA's 1991-2020 normals put the average July high at Palm Springs Regional Airport at 108.6 °F. Whirlpool says its full-size refrigerators are meant for locations between 55 °F and 110 °F, and Frigidaire says not to install where the temperature rises above 110 °F. Whirlpool does not recommend a garage for a standard refrigerator unless the space is insulated and climate-controlled."}},
+            {"@type": "Question", "name": "Who is allowed to add refrigerant to a home refrigerator?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Under EPA Section 608 rules, technicians who add or remove refrigerant from small appliances such as household refrigerators must be certified (Type I or Universal), and refrigerant for this equipment may only be sold to certified technicians or their employers."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/coachella-valley/", "Coachella Valley"), (FRIDGE_CV_PATH, "Refrigerator not cooling")]
+    write_page(page, layout(page, "Refrigerator not cooling in the Coachella Valley? What to do first — Indie Appliance Repair",
+                            desc, body, "guides", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -2277,6 +2458,7 @@ def main() -> None:
     page_rc_fees(); remember("riverside-county/service-call-fees/index.html")
     page_phx_fees(); remember("phoenix/service-call-fees/index.html")
     page_leadmill_guide(); remember("guides/spot-a-lead-mill-repair-site/index.html")
+    page_fridge_cv_guide(); remember("guides/refrigerator-not-cooling-coachella-valley/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")

@@ -2046,13 +2046,18 @@
         "url": "https://www.precision-appliance-repair.com/service-areas/appliance-repair-palm-springs",
         "accessed": "2026-11-18",
         "facts": "appliances listed for Palm Springs (refrigerator, washer, dryer, dishwasher, oven, microwave, freezer) and same-day claim"
+      },
+      {
+        "url": "https://www.precision-appliance-repair.com/",
+        "accessed": "2026-11-29",
+        "facts": "working hours (7 AM–9 PM every day) and California State License #49891 in the site footer"
       }
     ],
     "citySlug": "riverside-county",
     "brands": [],
     "brandsNote": null,
-    "hours": null,
-    "license": null
+    "hours": "Every day 7:00 a.m.–9:00 p.m. (as published in the website footer).",
+    "license": "California State License #49891 (listed in the company website footer; the site does not say which board issued it). Confirm in the DCA License Search before you book."
   },
   {
     "id": "quick-n-easy-appliance",
@@ -2101,19 +2106,25 @@
       "The company is based at 321 Tava Ln, Palm Desert, CA 92211, and advertises same-day appliance repair in Palm Desert, La Quinta, Rancho Mirage, Indian Wells, Palm Springs, Indio, and across the Coachella Valley.",
       "The website lists a service call starting at $75, or $175 including the repair and parts, and says the service call is applied toward labor if you proceed with the repair (accessed 2026-11-18; confirm current pricing when you call).",
       "The website says repairs are backed by a 90-day warranty on parts and labor (confirm current terms when you call).",
-      "Brands named include Sub-Zero, Viking, Miele, Bosch, LG, Samsung, and Whirlpool, plus commercial units. The homepage also mentions a second local number, (760) 668-3612."
+      "Brands named include Sub-Zero, Viking, Miele, Bosch, LG, Samsung, and Whirlpool, plus commercial units. The homepage also mentions a second local number, (760) 668-3612.",
+      "The website FAQ says a same-day emergency service call is available and that its service fee is higher than the regular one (accessed 2026-11-29; ask for the price when you call)."
     ],
     "sources": [
       {
         "url": "https://www.quickneasy.net/",
         "accessed": "2026-11-18",
         "facts": "name, phones, email, address, hours, service cities, appliances, brands, $75/$175 pricing, 90-day warranty claim"
+      },
+      {
+        "url": "https://www.quickneasy.net/",
+        "accessed": "2026-11-29",
+        "facts": "Lic. #48951, same-day emergency call option with a higher fee, hours re-checked"
       }
     ],
     "citySlug": "riverside-county",
     "brandsNote": null,
     "flags": [],
-    "license": null
+    "license": "Lic. #48951 (shown on the company website; the site does not say which board issued it). Confirm in the DCA License Search before you book."
   },
   {
     "id": "desertech-appliance-service",
