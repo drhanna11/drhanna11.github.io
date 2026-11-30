@@ -1,0 +1,34 @@
+{
+  "accessed": "2026-11-30",
+  "disclaimer": "These are typical national estimates published by third-party cost guides, not quotes from shops in this directory and not prices specific to any city. Your actual bill depends on the diagnosis, the part, and the shop's service-call policy. Always confirm the fee and the repair quote before work begins.",
+  "sources": [
+    {
+      "id": "homeadvisor",
+      "label": "HomeAdvisor, “How Much Does Appliance Repair Cost in 2025?”",
+      "url": "https://www.homeadvisor.com/cost/kitchens/repair-an-appliance/",
+      "updated": "2026-06-17",
+      "notes": "Page title still says 2025; the article itself is marked updated Jun 17, 2026. Overall typical range $108–$252, average $180. Labor $50–$150 per hour."
+    },
+    {
+      "id": "fixr",
+      "label": "Fixr, “Appliance Repair Cost”",
+      "url": "https://www.fixr.com/costs/kitchen-appliance-repair",
+      "updated": "2025-01-30",
+      "notes": "National average $200, typical range $100–$300, low-end $70, high-end $500."
+    }
+  ],
+  "overall": {
+    "homeadvisor": {"range": "$108–$252", "average": "$180"},
+    "fixr": {"range": "$100–$300", "average": "$200"}
+  },
+  "byAppliance": [
+    {"name": "Refrigerator", "homeadvisor": "$200–$300", "fixr": "$200–$500"},
+    {"name": "Freezer", "homeadvisor": "$90–$500", "fixr": "$100–$300"},
+    {"name": "Washer", "homeadvisor": "$50–$450", "fixr": "$150–$300"},
+    {"name": "Dryer", "homeadvisor": "$100–$400", "fixr": "$100–$200"},
+    {"name": "Dishwasher", "homeadvisor": "$160–$300", "fixr": "$100–$300"},
+    {"name": "Oven, range, or cooktop", "homeadvisor": "$100–$500", "fixr": "$150–$400 oven; $100–$400 stove"},
+    {"name": "Microwave", "homeadvisor": "$50–$400", "fixr": "$100–$200"},
+    {"name": "Ice maker", "homeadvisor": null, "fixr": "$150–$250"}
+  ]
+}

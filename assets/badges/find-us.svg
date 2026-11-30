@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-labelledby="title">
+  <title id="title">Find us on Indie Appliance Repair</title>
+  <rect width="240" height="64" rx="8" fill="#1c4536"/>
+  <rect x="1" y="1" width="238" height="62" rx="7" fill="none" stroke="#e8c9a0" stroke-width="1.25"/>
+  <text x="16" y="25" fill="#e8c9a0" font-family="Georgia, 'Times New Roman', Times, serif" font-size="10" letter-spacing="1.6">FIND US ON</text>
+  <text x="16" y="47" fill="#f3eee4" font-family="Georgia, 'Times New Roman', Times, serif" font-size="16" font-weight="700">Indie Appliance Repair</text>
+</svg>

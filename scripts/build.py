@@ -106,6 +106,563 @@ def social_description(text: str, limit: int = 200) -> str:
     return cut.rstrip(" ,.;:/-") + "…"
 
 
+COST_DATA = json.loads((DATA / "repair-costs.json").read_text(encoding="utf-8"))
+
+# Distinctive title focus drawn from Search Console queries (last 28 days, Nov 2026).
+CITY_TITLE_FOCUS = {
+    ("phoenix", "mesa"): "Appliance & Fridge",
+    ("phoenix", "chandler"): "Oven & Appliance",
+    ("phoenix", "scottsdale"): "Appliance",
+    ("phoenix", "gilbert"): "Appliance",
+    ("phoenix", "tempe"): "Appliance",
+    ("riverside-county", "hemet"): "Appliance & Fridge",
+    ("riverside-county", "temecula"): "Appliance & Fridge",
+    ("riverside-county", "menifee"): "Appliance & Fridge",
+    ("riverside-county", "lake-elsinore"): "Appliance",
+    ("riverside-county", "cathedral-city"): "Appliance",
+    ("riverside-county", "riverside"): "Appliance",
+    ("riverside-county", "coachella-valley"): "Ice Maker & Appliance",
+    ("riverside-county", "palm-springs"): "Appliance",
+    ("riverside-county", "palm-desert"): "Appliance",
+    ("riverside-county", "indio"): "Appliance",
+}
+
+
+def fit_seo(text: str, limit: int) -> str:
+    """Trim a title or meta description to a character budget without breaking a word."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rstrip()
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,.;:/-") + "…"
+
+
+def fees_path_for(metro: dict) -> str:
+    if metro.get("slug") == "riverside-county":
+        return "/riverside-county/service-call-fees/"
+    return "/phoenix/service-call-fees/"
+
+
+def typical_repair_costs_html(page_file: str, place: str, metro: dict) -> str:
+    """National estimate table, clearly labeled, with sources. Not invented local prices."""
+    sources = COST_DATA["sources"]
+    src_links = " · ".join(
+        f'<a href="{e(s["url"])}" rel="noopener noreferrer">{e(s["label"])}</a>'
+        f' (updated {e(s["updated"])}, accessed {e(COST_DATA["accessed"])})'
+        for s in sources
+    )
+    ha = COST_DATA["overall"]["homeadvisor"]
+    fx = COST_DATA["overall"]["fixr"]
+    rows = []
+    for item in COST_DATA["byAppliance"]:
+        ha_r = item.get("homeadvisor") or "—"
+        fx_r = item.get("fixr") or "—"
+        rows.append(f"<tr><th scope='row'>{e(item['name'])}</th><td>{e(ha_r)}</td><td>{e(fx_r)}</td></tr>")
+    fees = href(page_file, fees_path_for(metro))
+    replace = href(page_file, "/guides/repair-vs-replace/")
+    return f"""
+    <section class="section" id="typical-repair-costs">
+      <h2>Typical repair costs</h2>
+      <p class="cost-note">{e(COST_DATA["disclaimer"])} These figures are national estimates, not {e(place)}-specific quotes.</p>
+      <p class="cost-note">HomeAdvisor’s overall typical range is {e(ha['range'])} (average {e(ha['average'])}). Fixr’s national average is {e(fx['average'])}, with a typical range of {e(fx['range'])}.</p>
+      <div class="table-scroll">
+        <table class="cost-table">
+          <caption>Typical national appliance repair ranges</caption>
+          <thead>
+            <tr><th>Appliance</th><th>HomeAdvisor</th><th>Fixr</th></tr>
+          </thead>
+          <tbody>
+            {''.join(rows)}
+          </tbody>
+        </table>
+      </div>
+      <p class="cost-note">Sources: {src_links}.</p>
+      <p>For trip or diagnostic fees that shops in this directory have actually published, see <a href="{e(fees)}">service-call fees local shops publish</a>. For help deciding whether a quoted repair is worth it, see <a href="{e(replace)}">repair or replace an appliance</a>.</p>
+    </section>"""
+
+
+def brands_serviced_html(page_file: str, shops: list[dict], place: str) -> str:
+    """Brands only when listings.json has a non-empty brands list (from the shop's own site or a recorded public source)."""
+    named = [l for l in shops if l.get("brands")]
+    unnamed = [l for l in shops if not l.get("brands")]
+    intro = (
+        f"We list a brand here only when the shop named it on its own website or another public source we recorded. "
+        f"{len(named)} of {len(shops)} shop{'s' if len(shops) != 1 else ''} on this {e(place)} page published a brand list. "
+        "If a shop is missing, that is not a claim it refuses your brand — many write only “all major brands.” Confirm your model when you call."
+    )
+    if not named:
+        return f"""
+    <section class="section" id="brands-serviced">
+      <h2>Brands {e(place)} shops say they service</h2>
+      <p>{intro} None of the shops on this page published a brand-by-brand list on the sources we opened.</p>
+    </section>"""
+    rows = []
+    for l in named:
+        brands = ", ".join(l.get("brands") or [])
+        url = href(page_file, listing_url(l))
+        rows.append(f'<tr><th scope="row"><a href="{e(url)}">{e(l["name"])}</a></th><td>{e(brands)}</td></tr>')
+    unnamed_note = ""
+    if unnamed:
+        names = ", ".join(l["name"] for l in unnamed)
+        unnamed_note = (
+            f"<p class='cost-note'>Shops on this page that did not publish a brand-by-brand list: {e(names)}. "
+            "Some of them say they work on major brands in general terms — confirm when you call.</p>"
+        )
+    return f"""
+    <section class="section" id="brands-serviced">
+      <h2>Brands {e(place)} shops say they service</h2>
+      <p>{intro}</p>
+      <div class="table-scroll">
+        <table class="brand-table">
+          <thead><tr><th>Shop</th><th>Brands named on a source we opened</th></tr></thead>
+          <tbody>{''.join(rows)}</tbody>
+        </table>
+      </div>
+      {unnamed_note}
+    </section>"""
+
+
+def faq_block(heading: str, items: list[tuple[str, str]]) -> tuple[str, str]:
+    """Return (visible FAQ HTML, FAQPage JSON-LD)."""
+    if not items:
+        return "", ""
+    html = '<section class="section faq"><h2>' + e(heading) + "</h2>" + "".join(
+        f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items
+    ) + "</section>"
+    ld = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in items
+        ],
+    })
+    return html, ld
+
+
+def appliance_count_phrase(shops: list[dict]) -> str:
+    parts = []
+    for app in appliances:
+        n = len([l for l in shops if app["slug"] in (l.get("appliances") or [])])
+        if n:
+            parts.append(f"{n} list {app['name'].lower()} repair")
+    if not parts:
+        return "None of the shops on this page published a specific appliance list on the sources we opened."
+    phrase = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + f", and {parts[-1]}"
+    if phrase[0].isdigit():
+        # "12 list refrigerator repair" -> keep as-is after an intro sentence.
+        return f"{phrase} on a source we opened."
+    return f"{phrase[0].upper() + phrase[1:]} on a source we opened."
+
+
+def subcity_seo_title(name: str, state: str, n: int, focus: str) -> str:
+    candidates = [
+        f"{name} {state} Independent {focus} Repair — {n} Shops",
+        f"{name} {state} Independent {focus} Repair",
+        f"{name} {state} {focus} Repair — {n} Independent Shops",
+        f"{name} {state} Independent Appliance Repair",
+        f"Appliance repair in {name}, {state} — independent techs",
+    ]
+    for t in candidates:
+        if len(t) <= 60:
+            return t
+    return fit_seo(candidates[-1], 60)
+
+
+def subcity_seo_desc(name: str, region: str, n: int, based: list, split: bool, shops: list[dict], focus: str) -> str:
+    base_count = f"{n} shops" if n != 1 else "1 shop"
+    based_bit = f", including {len(based)} based in {name}" if split and based else ""
+    highlight = ""
+    if "Fridge" in focus:
+        highlight = " Fridge repair included."
+    elif "Ice Maker" in focus:
+        highlight = " Ice-maker repair included."
+    elif "Oven" in focus:
+        highlight = " Oven and range repair included."
+    candidates = [
+        f"Independent appliance repair in {name}, {region}. {base_count} in this directory published this city{based_bit}.{highlight} Call directly — not a lead mill.",
+        f"Independent appliance repair in {name}, {region}. {base_count} published this city{based_bit}.{highlight} Call directly.",
+        f"Independent appliance repair in {name}, {region}. {base_count} published this city.{highlight} Call directly.",
+        f"Independent appliance repair in {name}, {region}. {base_count} published this city. Call directly.",
+    ]
+    for desc in candidates:
+        if len(desc) <= 155:
+            return desc
+    return fit_seo(candidates[-1], 155)
+
+
+def subcity_local_faq(metro: dict, subcity: dict, shops: list[dict], based: list, others: list, split: bool) -> tuple[str, str]:
+    name = subcity["name"]
+    slug = subcity["slug"]
+    n = len(shops)
+    if split:
+        how_many = (
+            f"{n} shops in this directory publish {name} on a source we opened: "
+            f"{len(based)} based in {name} and {len(others)} based elsewhere that list it in their service area. "
+            "This is a researched starting set, not a complete census."
+        )
+    else:
+        how_many = (
+            f"{n} shop{'s' if n != 1 else ''} in this directory published {name} on a source we opened. "
+            "This is a researched starting set, not a complete census. A nearby city page or the metro directory may list shops that will still drive to you — call and ask."
+        )
+    ha = COST_DATA["overall"]["homeadvisor"]
+    costs = (
+        f"We do not invent local prices for {name}. National estimates from HomeAdvisor (updated June 17, 2026) put a typical appliance repair between {ha['range']} (average {ha['average']}); "
+        "a refrigerator is often listed at $200–$300. Fixr (updated January 30, 2025) lists a national average of $200. "
+        "Your bill depends on the diagnosis, the part, and the shop. See the cost table on this page, and the service-call fees page for trip fees shops in this directory have published."
+    )
+    named = [l for l in shops if l.get("brands")]
+    brands = (
+        f"{len(named)} of {n} shops on this page published a brand-by-brand list on a source we opened; those names appear in the brands section. "
+        "If your brand is not listed, call and ask — many shops say they work on major brands without naming them. A brand name on a website is the shop’s claim, not a rating from this directory."
+    )
+    apps = appliance_count_phrase(shops)
+    what = (
+        f"On this {name} page, {apps} Always confirm your model and ZIP when you call, because coverage can change."
+    )
+    if metro.get("slug") == "phoenix":
+        license_q = f"Do Arizona appliance repair shops need a license to work in {name}?"
+        license_a = (
+            "Arizona contractors are licensed by the Registrar of Contractors (ROC). If a shop publishes an ROC number, we record that as the shop’s claim; you can confirm it in the ROC’s public contractor search before you book. "
+            "Not every appliance job requires the same license type — ask the shop which credential covers your repair."
+        )
+    else:
+        license_q = f"Do California appliance repair shops in {name} need a BHGS registration?"
+        license_a = (
+            "Yes. California requires businesses that repair major home appliances for a fee to register with the Bureau of Household Goods and Services (BHGS). "
+            "Look the shop up in the DCA License Search, or follow the step-by-step BHGS guide on this site, before you book."
+        )
+
+    local_map = {
+        "mesa": (
+            f"Does a garage refrigerator in {name} change the repair?",
+            "Often, yes. Garage fridges and freezers run hot in the East Valley summer. If a second refrigerator in a garage stops keeping temperature, tell the shop where it lives — it changes the diagnosis. Southeast Mesa, Gold Canyon, and Apache Junction also sit at the edge of some service areas; ask about any extra trip charge.",
+        ),
+        "chandler": (
+            f"Does hard water in {name} affect dishwashers and ice makers?",
+            "It can. The City of Chandler’s 2025 drinking water quality report lists total hardness of 10.1 to 16.8 grains per gallon. Scale is a common factor in dishwasher, ice maker, and refrigerator water-line problems, so mention white buildup or slow water flow when you call. Sun Lakes, Chandler Heights, and the San Tan Valley edge may also carry an extra trip charge.",
+        ),
+        "scottsdale": (
+            f"Can I get luxury or built-in brand repair in {name}?",
+            "Some shops on this page name brands such as Sub-Zero, Wolf, Thermador, or Viking on their own sites. Ask whether they work on your exact model before you book. Scottsdale water is also hard, which can affect ice makers and water lines. North Scottsdale, Rio Verde, Carefree, and Cave Creek sit at the far end of some service areas — ask about trip charges.",
+        ),
+        "gilbert": (
+            f"Does hard water in {name} affect appliance repairs?",
+            "It can. The Town of Gilbert’s 2025 Annual Drinking Water Quality Report lists total hardness averaging about 10.8 grains per gallon. Mention scale or slow water flow if you see it, especially on dishwashers, ice makers, and refrigerator water lines. South Gilbert near Queen Creek and San Tan Valley can sit at the edge of a service area.",
+        ),
+        "tempe": (
+            f"If I rent in {name}, should I call a repair shop first?",
+            "Call your landlord or property manager first if the appliance came with the rental. Arizona’s landlord-tenant law (A.R.S. 33-1324) says a landlord must keep appliances the landlord supplied in good and safe working order. If you are hiring a shop yourself, still ask about the service-call fee and whether your brand is covered. Tempe water is also hard, which can affect dishwashers and ice makers.",
+        ),
+        "hemet": (
+            f"Do {name} shops charge extra for farther addresses?",
+            "Some do. At least one Hemet shop publishes different service-call amounts by community, with higher tiers for places such as Idyllwild, Anza, and Aguanga. Ask what the service call costs for your address before you book, and have the brand and model ready. If you live in a mobile or manufactured home, say so when you call.",
+        ),
+        "san-jacinto": (
+            f"Why are only a few shops listed for {name}?",
+            f"Only {n} shops in this directory have published {name} by name on a source we opened. That does not mean no one will drive here. Check the nearby Hemet page and the Riverside County directory, then call and ask about your ZIP and any trip fee.",
+        ),
+        "riverside": (
+            f"Are the shops on this {name} page the same as a national chain?",
+            "No. This directory lists independent or locally based shops, not a national franchise lead form. If you were comparing a chain such as Mr. Appliance, use the shop’s own name, address, and California BHGS registration to see who would actually show up.",
+        ),
+        "coachella-valley": (
+            f"Why does desert heat matter for a refrigerator in the {name}?",
+            "Summer heat and garage or outdoor-adjacent installations put extra load on refrigerators and ice makers in the Coachella Valley. Tell the shop where the unit lives and how long it has been warm. This site also has a step-by-step guide for a refrigerator that stopped cooling in the Coachella Valley. A few shops on this page name Scotsman or other ice-machine brands — confirm your model when you call.",
+        ),
+        "palm-springs": (
+            f"Why does desert heat matter for a refrigerator in {name}?",
+            "Summer heat puts extra load on refrigerators and ice makers in the Coachella Valley. Tell the shop where the unit lives. See also this site’s Coachella Valley guide for a refrigerator that is not cooling, and confirm ice-maker or built-in brand coverage when you call.",
+        ),
+        "palm-desert": (
+            f"Why does desert heat matter for a refrigerator in {name}?",
+            "Summer heat puts extra load on refrigerators and ice makers in the Coachella Valley. Tell the shop where the unit lives. See also this site’s Coachella Valley guide for a refrigerator that is not cooling, and confirm your brand and ZIP when you call.",
+        ),
+        "indio": (
+            f"Why does desert heat matter for a refrigerator in {name}?",
+            "Summer heat puts extra load on refrigerators and ice makers in the Coachella Valley. Tell the shop where the unit lives. See also this site’s Coachella Valley guide for a refrigerator that is not cooling, and confirm your brand and ZIP when you call.",
+        ),
+        "cathedral-city": (
+            f"Why does desert heat matter for a refrigerator in {name}?",
+            "Summer heat puts extra load on refrigerators and ice makers in the Coachella Valley. Tell the shop where the unit lives. See also this site’s Coachella Valley guide for a refrigerator that is not cooling, and confirm your brand and ZIP when you call.",
+        ),
+        "temecula": (
+            f"Do shops that list {name} also cover nearby southwest county cities?",
+            "Many do — Murrieta, Menifee, Lake Elsinore, and other southwest Riverside County cities often appear on the same service-area lists — but we only show a city when the shop published it. Confirm your ZIP, any trip fee, and whether your refrigerator, freezer, or dishwasher is a brand they will work on.",
+        ),
+        "menifee": (
+            f"Do shops that list {name} also cover nearby cities?",
+            "Many southwest Riverside County shops cover more than one city, but we only list a city the shop published. Confirm your ZIP and the service-call fee for your address, especially if you are between Menifee, Perris, and Lake Elsinore.",
+        ),
+        "lake-elsinore": (
+            f"Do shops that list {name} also cover nearby cities?",
+            "Many southwest Riverside County shops cover more than one city, but we only list a city the shop published. Confirm your ZIP and any trip fee when you call, especially around Wildomar, Canyon Lake, and the west side of the lake.",
+        ),
+        "moreno-valley": (
+            f"How do I tell an independent {name} shop from a lead form or chain?",
+            "Use the shop’s published name, phone, and California BHGS registration, and be wary of sites that only collect a form and promise to send “a local tech.” This directory lists independent or locally based shops you can call directly. See also this site’s guide to spotting a lead-generation repair site.",
+        ),
+        "corona": (
+            f"Should I check a BHGS registration before hiring a shop in {name}?",
+            "Yes. California appliance repair dealers must register with BHGS. Look the shop up in the DCA License Search, or use the step-by-step guide on this site, and ask about the service-call fee for your address before you book.",
+        ),
+    }
+    local = local_map.get(slug) or (
+        f"What should I ask before a shop drives to {name}?",
+        "Ask whether they still serve your ZIP, what the service-call or trip fee is for your address, whether your brand and model are covered, and when the next opening is. Coverage and fees can change after a website is written.",
+    )
+
+    items = [
+        (f"How many independent appliance repair shops in this directory serve {name}?", how_many),
+        (f"What do typical appliance repairs cost in {name}?", costs),
+        (f"Which brands do {name} shops service?", brands),
+        (f"Can I get refrigerator or washer repair in {name}?", what),
+        (license_q, license_a),
+        local,
+    ]
+    return faq_block(f"{name} appliance repair questions", items)
+
+
+def metro_seo_title(metro: dict, n: int) -> str:
+    if metro["slug"] == "phoenix":
+        candidates = [
+            f"Phoenix AZ Independent Appliance Repair — {n} Shops",
+            "Phoenix AZ Independent Appliance Repair",
+        ]
+    else:
+        candidates = [
+            f"Riverside County Independent Appliance Repair — {n} Shops",
+            "Riverside County CA Independent Appliance Repair",
+        ]
+    for t in candidates:
+        if len(t) <= 60:
+            return t
+    return fit_seo(candidates[-1], 60)
+
+
+def metro_seo_desc(metro: dict, n: int) -> str:
+    if metro["slug"] == "phoenix":
+        desc = (
+            f"Independent appliance repair in Phoenix and the Valley, including Mesa, Scottsdale, "
+            f"and West Valley cities such as Youngtown. {n} shops. Call directly."
+        )
+    else:
+        desc = (
+            f"Independent appliance repair in Riverside County and the Inland Empire. "
+            f"{n} shops from Corona to Temecula, Hemet, and the Coachella Valley. Call directly."
+        )
+    return fit_seo(desc, 155)
+
+
+def metro_faq_items(metro: dict, shops: list[dict], faq_coverage: str, faq_only: str) -> list[tuple[str, str]]:
+    label = metro_nav_label(metro)
+    n = len(shops)
+    ha = COST_DATA["overall"]["homeadvisor"]
+    named = [l for l in shops if l.get("brands")]
+    costs = (
+        f"We do not invent local prices. HomeAdvisor (updated June 17, 2026) puts a typical national appliance repair between {ha['range']} (average {ha['average']}). "
+        "See the cost table on this page for by-appliance ranges, and the service-call fees page for trip or diagnostic fees that shops in this directory have published."
+    )
+    brands = (
+        f"{len(named)} of {n} shops in this {label} directory published a brand-by-brand list on a source we opened. "
+        "Those names appear in the brands section. A missing brand is not a refusal — confirm your model when you call."
+    )
+    if metro["slug"] == "phoenix":
+        license_q = "Do Phoenix-area appliance repair shops need an Arizona license?"
+        license_a = (
+            "Arizona contractors are licensed by the Registrar of Contractors (ROC). If a shop publishes an ROC number, we record that as the shop’s claim; confirm it in the ROC public search before you book. "
+            "Ask which credential covers your repair."
+        )
+        local_q = "Do these shops cover West Valley cities such as Youngtown or Sun City?"
+        local_a = (
+            "Some do, when they published that city on a source we opened. City pages are live for Mesa, Chandler, Scottsdale, Gilbert, and Tempe; West Valley coverage is listed on each shop’s profile. "
+            "If your city is not on a shop’s list, still call — coverage can be broader than the website copy, or it may have changed."
+        )
+    else:
+        license_q = "Do Riverside County appliance repair shops need a BHGS registration?"
+        license_a = (
+            "Yes. California requires businesses that repair major home appliances for a fee to register with the Bureau of Household Goods and Services. "
+            "Use the DCA License Search, or the step-by-step BHGS guide on this site, before you book."
+        )
+        local_q = "Does this directory cover both the Inland Empire and the Coachella Valley?"
+        local_a = (
+            "Yes. The county directory and the city pages include west-county cities such as Riverside, Corona, Temecula, and Hemet, and desert cities in the Coachella Valley. "
+            "Open the city page for where you live, then confirm your ZIP with the shop."
+        )
+    return [
+        ("Do these shops cover my city?", faq_coverage),
+        (f"Are these the only independent techs in {label}?", faq_only),
+        (f"What do typical appliance repairs cost in {label}?", costs),
+        (f"Which brands do {label} shops service?", brands),
+        (license_q, license_a),
+        (local_q, local_a),
+    ]
+
+
+def appliance_seo_title(app: dict, label: str, n: int) -> str:
+    name = app["name"]
+    candidates = [
+        f"{name} Repair in {label} — {n} Independent Shops",
+        f"{name} Repair in {label} — Independent Techs",
+        f"{name} repair in {label} — independent techs",
+    ]
+    for t in candidates:
+        if len(t) <= 60:
+            return t
+    return fit_seo(candidates[-1], 60)
+
+
+def appliance_seo_desc(app: dict, place: str, n: int, metro_slug: str) -> str:
+    extra = ""
+    slug = app["slug"]
+    if metro_slug == "phoenix" and slug in {"dishwasher", "refrigerator"}:
+        extra = " Ask a shop if they also handle installation."
+    elif metro_slug == "riverside-county" and slug == "ice-maker":
+        extra = " Some shops also mention ice machines."
+    short_place = "Phoenix" if metro_slug == "phoenix" else "Riverside County, CA"
+    noun = "shops" if n != 1 else "shop"
+    candidates = [
+        f"Independent {app['name'].lower()} repair in {short_place}. {n} {noun} in this directory mention this appliance on a source we opened.{extra} Call directly — not a lead mill.",
+        f"Independent {app['name'].lower()} repair in {short_place}. {n} {noun} mention this appliance on a source we opened.{extra} Call directly.",
+        f"Independent {app['name'].lower()} repair in {short_place}. {n} {noun} mention this appliance.{extra} Call directly.",
+        f"Independent {app['name'].lower()} repair in {short_place}. {n} {noun} mention this appliance. Call directly.",
+    ]
+    for desc in candidates:
+        if len(desc) <= 155:
+            return desc
+    return fit_seo(candidates[-1], 155)
+
+
+def profile_seo_title(listing: dict, metro: dict) -> str:
+    name = listing["name"]
+    label = metro_nav_label(metro)
+    candidates = [
+        f"{name} — {label} appliance repair",
+        f"{name} — {label} repair",
+        f"{name} — independent appliance repair",
+        name,
+    ]
+    for t in candidates:
+        if len(t) <= 60:
+            return t
+    # Very long legal names: keep a recognizable start plus a short suffix.
+    suffix = f" — {label} repair"
+    keep = 60 - len(suffix) - 1
+    cut = name[:keep].rsplit(" ", 1)[0] if " " in name[:keep] else name[:keep]
+    return fit_seo(cut + suffix, 60)
+
+
+def profile_seo_desc(listing: dict, metro: dict) -> str:
+    areas = listing.get("serviceAreas") or []
+    label = metro_nav_label(metro)
+    phone = listing.get("phoneDisplay") or ""
+    brands = listing.get("brands") or []
+    if len(areas) <= 3:
+        area_txt = ", ".join(areas) if areas else label
+    else:
+        area_txt = ", ".join(areas[:3]) + f", and more in {label}"
+    name = listing["name"]
+    brand_bit = f" Brands named: {', '.join(brands[:4])}." if brands else ""
+    candidates = [
+        f"{name} — independent appliance repair serving {area_txt}. Call {phone}.{brand_bit}",
+        f"{name} — independent appliance repair serving {area_txt}. Call {phone}.",
+        f"{name} — independent {label} appliance repair. Call {phone}.",
+        f"{name} — independent appliance repair in {label}. Call {phone}.",
+    ]
+    for desc in candidates:
+        if len(desc) <= 155:
+            return desc
+    return fit_seo(candidates[-1], 155)
+
+
+def badge_img_url(kind: str = "svg") -> str:
+    origin = (site.get("canonicalOrigin") or "https://indieappliancerepair.com").rstrip("/")
+    ext = "svg" if kind == "svg" else "png"
+    return f"{origin}/assets/badges/find-us.{ext}"
+
+
+def shop_badge_html(listing: dict) -> str:
+    listing_abs = absolute_url(listing_url(listing))
+    img = badge_img_url("png")
+    name = listing["name"]
+    return (
+        f'<a href="{listing_abs}">'
+        f'<img src="{img}" alt="Find {name} on Indie Appliance Repair" width="240" height="64">'
+        f"</a>"
+    )
+
+
+def page_for_shops() -> None:
+    page = "for-shops/index.html"
+    svg_url = badge_img_url("svg")
+    png_url = badge_img_url("png")
+    generic = (
+        f'<a href="YOUR-LISTING-URL">\n'
+        f'  <img src="{png_url}" alt="Find us on Indie Appliance Repair" width="240" height="64">\n'
+        f"</a>"
+    )
+    groups = []
+    for metro in live_metros():
+        shops = listings_for_metro(metro["slug"])
+        if not shops:
+            continue
+        items = []
+        for i, l in enumerate(shops):
+            snippet_id = f"badge-{metro['slug']}-{l['slug']}"
+            snippet = shop_badge_html(l)
+            listing_abs = absolute_url(listing_url(l))
+            items.append(f"""
+        <div class="shop-snippet snippet-block">
+          <h3>{e(l["name"])}</h3>
+          <p class="meta">Links to <a href="{e(href(page, listing_url(l)))}">{e(listing_abs)}</a></p>
+          <div class="badge-preview"><img src="{e(href(page, '/assets/badges/find-us.svg'))}" alt="Find us on Indie Appliance Repair" width="240" height="64"></div>
+          <pre id="{e(snippet_id)}">{e(snippet)}</pre>
+          <button type="button" class="btn btn-ghost" data-copy-target="{e(snippet_id)}" data-label="Copy HTML">Copy HTML</button>
+        </div>""")
+        groups.append(
+            f'<section class="section" id="{e(metro["slug"])}-badges">'
+            f"<h2>{e(metro_nav_label(metro))} listings</h2>"
+            + "".join(items)
+            + "</section>"
+        )
+    get_listed = href(page, "/get-listed/")
+    body = f"""
+    <header class="hero">
+      <p class="kicker">For technicians and shop owners</p>
+      <h1>Find-us badge for your website</h1>
+      <p class="lede">If you already have a listing in this directory, you can add a small “Find us on Indie Appliance Repair” badge that links to your page here. It is free. We do not require it, and adding it does not change your listing or create a paid placement.</p>
+    </header>
+    <section class="section prose">
+      <h2>How to use the badge</h2>
+      <ol>
+        <li>Find your shop in the list below, or start from the generic snippet and replace the link with your listing URL.</li>
+        <li>Copy the HTML and paste it on your own website — for example in the footer or on an about page.</li>
+        <li>The image should stay at about 240×64 pixels. You may use the PNG (safer in more website builders) or the SVG.</li>
+        <li>The link must go to your listing page on this site, not to the homepage or another shop.</li>
+      </ol>
+      <p>PNG: <a href="{e(href(page, '/assets/badges/find-us.png'))}">{e(png_url)}</a>. SVG: <a href="{e(href(page, '/assets/badges/find-us.svg'))}">{e(svg_url)}</a>.</p>
+      <h2>Generic snippet</h2>
+      <p>Replace <code>YOUR-LISTING-URL</code> with the address of your listing page (it looks like <code>https://indieappliancerepair.com/phoenix/techs/your-shop-slug/</code>).</p>
+      <div class="snippet-block">
+        <div class="badge-preview"><img src="{e(href(page, '/assets/badges/find-us.svg'))}" alt="Find us on Indie Appliance Repair" width="240" height="64"></div>
+        <pre id="badge-generic">{e(generic)}</pre>
+        <button type="button" class="btn btn-ghost" data-copy-target="badge-generic" data-label="Copy HTML">Copy HTML</button>
+      </div>
+      <p>Not listed yet? Use the <a href="{e(get_listed)}">get listed</a> page. We verify independent and locally owned shops before publishing.</p>
+    </section>
+    {''.join(groups)}
+    """
+    desc = fit_seo(
+        "Copy-paste a free “Find us on Indie Appliance Repair” badge that links to your shop’s listing page. For independent shops already in the directory.",
+        155,
+    )
+    crumbs = [("/", "Home"), ("/for-shops/", "For shops")]
+    write_page(page, layout(page, "Find-Us Badge for Shops — Indie Appliance Repair", desc, body, "get-listed", crumbs))
+
+
 def og_type_for(page_file: str) -> str:
     path = str(page_file).replace("\\", "/")
     if (
@@ -288,6 +845,7 @@ def footer_html(page_file: str) -> str:
       <ul>
         <li><a href="{e(href(page_file, "/about/"))}">About &amp; method</a></li>
         <li><a href="{e(href(page_file, "/get-listed/"))}">Get listed / featured</a></li>
+        <li><a href="{e(href(page_file, "/for-shops/"))}">Find-us badge for shops</a></li>
         <li><a href="{e(href(page_file, "/disclosure/"))}">Affiliate disclosure</a></li>
       </ul>
     </div>
@@ -487,11 +1045,15 @@ def listing_card(page_file: str, listing: dict) -> str:
         areas += ", and more"
     more = href(page_file, listing_url(listing))
     call = tel_href(listing["phone"])
+    brand_line = ""
+    named_brands = listing.get("brands") or []
+    if named_brands:
+        brand_line = f'\n  <p class="meta">Brands named: {e(", ".join(named_brands))}</p>'
     return f"""<article class="listing-card">
   {flags_html(listing)}
   <h3><a href="{e(more)}">{e(listing["name"])}</a></h3>
   <p class="meta">{e(areas)}</p>
-  <p class="meta">Lists: {e(apps)}</p>
+  <p class="meta">Lists: {e(apps)}</p>{brand_line}
   <a class="phone" href="{e(call)}">Call {e(listing["phoneDisplay"])}</a>
   <p class="meta"><a href="{e(more)}">View profile and sources</a></p>
 </article>"""
@@ -713,9 +1275,10 @@ def page_home() -> None:
       </div>
     </section>
     """
-    desc = (
-        "Find independent and locally owned appliance repair technicians in Phoenix, Arizona, "
-        "and Riverside County, California. Call shops directly — not a lead mill."
+    desc = fit_seo(
+        "Find independent appliance repair techs in Phoenix, Arizona, and Riverside County, California. "
+        "Call shops directly — not a lead mill.",
+        155,
     )
     schema = ld_json({
         "@context": "https://schema.org",
@@ -757,7 +1320,7 @@ def page_home() -> None:
     # schema.org url: None would be invalid; strip if empty
     if schema and '"url": null' in schema:
         schema = schema.replace(', "url": null', "")
-    write_page(page, layout(page, "Indie Appliance Repair — Independent techs in Phoenix and Riverside County", desc, body, "home", extra_head=schema + itemlist))
+    write_page(page, layout(page, fit_seo("Independent Appliance Repair in Phoenix & Riverside County", 60), desc, body, "home", extra_head=schema + itemlist))
 
 
 def page_metro(metro: dict) -> None:
@@ -832,6 +1395,10 @@ def page_metro(metro: dict) -> None:
         schema_name = "Independent appliance repair in Riverside County, CA"
 
     cards = "".join(listing_card(page, l) for l in shops)
+    costs_html = typical_repair_costs_html(page, label, metro)
+    brands_html = brands_serviced_html(page, shops, label)
+    faq_items = metro_faq_items(metro, shops, faq_coverage, faq_only)
+    faq_html, faq = faq_block(f"{label} appliance repair questions", faq_items)
     body = f"""
     <header class="hero">
       <p class="kicker">{e(place)}</p>
@@ -842,26 +1409,15 @@ def page_metro(metro: dict) -> None:
     <p class="note">{e(why)}</p>
     <p>Browse by appliance: {app_nav}</p>
     {cities_section}
+    {costs_html}
+    {brands_html}
     <section class="section">
       <h2>{len(shops)} shops in this directory</h2>
       <div class="grid grid-2">{cards}</div>
     </section>
-    <section class="section">
-      <h2>{e(label)} appliance repair questions</h2>
-      <details><summary>Do these shops cover my city?</summary>
-      <p>{e(faq_coverage)}</p></details>
-      <details><summary>Are these the only independent techs in {e(label)}?</summary>
-      <p>{e(faq_only)}</p></details>
-    </section>
+    {faq_html}
     """
-    desc = (
-        f"Independent appliance repair technicians in {place}. "
-        "Call shops directly — not a lead mill."
-    )
-    if metro["slug"] == "phoenix":
-        desc = (
-            "Independent appliance repair technicians serving Phoenix, Mesa, Scottsdale, Chandler, Gilbert, Tempe, and the rest of the Valley."
-        )
+    desc = metro_seo_desc(metro, len(shops))
     schema = ld_json({
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -872,20 +1428,10 @@ def page_metro(metro: dict) -> None:
             for i, l in enumerate(shops)
         ],
     })
-    faq = ld_json({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": "Do these shops cover my city?",
-             "acceptedAnswer": {"@type": "Answer", "text": faq_coverage}},
-            {"@type": "Question", "name": f"Are these the only independent techs in {label}?",
-             "acceptedAnswer": {"@type": "Answer", "text": faq_only}},
-        ],
-    })
     crumbs = [("/", "Home"), (f"/{metro['slug']}/", label)]
     write_page(page, layout(
         page,
-        f"{schema_name} — Indie Appliance Repair",
+        metro_seo_title(metro, len(shops)),
         desc,
         body,
         metro["slug"],
@@ -993,30 +1539,9 @@ def page_subcity(metro: dict, subcity: dict) -> None:
       {lic}
     </section>"""
 
-    faq_items = []
-    if split:
-        faq_items.append((
-            f"How many independent appliance repair shops in this directory serve {name}?",
-            f"{len(shops)} shops in this directory publish {name} on a source we opened: {len(based)} based in {name} and {len(others)} based elsewhere that list it in their service area. This is a researched starting set, not a complete census.",
-        ))
-        faq_items.append((
-            f"Is a shop based in {name} faster to get?",
-            "Not necessarily. Many shops route technicians across several cities, and some out-of-town shops say they have techs who live near their customers. Ask about the next available window and any trip fee when you call.",
-        ))
-    faq_html = ""
-    faq_ld = ""
-    if faq_items:
-        faq_html = '<section class="section"><h2>' + e(name) + " appliance repair questions</h2>" + "".join(
-            f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq_items
-        ) + "</section>"
-        faq_ld = ld_json({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-                for q, a in faq_items
-            ],
-        })
+    costs_html = typical_repair_costs_html(page, name, metro)
+    brands_html = brands_serviced_html(page, shops, name)
+    faq_html, faq_ld = subcity_local_faq(metro, subcity, shops, based, others, split)
 
     body = f"""
     <header class="hero">
@@ -1030,19 +1555,14 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     <p>{app_nav}</p>
     {related_guides_html(page, metro["slug"], subcity["slug"])}
     {listing_sections}
+    {costs_html}
+    {brands_html}
     {tips_html}
     {faq_html}
     """
     region = f"{label}, {state_name}" if metro.get("hubKind") == "county" else state_name
-    desc = (
-        f"Independent appliance repair in {name}, {region}. "
-        + (
-            f"{len(shops)} shops in this directory published this {kind} on a source we opened"
-            + (f", {len(based)} of them based in {name}." if split else ".")
-            if len(shops) != 1
-            else f"1 shop in this directory published this {kind} on a source we opened."
-        )
-    )
+    focus = CITY_TITLE_FOCUS.get((metro["slug"], subcity["slug"]), "Appliance")
+    desc = subcity_seo_desc(name, region, len(shops), based, split, shops, focus)
     schema = ld_json({
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -1056,7 +1576,7 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     crumbs = [("/", "Home"), (f"/{metro['slug']}/", label), (f"/{metro['slug']}/{subcity['slug']}/", name)]
     write_page(page, layout(
         page,
-        f"Appliance repair in {name}, {state} — independent techs",
+        subcity_seo_title(name, state, len(shops), focus),
         desc,
         body,
         metro["slug"],
@@ -1089,10 +1609,7 @@ def page_appliance(metro: dict, app: dict) -> None:
     </section>
     {aff_box(page, "parts-common")}
     """
-    desc = (
-        f"Independent {app['name'].lower()} repair in {place}. "
-        "Shops whose own sites mention this appliance. Call directly — not a lead mill."
-    )
+    desc = appliance_seo_desc(app, place, len(shops), metro["slug"])
     schema = ld_json({
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -1106,7 +1623,7 @@ def page_appliance(metro: dict, app: dict) -> None:
     crumbs = [("/", "Home"), (f"/{metro['slug']}/", label), (f"/{metro['slug']}/{app['pathSegment']}/", f"{app['name']} repair")]
     write_page(page, layout(
         page,
-        f"{app['name']} repair in {label} — independent techs",
+        appliance_seo_title(app, label, len(shops)),
         desc,
         body,
         metro["slug"],
@@ -1210,11 +1727,11 @@ def page_profile(listing: dict) -> None:
       </aside>
     </div>
     """
-    desc = f"{listing['name']} — independent appliance repair serving {areas}. Call {listing['phoneDisplay']}."
+    desc = profile_seo_desc(listing, metro)
     crumbs = [("/", "Home"), (f"/{metro['slug']}/", metro_nav_label(metro)), (listing_url(listing), listing["name"])]
     write_page(page, layout(
         page,
-        f"{listing['name']} — {metro_nav_label(metro)} appliance repair",
+        profile_seo_title(listing, metro),
         desc,
         body,
         metro["slug"],
@@ -1264,7 +1781,7 @@ def page_guide() -> None:
         + aff_box(page, "tools")
     )
     body = body.replace("    </article>", insert + "    </article>", 1)
-    desc = "How to decide whether to repair or replace a refrigerator, washer, dryer, or other home appliance — starting with a real diagnosis."
+    desc = fit_seo("How to decide whether to repair or replace a refrigerator, washer, dryer, or other home appliance — start with a diagnosis.", 155)
     faq = ld_json({
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1276,7 +1793,7 @@ def page_guide() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/guides/repair-vs-replace/", "Repair vs. replace")]
-    write_page(page, layout(page, "Repair or replace an appliance? — Indie Appliance Repair", desc, body, "guides", crumbs, extra_head=faq))
+    write_page(page, layout(page, "Repair or Replace an Appliance? A Practical Guide", desc, body, "guides", crumbs, extra_head=faq))
 
 
 BHGS_GUIDE_PATH = "/guides/check-california-bhgs-registration/"
@@ -1386,9 +1903,9 @@ def page_bhgs_guide() -> None:
       <p>Browse the <a href="{e(riverside)}">Riverside County directory</a> — Riverside, Moreno Valley, Corona, Temecula, Murrieta, Hemet, San Jacinto, Menifee, Perris, Lake Elsinore, and the Coachella Valley. Before you book, look up the shop’s registration with the steps above. Related: <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a>, <a href="{e(href(page, "/compare/independent-vs-chains/"))}">independent shops vs. chains</a>, and <a href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">how to spot a lead-generation repair site</a>.</p>
     </article>
     """
-    desc = (
-        "How to look up a California appliance repair shop's BHGS service dealer registration in the DCA "
-        "License Search, what the results mean, and how to file a complaint. Official sources cited."
+    desc = fit_seo(
+        "Look up a California appliance repair shop’s BHGS registration and citations in the DCA License Search, and how to file a complaint.",
+        155,
     )
     faq = ld_json({
         "@context": "https://schema.org",
@@ -1403,7 +1920,7 @@ def page_bhgs_guide() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), (BHGS_GUIDE_PATH, "Check a BHGS registration")]
-    write_page(page, layout(page, "How to check a California appliance repair shop’s BHGS registration — Indie Appliance Repair", desc, body, "guides", crumbs, extra_head=faq))
+    write_page(page, layout(page, "California BHGS Registration & Citation Lookup", desc, body, "guides", crumbs, extra_head=faq))
 
 
 FEES_PATH = "/riverside-county/service-call-fees/"
@@ -1543,9 +2060,10 @@ def page_rc_fees() -> None:
       </section>
     </article>
     """
-    desc = (
-        f"Service-call and diagnostic fees published by {len(rows)} independent Riverside County appliance repair shops "
-        f"(${lo}–${hi}), what ‘waived with repair’ means, and California’s BHGS rules. Sourced, dated."
+    desc = fit_seo(
+        f"Service-call fees published by {len(rows)} independent Riverside County shops (${lo}–${hi}), "
+        "what “waived with repair” means, and BHGS rules. Sourced and dated.",
+        155,
     )
     faq = ld_json({
         "@context": "https://schema.org",
@@ -1560,7 +2078,7 @@ def page_rc_fees() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), (FEES_PATH, "Service-call fees")]
-    write_page(page, layout(page, "Appliance repair service-call fees in Riverside County (published by local shops) — Indie Appliance Repair", desc, body, "riverside-county", crumbs, extra_head=faq))
+    write_page(page, layout(page, "Riverside County Appliance Repair Service-Call Fees", desc, body, "riverside-county", crumbs, extra_head=faq))
 
 
 PHX_FEES_PATH = "/phoenix/service-call-fees/"
@@ -1703,9 +2221,9 @@ def page_phx_fees() -> None:
       </section>
     </article>
     """
-    desc = (
-        f"Service-call and diagnostic fees published by {len(rows)} independent Phoenix-area appliance repair shops "
-        f"(${lo}–${hi}), plus {len(no_number)} fee policies, ‘waived’ vs. ‘applied’, and what to ask. Sourced, dated."
+    desc = fit_seo(
+        f"Service-call fees published by {len(rows)} independent Phoenix-area shops (${lo}–${hi}), plus {len(no_number)} fee policies, and what “waived” means. Sourced and dated.",
+        155,
     )
     faq = ld_json({
         "@context": "https://schema.org",
@@ -1720,7 +2238,7 @@ def page_phx_fees() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), (PHX_FEES_PATH, "Service-call fees")]
-    write_page(page, layout(page, "Appliance repair service-call fees in Phoenix (published by local shops) — Indie Appliance Repair", desc, body, "phoenix", crumbs, extra_head=faq))
+    write_page(page, layout(page, "Phoenix Appliance Repair Service-Call Fees (Local)", desc, body, "phoenix", crumbs, extra_head=faq))
 
 
 LEADMILL_PATH = "/guides/spot-a-lead-mill-repair-site/"
@@ -1830,9 +2348,9 @@ def page_leadmill_guide() -> None:
       <p>Browse the <a href="{e(riverside)}">Riverside County directory</a> or go straight to a city: {city_links}. Phoenix readers: the same questions apply; see <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a>.</p>
     </article>
     """
-    desc = (
-        "A Riverside County checklist for telling a real local appliance repair shop from a lead-generation "
-        "site: business name and address, BHGS registration, 24/7 and “factory authorized” claims, fees, and reviews."
+    desc = fit_seo(
+        "A checklist for telling a real local appliance repair shop from a lead-generation site: name, address, BHGS registration, 24/7 claims, fees, and reviews.",
+        155,
     )
     faq = ld_json({
         "@context": "https://schema.org",
@@ -1849,7 +2367,7 @@ def page_leadmill_guide() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), (LEADMILL_PATH, "Spot a lead-generation site")]
-    write_page(page, layout(page, "How to tell a real local appliance repair shop from a lead-generation site (Riverside County) — Indie Appliance Repair", desc, body, "guides", crumbs, extra_head=faq))
+    write_page(page, layout(page, "How to Spot a Lead-Mill Appliance Repair Website", desc, body, "guides", crumbs, extra_head=faq))
 
 
 def page_fridge_cv_guide() -> None:
@@ -1979,9 +2497,9 @@ def page_fridge_cv_guide() -> None:
       </section>
     </article>
     """
-    desc = (
-        "Refrigerator stopped cooling in Palm Springs, Palm Desert, or Indio? USDA food-safety steps, manufacturer checks, "
-        f"why desert heat matters, and {len(shops)} local Coachella Valley shops with their published hours."
+    desc = fit_seo(
+        f"Refrigerator stopped cooling in Palm Springs, Palm Desert, or Indio? Food-safety steps, desert-heat notes, and {len(shops)} local shops with published hours.",
+        155,
     )
     schema = ld_json({
         "@context": "https://schema.org",
@@ -2006,7 +2524,7 @@ def page_fridge_cv_guide() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/coachella-valley/", "Coachella Valley"), (FRIDGE_CV_PATH, "Refrigerator not cooling")]
-    write_page(page, layout(page, "Refrigerator not cooling in the Coachella Valley? What to do first — Indie Appliance Repair",
+    write_page(page, layout(page, "Refrigerator Not Cooling in the Coachella Valley?",
                             desc, body, "guides", crumbs, extra_head=schema + faq))
 
 
@@ -2037,9 +2555,9 @@ def page_compare() -> None:
       {aff_box(page, "tools")}
     </article>
     """
-    desc = "How hiring an independent appliance technician differs from calling a national chain or submitting a form on a lead marketplace."
+    desc = fit_seo("How hiring an independent appliance technician differs from calling a national chain or submitting a form on a lead marketplace.", 155)
     crumbs = [("/", "Home"), ("/compare/independent-vs-chains/", "Independent vs. chains")]
-    write_page(page, layout(page, "Independent appliance techs vs. Sears, Mr. Appliance, and Angi", desc, body, "compare", crumbs))
+    write_page(page, layout(page, "Independent Appliance Repair vs Sears, Angi & Chains", desc, body, "compare", crumbs))
 
 
 def page_subzero() -> None:
@@ -2070,9 +2588,9 @@ def page_subzero() -> None:
         "affiliate slots — not a claim that they stock every Sub-Zero part."
     ))}
     """
-    desc = (
-        f"{len(mentioned)} independent or locally based Phoenix-metro appliance shops whose own websites "
-        "mention Sub-Zero service. Not a ranked list."
+    desc = fit_seo(
+        f"{len(mentioned)} independent Phoenix-metro shops whose own websites mention Sub-Zero service. Not a ranked list.",
+        155,
     )
     schema = ld_json({
         "@context": "https://schema.org",
@@ -2085,7 +2603,7 @@ def page_subzero() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/best/sub-zero/", "Shops that list Sub-Zero")]
-    write_page(page, layout(page, "Phoenix shops that list Sub-Zero service — Indie Appliance Repair", desc, body, "guides", crumbs, extra_head=schema))
+    write_page(page, layout(page, "Phoenix Sub-Zero Repair — Independent Shops That List It", desc, body, "guides", crumbs, extra_head=schema))
 
 
 RC_SUBZERO_PATH = "/best/sub-zero/riverside-county/"
@@ -2228,9 +2746,9 @@ def page_rc_subzero() -> None:
       </section>
     </article>
     """
-    desc = (
-        f"{len(mentioned)} independent Riverside County appliance shops whose own sites name Sub-Zero ({len(wolf)} also name Wolf), "
-        f"Coachella Valley and west county, plus what Sub-Zero’s warranty says about certified service. Not ranked."
+    desc = fit_seo(
+        f"{len(mentioned)} independent Riverside County shops whose own sites name Sub-Zero ({len(wolf)} also name Wolf), plus warranty notes. Not a ranked list.",
+        155,
     )
     schema = ld_json({
         "@context": "https://schema.org",
@@ -2255,7 +2773,7 @@ def page_rc_subzero() -> None:
         ],
     })
     crumbs = [("/", "Home"), ("/best/sub-zero/", "Shops that list Sub-Zero"), (RC_SUBZERO_PATH, "Riverside County")]
-    write_page(page, layout(page, "Sub-Zero and Wolf repair in Riverside County, CA: independent shops that list them — Indie Appliance Repair",
+    write_page(page, layout(page, "Sub-Zero & Wolf Repair in Riverside County, CA",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
@@ -2320,11 +2838,13 @@ def page_get_listed() -> None:
       </ul>
       <h2>Featured placements</h2>
       <p>Paid featured options may come later. Nothing is for sale now, and no featured or sponsored placements have been sold. If we offer them, they will stay clearly labeled.</p>
+      <h2>Already listed?</h2>
+      <p>You can add a free “Find us on Indie Appliance Repair” badge that links to your listing page. Copy the HTML from the <a href="{e(href(page, "/for-shops/"))}">for shops badge page</a>.</p>
     </section>
     """
-    desc = "Request a free listing in the Indie Appliance Repair directory by email. Independent shops only. Featured placements, if offered, will be clearly labeled."
+    desc = fit_seo("Request a free listing in the Indie Appliance Repair directory by email. Independent shops only. Featured placements, if offered, stay labeled.", 155)
     crumbs = [("/", "Home"), ("/get-listed/", "Get listed")]
-    write_page(page, layout(page, "Get listed or request a featured listing — Indie Appliance Repair", desc, body, "get-listed", crumbs))
+    write_page(page, layout(page, "Get Listed on Indie Appliance Repair (Free for Shops)", desc, body, "get-listed", crumbs))
 
 
 def page_disclosure() -> None:
@@ -2345,9 +2865,9 @@ def page_disclosure() -> None:
       <p>Listing facts come from sources recorded on each profile. We do not sell the right to hide a competitor or to publish a fake review. See <a href="{e(href(page, "/about/"))}">About &amp; method</a>.</p>
     </article>
     """
-    desc = "Affiliate and advertising disclosure for Indie Appliance Repair. Placeholder slots exist; no live tracking links or paid listings as of this build."
+    desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. Placeholder slots exist; no live tracking links or paid listings as of this build.", 155)
     crumbs = [("/", "Home"), ("/disclosure/", "Affiliate disclosure")]
-    write_page(page, layout(page, "Affiliate and advertising disclosure — Indie Appliance Repair", desc, body, "home", crumbs))
+    write_page(page, layout(page, "Affiliate and Advertising Disclosure", desc, body, "home", crumbs))
 
 
 def page_about() -> None:
@@ -2371,9 +2891,9 @@ def page_about() -> None:
       <p>Use the <a href="{e(href(page, "/get-listed/"))}">Get listed</a> page to request an addition or a correction by email. Listings are free for independent and locally owned shops.</p>
     </article>
     """
-    desc = "How Indie Appliance Repair researches listings, why Phoenix and Riverside County are the first markets, and what we will not invent."
+    desc = fit_seo("How Indie Appliance Repair researches listings, why Phoenix and Riverside County are the first markets, and what we will not invent.", 155)
     crumbs = [("/", "Home"), ("/about/", "About")]
-    write_page(page, layout(page, "About Indie Appliance Repair", desc, body, "home", crumbs))
+    write_page(page, layout(page, "About Indie Appliance Repair, an Independent Directory", desc, body, "home", crumbs))
 
 
 def page_404() -> None:
@@ -2463,6 +2983,7 @@ def main() -> None:
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
     page_get_listed(); remember("get-listed/index.html")
+    page_for_shops(); remember("for-shops/index.html")
     page_disclosure(); remember("disclosure/index.html")
     page_about(); remember("about/index.html")
     page_404()

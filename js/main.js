@@ -40,4 +40,24 @@
       }
     });
   }
+
+
+  document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!el) return;
+      var text = el.textContent || el.value || "";
+      function done() {
+        var original = btn.getAttribute("data-label") || "Copy HTML";
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = original; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          /* fallback below */
+        });
+      }
+    });
+  });
+
 })();
