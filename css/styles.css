@@ -324,6 +324,10 @@ th { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; colo
 }
 .aff-link:hover { background: var(--paper-2); }
 .aff-box-foot { margin: 0; font-size: 0.88rem; }
+.aff-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.aff-banner { margin: 0.2rem 0 0.7rem; }
+.aff-banner img { display: block; max-width: 100%; height: auto; }
+.profile-side .aff-box { max-width: 100%; }
 
 h3.metro-cats {
   margin: 1.25rem 0 0.75rem;

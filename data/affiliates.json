@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-18",
-  "notes": "A placement box renders only when at least one of its programs has enabled set to true and a real trackingUrl. After a program is approved: paste the tracking URL, set enabled to true, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md.",
+  "updated": "2026-12-01",
+  "notes": "A placement box or page unit renders only when the program has enabled set to true, a real trackingUrl, and (if set) a matching allowedPathPrefixes or allowedPaths for that page. After a program is approved: paste the tracking URL, set enabled to true, set any geo path limits, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md.",
   "programs": {
     "appliancepartspros": {
       "id": "appliancepartspros",
@@ -78,10 +78,30 @@
       "id": "choicehomewarranty",
       "name": "Choice Home Warranty",
       "role": "warranty",
-      "enabled": false,
-      "trackingUrl": "",
+      "enabled": true,
+      "trackingUrl": "https://www.jdoqocy.com/click-101932122-12337172",
       "fallbackUrl": "https://www.choicehomewarranty.com/",
-      "label": "Choice Home Warranty"
+      "label": "Choice Home Warranty",
+      "impressionPixel": "https://www.ftjcfx.com/image-101932122-12337172",
+      "anchor": "First Month Free with Purchase!",
+      "offerCopy": "Never pay for covered home repairs again.",
+      "network": "Commission Junction (CJ)",
+      "advertiserId": "4593144",
+      "pageUnit": true,
+      "allowedPathPrefixes": [
+        "/phoenix/"
+      ],
+      "allowedPaths": [
+        "/best/sub-zero/"
+      ],
+      "geoNote": "Links appear only on Phoenix, Arizona pages, because Choice Home Warranty does not pay commissions on leads from California, Iowa, Utah, or Washington.",
+      "banner": {
+        "href": "https://www.dpbolvw.net/click-101932122-13073569",
+        "src": "https://www.ftjcfx.com/image-101932122-13073569",
+        "width": 300,
+        "height": 250,
+        "alt": "Choice Home Warranty: Protect Your Home"
+      }
     },
     "upsie": {
       "id": "upsie",

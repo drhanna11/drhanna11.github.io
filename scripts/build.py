@@ -863,15 +863,39 @@ def footer_html(page_file: str) -> str:
 
 
 
+def page_url_path(page_file: str) -> str:
+    """Canonical site path for a generated page file, e.g. phoenix/glendale/index.html -> /phoenix/glendale/."""
+    if page_file == "index.html":
+        return "/"
+    if page_file.endswith("404.html"):
+        return "/404.html"
+    return "/" + str(Path(page_file).parent).replace("\\", "/") + "/"
+
+
 def aff_is_live(program: dict) -> bool:
     """A program is active only when enabled is true and a tracking URL is set."""
     return bool(program.get("enabled") and str(program.get("trackingUrl") or "").strip())
 
 
+def aff_allowed_on_page(program: dict, page_file: str) -> bool:
+    """Honor optional allowedPaths (exact) and allowedPathPrefixes. Denied prefixes always win."""
+    path = page_url_path(page_file)
+    for prefix in program.get("deniedPathPrefixes") or []:
+        if path.startswith(prefix):
+            return False
+    prefixes = program.get("allowedPathPrefixes") or []
+    exact = program.get("allowedPaths") or []
+    if not prefixes and not exact:
+        return True
+    if path in exact:
+        return True
+    return any(path.startswith(prefix) for prefix in prefixes)
+
+
 def aff_href(page_file: str, program_id: str) -> tuple[str, bool]:
-    """Return (href, is_live). Inactive programs are not rendered."""
+    """Return (href, is_live_on_this_page). Inactive or geo-blocked programs are not rendered."""
     program = AFF_PROGRAMS.get(program_id) or {}
-    if aff_is_live(program):
+    if aff_is_live(program) and aff_allowed_on_page(program, page_file):
         return str(program["trackingUrl"]).strip(), True
     return "", False
 
@@ -890,15 +914,65 @@ def aff_link(page_file: str, program_id: str, label: str | None = None) -> str:
     )
 
 
+def aff_program_unit(page_file: str, program_id: str) -> str:
+    """Labeled text-link + optional banner unit for one live, page-scoped program."""
+    program = AFF_PROGRAMS.get(program_id)
+    if not program:
+        return ""
+    url, live = aff_href(page_file, program_id)
+    if not live or not url:
+        return ""
+    disclosure = href(page_file, "/disclosure/")
+    name = program.get("name") or program_id
+    anchor = program.get("anchor") or program.get("label") or name
+    offer = program.get("offerCopy") or ""
+    intro = (
+        f"If you want a plan that may cover future home repairs, {name} offers a free quote form. "
+        "A home warranty is a different product from hiring a local technician, and the company may dispatch its own network."
+    )
+    offer_html = f" {e(offer)}" if offer else ""
+    pixel = str(program.get("impressionPixel") or "").strip()
+    pixel_html = (
+        f'<img src="{e(pixel)}" width="1" height="1" border="0" alt="">'
+        if pixel else ""
+    )
+    link = (
+        f'<a class="aff-link" href="{e(url)}" data-aff="{e(program_id)}"'
+        f' rel="sponsored nofollow noopener noreferrer" target="_blank">{e(anchor)}</a>'
+    )
+    banner = program.get("banner") or {}
+    banner_html = ""
+    if banner.get("href") and banner.get("src"):
+        width = int(banner.get("width") or 300)
+        height = int(banner.get("height") or 250)
+        alt = banner.get("alt") or name
+        banner_html = (
+            f'<p class="aff-banner"><a href="{e(banner["href"])}" target="_top" rel="sponsored nofollow">'
+            f'<img src="{e(banner["src"])}" width="{width}" height="{height}" '
+            f'alt="{e(alt)}" border="0" loading="lazy"></a></p>'
+        )
+    return (
+        f'<aside class="aff-box" data-aff="{e(program_id)}" aria-label="Advertisement">'
+        f'<p class="aff-box-kicker">Advertisement &middot; affiliate link</p>'
+        f"<h2>{e(name)}</h2>"
+        f"<p>{e(intro)}{offer_html}</p>"
+        f'<p class="aff-cta">{link}{pixel_html}</p>'
+        f"{banner_html}"
+        f'<p class="aff-box-foot">We may earn a commission if you request a quote through these links. '
+        f'<a href="{e(disclosure)}">Affiliate disclosure</a></p>'
+        "</aside>\n"
+    )
+
+
 def aff_box(page_file: str, placement_id: str, extra_intro: str | None = None) -> str:
-    """Labeled affiliate slot. Renders only when at least one program in the placement is live."""
+    """Labeled affiliate slot. Renders only when at least one program in the placement is live on this page."""
     placement = AFF_PLACEMENTS.get(placement_id)
     if not placement:
         return ""
     links = []
     for pid in placement.get("programs") or []:
         program = AFF_PROGRAMS.get(pid)
-        if not program or not aff_is_live(program):
+        if not program or not aff_is_live(program) or not aff_allowed_on_page(program, page_file):
             continue
         link = aff_link(page_file, pid)
         if link:
@@ -1413,6 +1487,7 @@ def page_metro(metro: dict) -> None:
       <h2>{len(shops)} shops in this directory</h2>
       <div class="grid grid-2">{cards}</div>
     </section>
+    {aff_program_unit(page, "choicehomewarranty")}
     {faq_html}
     """
     desc = metro_seo_desc(metro, len(shops))
@@ -1553,6 +1628,7 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     <p>{app_nav}</p>
     {related_guides_html(page, metro["slug"], subcity["slug"])}
     {listing_sections}
+    {aff_program_unit(page, "choicehomewarranty")}
     {costs_html}
     {brands_html}
     {tips_html}
@@ -1606,6 +1682,7 @@ def page_appliance(metro: dict, app: dict) -> None:
       <div class="grid grid-2">{cards}</div>
     </section>
     {aff_box(page, "parts-common")}
+    {aff_program_unit(page, "choicehomewarranty")}
     """
     desc = appliance_seo_desc(app, place, len(shops), metro["slug"])
     schema = ld_json({
@@ -1722,6 +1799,7 @@ def page_profile(listing: dict) -> None:
           <p><a class="btn btn-call" href="{e(tel_href(listing['phone']))}">Call {e(listing['phoneDisplay'])}</a></p>
           <p class="fine-print">Ask about today’s availability, the service-call fee, and whether your brand and ZIP are covered.</p>
         </div>
+        {aff_program_unit(page, "choicehomewarranty")}
       </aside>
     </div>
     """
@@ -2209,6 +2287,7 @@ def page_phx_fees() -> None:
 
       <p class="note">Run a shop on this list and your fee changed? Or publish a fee we missed? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> and include the URL where the fee is posted.</p>
 
+      {aff_program_unit(page, "choicehomewarranty")}
       <section class="sources" aria-label="Sources">
         <h2>Sources</h2>
         <ul>
@@ -2585,6 +2664,7 @@ def page_subzero() -> None:
         "Specialty brands sometimes need OEM or specialty parts. These general parts catalogs are reserved "
         "affiliate slots — not a claim that they stock every Sub-Zero part."
     ))}
+    {aff_program_unit(page, "choicehomewarranty")}
     """
     desc = fit_seo(
         f"{len(mentioned)} independent Phoenix-metro shops whose own websites mention Sub-Zero service. Not a ranked list.",
@@ -2847,21 +2927,37 @@ def page_get_listed() -> None:
 
 def page_disclosure() -> None:
     page = "disclosure/index.html"
+    live = [prog for prog in AFF_PROGRAMS.values() if aff_is_live(prog)]
+    if live:
+        items = []
+        for prog in live:
+            network = prog.get("network") or "an affiliate network"
+            geo = (prog.get("geoNote") or "").strip()
+            geo_bit = f" {e(geo)}" if geo else ""
+            items.append(f"<li><strong>{e(prog.get('name') or prog.get('id'))}</strong> via {e(network)}.{geo_bit}</li>")
+        status = f"""      <p><strong>As of {e(TODAY)}, this site includes clearly labeled affiliate links for the programs below.</strong> We may earn a commission if you use those links. This site has no paid featured listings and no sponsored posts.</p>
+      <ul>
+        {"".join(items)}
+      </ul>
+      <p>Affiliate links are marked as an advertisement or sponsored link on the page where they appear. A home warranty or product-protection plan is a different product from hiring a local technician, and the company may dispatch its own network.</p>"""
+        desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair, including live Choice Home Warranty links via Commission Junction on Phoenix pages.", 155)
+    else:
+        status = f"""      <p><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links, no paid featured listings, and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company.</p>"""
+        desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. No live tracking links or paid listings as of this build.", 155)
     body = f"""
     <article class="prose hero">
       <p class="kicker">Legal</p>
       <h1>Affiliate and advertising disclosure</h1>
-      <p><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links, no paid featured listings, and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company.</p>
-      <h2>What we may do later</h2>
-      <p>If we join an affiliate program, we will add clearly labeled links on relevant guide or comparison pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
-      <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then warranty or product-protection plans. Warranty links, if used, will stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
+{status}
+      <h2>What we may add later</h2>
+      <p>If we join additional affiliate programs, we will add clearly labeled links on relevant pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
+      <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then other warranty or product-protection plans. Warranty links stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
       <h2>Featured listings and sponsorships</h2>
       <p>We may later offer shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Featured and sponsored listings will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot. No such placements have been sold.</p>
       <h2>Editorial standard</h2>
       <p>Listing facts come from sources recorded on each profile. We do not sell the right to hide a competitor or to publish a fake review. See <a href="{e(href(page, "/about/"))}">About &amp; method</a>.</p>
     </article>
     """
-    desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. No live tracking links or paid listings as of this build.", 155)
     crumbs = [("/", "Home"), ("/disclosure/", "Affiliate disclosure")]
     write_page(page, layout(page, "Affiliate and Advertising Disclosure", desc, body, "home", crumbs))
 
