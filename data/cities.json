@@ -157,6 +157,46 @@
           }
         ],
         "splitBased": true
+      },
+      {
+        "slug": "glendale",
+        "name": "Glendale",
+        "match": [
+          "Glendale"
+        ],
+        "blurb": "Glendale is the gateway to the West Valley, running from the historic downtown and Catlin Court north past Thunderbird Road to Arrowhead Ranch, and west toward the stadium and Westgate area and Luke Air Force Base. West Valley shops and central Phoenix shops both name it in their service areas. This page lists every shop in the directory that names Glendale on a source we opened, with shops whose published address is in Glendale first. Always confirm your ZIP when you call, because far-north and far-west addresses can sit at the edge of a shop's route.",
+        "tips": [
+          "Low water pressure only at certain hours? The City of Glendale says pressure can drop during peak demand, about 6 to 8 a.m. and 6 to 9 p.m. A washer, dishwasher, or ice maker that fills slowly or throws a fill error only at those times may not be broken. Try it at another time of day, and tell the shop what you saw. The city asks residents to report permanent low pressure for a pressure check (623-930-2700).",
+          "Discolored water after hydrant work? The city flushes and tests fire hydrants every January through May and says water can turn temporarily yellow, brown, or reddish during that work. It says to run cold water for a few minutes until it clears, and to call Water Services (623-930-4100) if it stays discolored after several hours. Wait for clear water before you start a load of white laundry or replace a refrigerator water filter.",
+          "Strange smell in the laundry room? The city disinfects with chlorine dioxide and says it can mix with household odors (from new carpet, paint, cleaners, and similar products) and smell like kerosene or chemicals, often stronger in closed rooms such as laundry rooms. The city says this has no known health concern. If the smell is near a gas dryer or range and smells like gas (rotten eggs), leave the house and call your gas company instead.",
+          "The city says its water comes from the Salt and Verde rivers (through SRP), the Colorado River (through the CAP canal), and a limited amount of groundwater, and that taste can change with the seasons. Mineral scale is a common factor in dishwasher, ice maker, and refrigerator water-line problems, so mention white buildup or slow water flow when you call. The city's yearly water quality reports are linked from its Water Services page.",
+          "If you rent, call your landlord or property manager first. Arizona's landlord-tenant law (A.R.S. 33-1324) says a landlord must keep appliances the landlord supplied in good and safe working order. Report the problem in writing and check your lease before you hire a shop yourself. This is general information, not legal advice.",
+          "Ask about the service-call or diagnosis fee up front, and ask whether it is waived if you go ahead with the repair. Our Phoenix service-call fees page lists the fees Valley shops have published, with the date we read them.",
+          "Watch for look-alike sites. A domain that once belonged to a local Glendale repair business now forwards callers to a phone-routing service with an out-of-state number. Before you call, make sure the website names the business, its owner or address, and a local phone number that matches other listings."
+        ],
+        "tipSources": [
+          {
+            "label": "City of Glendale: Your Water (supply, pressure, odor)",
+            "url": "https://www.glendaleaz.gov/Live/City-Services/Water-Services/Your-Water"
+          },
+          {
+            "label": "City of Glendale Water Services (hydrant maintenance, water quality reports)",
+            "url": "https://www.glendaleaz.gov/Live/City-Services/Water-Services"
+          },
+          {
+            "label": "Arizona Revised Statutes 33-1324 (landlord to maintain fit premises)",
+            "url": "https://www.azleg.gov/ars/33/01324.htm"
+          },
+          {
+            "label": "Phoenix service-call fees (this site)",
+            "url": "https://indieappliancerepair.com/phoenix/service-call-fees/"
+          },
+          {
+            "label": "How to spot a lead-generation repair site (this site)",
+            "url": "https://indieappliancerepair.com/guides/spot-a-lead-mill-repair-site/"
+          }
+        ],
+        "splitBased": true
       }
     ],
     "licenseSearchUrl": "https://azroc.my.site.com/AZRoc/s/contractor-search",

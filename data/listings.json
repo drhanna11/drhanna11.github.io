@@ -3841,5 +3841,163 @@
         "facts": "about text, $85 service call, free with repair"
       }
     ]
+  },
+  {
+    "id": "a1-teds-appliances",
+    "name": "A1 Ted's Appliances",
+    "slug": "a1-teds-appliances",
+    "citySlug": "phoenix",
+    "phone": "6239373180",
+    "phoneDisplay": "(623) 937-3180",
+    "website": "https://a1tedsappliance.com/",
+    "email": "tedsappliance6108@gmail.com",
+    "address": {
+      "street": "6108 West Glendale Avenue",
+      "city": "Glendale",
+      "state": "AZ",
+      "zip": "85301"
+    },
+    "addressNotes": "Shop address as published in the footer of the shop's own website.",
+    "serviceAreas": [
+      "Glendale",
+      "Maricopa County"
+    ],
+    "appliances": [
+      "washer",
+      "dryer",
+      "dishwasher",
+      "oven-range"
+    ],
+    "brands": [],
+    "brandsNote": "The homepage says it services all major brands but does not list them; confirm your brand and model when you call.",
+    "hours": "Monday–Friday 8:00 a.m.–5:00 p.m.; Saturday 9:00 a.m.–4:00 p.m.; Sunday closed. The site says extended hours are available by appointment and that 24-hour emergency service is available (per the site footer).",
+    "flags": [
+      "family-owned"
+    ],
+    "license": null,
+    "facts": [
+      "The homepage calls A1 Ted's Appliances a third-generation, family-owned business that sells new and used appliances as well as repairing them.",
+      "The homepage says the company has over 30 years of experience in appliance repair and is BBB-accredited (the shop's claim; check the BBB site if that matters to you).",
+      "The site says it offers same-day service calls and warranties on parts and labor, and a free phone consultation.",
+      "The repair page names oven, dishwasher, and washer repair and says it also provides appliance maintenance for property managers; the installation section mentions dryers and ovens.",
+      "The repair page says retired and active-duty military get 10% off all parts (confirm when you call).",
+      "Financing through Acima is advertised in the site footer."
+    ],
+    "sources": [
+      {
+        "url": "https://a1tedsappliance.com/",
+        "accessed": "2026-11-30",
+        "facts": "name, phone, email, address, hours, family-owned, third generation, 30+ years, BBB-accredited claim, same-day service, warranties, new and used sales, financing"
+      },
+      {
+        "url": "https://a1tedsappliance.com/appliance-repair/",
+        "accessed": "2026-11-30",
+        "facts": "oven, dishwasher, washer repair; property-management maintenance; 10% military discount on parts"
+      },
+      {
+        "url": "https://a1tedsappliance.com/about-us/",
+        "accessed": "2026-11-30",
+        "facts": "family-owned and operated, serves Glendale and Maricopa County, free phone consultation"
+      }
+    ]
+  },
+  {
+    "id": "elite-appliance-repair",
+    "name": "Elite Appliance Repair",
+    "slug": "elite-appliance-repair",
+    "citySlug": "phoenix",
+    "phone": "6238663677",
+    "phoneDisplay": "(623) 866-3677",
+    "website": "https://www.eliteappliancesrepair.com/",
+    "email": "eliteappliancerepairservice@gmail.com",
+    "address": {
+      "street": "11719 W. Patrick Ct",
+      "city": "Sun City",
+      "state": "AZ",
+      "zip": "85373"
+    },
+    "addressNotes": "The site lists a Sun City location (address above) and a Goodyear location (phone only) for the Valley, plus a Pinetop location (962 E White Mountain Blvd, Suite 3) for the White Mountains. Its page titles say “Pinetop & Glendale.” Confirm which location will serve you when you call. This is not Elite Sub-Zero Appliance Repair, which is not listed in this directory.",
+    "serviceAreas": [
+      "Avondale",
+      "Buckeye",
+      "El Mirage",
+      "Glendale",
+      "Goodyear",
+      "Laveen",
+      "Litchfield Park",
+      "Paradise Valley",
+      "Peoria",
+      "Phoenix",
+      "Scottsdale",
+      "Sun City",
+      "Sun City West",
+      "Surprise",
+      "Waddell",
+      "Youngtown",
+      "Carefree"
+    ],
+    "appliances": [
+      "washer",
+      "dryer",
+      "refrigerator",
+      "dishwasher",
+      "oven-range",
+      "microwave"
+    ],
+    "brands": [
+      "Admiral",
+      "Amana",
+      "Bosch",
+      "Fisher & Paykel",
+      "Frigidaire",
+      "GE",
+      "Hotpoint",
+      "JennAir",
+      "Kenmore",
+      "KitchenAid",
+      "LG",
+      "Maytag",
+      "Samsung",
+      "Speed Queen",
+      "Sub-Zero",
+      "U-Line",
+      "Whirlpool"
+    ],
+    "brandsNote": "The About page lists these and more (including Crosley, Estate, Five Star, Gibson, Kelvinator, Magic Chef, Roper, Tappan, and Westinghouse) and mentions Sub-Zero appliance service. That is the shop's claim; confirm your model when you call.",
+    "hours": "Monday–Friday 8:00 a.m.–5:00 p.m.; Saturday and Sunday closed (per the homepage).",
+    "flags": [
+      "family-owned",
+      "owner-operated"
+    ],
+    "license": null,
+    "facts": [
+      "The About page says the owner, Steven, is the owner/operator and has been an appliance technician in the Valley for 10 years, and describes Elite Appliance Repair LLC as family-owned and operated.",
+      "The homepage says all repairs come with a warranty and advertises same-day service.",
+      "The services page names washers, dryers, refrigerators, ovens and cooktops, microwaves (over-the-range, built-in, and countertop), dishwashers, and garbage disposals, and says technicians keep most common parts on the vehicle.",
+      "The services page lists the West Valley cities its Goodyear location serves, including Glendale, Peoria, Surprise, Sun City, Avondale, and Goodyear, plus Phoenix, Scottsdale, and Paradise Valley; the contact page adds Carefree.",
+      "The About page says the company was voted Best of the White Mountains 2024 and 2025 (Home Improvement), which refers to its Pinetop area."
+    ],
+    "sources": [
+      {
+        "url": "https://www.eliteappliancesrepair.com/",
+        "accessed": "2026-11-30",
+        "facts": "name, phone, email, locations, family-owned, warranty, same-day service, hours"
+      },
+      {
+        "url": "https://www.eliteappliancesrepair.com/about-us",
+        "accessed": "2026-11-30",
+        "facts": "owner/operator Steven, 10 years in the Valley, brands, Sub-Zero service claim, Best of the White Mountains"
+      },
+      {
+        "url": "https://www.eliteappliancesrepair.com/our-services",
+        "accessed": "2026-11-30",
+        "facts": "appliances, parts on vehicle, Goodyear-location service cities"
+      },
+      {
+        "url": "https://www.eliteappliancesrepair.com/contact-us",
+        "accessed": "2026-11-30",
+        "facts": "service areas including Carefree, locations, phones"
+      }
+    ]
   }
 ]
