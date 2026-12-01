@@ -864,15 +864,16 @@ def footer_html(page_file: str) -> str:
 
 
 def aff_is_live(program: dict) -> bool:
+    """A program is active only when enabled is true and a tracking URL is set."""
     return bool(program.get("enabled") and str(program.get("trackingUrl") or "").strip())
 
 
 def aff_href(page_file: str, program_id: str) -> tuple[str, bool]:
-    """Return (href, is_live). Pending programs point at the disclosure page."""
+    """Return (href, is_live). Inactive programs are not rendered."""
     program = AFF_PROGRAMS.get(program_id) or {}
     if aff_is_live(program):
         return str(program["trackingUrl"]).strip(), True
-    return href(page_file, "/disclosure/#affiliate-placeholders"), False
+    return "", False
 
 
 def aff_link(page_file: str, program_id: str, label: str | None = None) -> str:
@@ -880,47 +881,39 @@ def aff_link(page_file: str, program_id: str, label: str | None = None) -> str:
     if not program:
         return ""
     url, live = aff_href(page_file, program_id)
+    if not live or not url:
+        return ""
     text_label = label or program.get("label") or program.get("name") or program_id
-    cls = "aff-link" + ("" if live else " is-pending")
-    pending = "" if live else ' data-aff-pending="true"'
-    target = ' target="_blank"' if live else ""
-    extra_rel = " noopener noreferrer" if live else ""
     return (
-        f'<a class="{cls}" href="{e(url)}" data-aff="{e(program_id)}"{pending}'
-        f' rel="sponsored nofollow{extra_rel}"{target}>{e(text_label)}</a>'
+        f'<a class="aff-link" href="{e(url)}" data-aff="{e(program_id)}"'
+        f' rel="sponsored nofollow noopener noreferrer" target="_blank">{e(text_label)}</a>'
     )
 
 
 def aff_box(page_file: str, placement_id: str, extra_intro: str | None = None) -> str:
-    """Labeled affiliate slot. Harmless until trackingUrl is filled in."""
+    """Labeled affiliate slot. Renders only when at least one program in the placement is live."""
     placement = AFF_PLACEMENTS.get(placement_id)
     if not placement:
         return ""
     links = []
     for pid in placement.get("programs") or []:
-        if pid not in AFF_PROGRAMS:
+        program = AFF_PROGRAMS.get(pid)
+        if not program or not aff_is_live(program):
             continue
-        links.append(f"<li>{aff_link(page_file, pid)}</li>")
+        link = aff_link(page_file, pid)
+        if link:
+            links.append(f"<li>{link}</li>")
     if not links:
         return ""
     intro = extra_intro or placement.get("intro") or ""
-    disclosure = href(page_file, "/disclosure/#affiliate-placeholders")
-    any_live = any(
-        aff_is_live(AFF_PROGRAMS[pid]) for pid in placement.get("programs") or [] if pid in AFF_PROGRAMS
-    )
-    status = "some links in this box may earn a commission" if any_live else "links are not active yet"
-    pending_note = ""
-    if not any_live:
-        pending_note = (
-            " <strong>These are placeholders.</strong> They go to our disclosure page, not to a retailer, "
-            "and we do not earn a commission from them until a program is approved and a tracking link is installed."
-        )
+    disclosure = href(page_file, "/disclosure/")
+    kicker = placement.get("kicker") or "Affiliate placement"
     title = e(placement.get("title") or "Related products")
     return (
         f'<aside class="aff-box" data-aff-placement="{e(placement_id)}" aria-label="Affiliate placement">'
-        f'<p class="aff-box-kicker">Affiliate placement &middot; {e(status)}</p>'
+        f'<p class="aff-box-kicker">{e(kicker)} &middot; some links in this box may earn a commission</p>'
         f"<h2>{title}</h2>"
-        f"<p>{e(intro)}{pending_note}</p>"
+        f"<p>{e(intro)}</p>"
         f'<ul class="aff-actions">{"".join(links)}</ul>'
         f'<p class="aff-box-foot"><a href="{e(disclosure)}">Affiliate disclosure</a></p>'
         "</aside>\n"
@@ -2858,11 +2851,9 @@ def page_disclosure() -> None:
     <article class="prose hero">
       <p class="kicker">Legal</p>
       <h1>Affiliate and advertising disclosure</h1>
-      <p id="affiliate-placeholders"><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links, no paid featured listings, and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company.</p>
-      <h2>Placeholder slots</h2>
-      <p>Some guide, comparison, “best for,” and city-and-appliance pages include clearly labeled “Affiliate placement” boxes. Those boxes reserve space for parts, tools, replacement-appliance, or warranty links. Until a program is approved and a tracking URL is added to our link configuration, those buttons point here — not to a merchant — and use <code>rel="sponsored nofollow"</code>. They are not live affiliate links.</p>
-      <p>When a program is approved, we will turn on the tracking URL, keep the sponsored label, and update this page so it lists the programs actually in use.</p>
+      <p><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links, no paid featured listings, and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company.</p>
       <h2>What we may do later</h2>
+      <p>If we join an affiliate program, we will add clearly labeled links on relevant guide or comparison pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
       <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then warranty or product-protection plans. Warranty links, if used, will stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
       <h2>Featured listings and sponsorships</h2>
       <p>We may later offer shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Featured and sponsored listings will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot. No such placements have been sold.</p>
@@ -2870,7 +2861,7 @@ def page_disclosure() -> None:
       <p>Listing facts come from sources recorded on each profile. We do not sell the right to hide a competitor or to publish a fake review. See <a href="{e(href(page, "/about/"))}">About &amp; method</a>.</p>
     </article>
     """
-    desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. Placeholder slots exist; no live tracking links or paid listings as of this build.", 155)
+    desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. No live tracking links or paid listings as of this build.", 155)
     crumbs = [("/", "Home"), ("/disclosure/", "Affiliate disclosure")]
     write_page(page, layout(page, "Affiliate and Advertising Disclosure", desc, body, "home", crumbs))
 

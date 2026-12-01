@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-18",
-  "notes": "Drop a real tracking URL into programs.<id>.trackingUrl and set enabled to true after a program is approved. Until then the build writes placeholder hrefs that point at /disclosure/#affiliate-placeholders. Do not invent rates here; see MONETIZATION.md.",
+  "notes": "A placement box renders only when at least one of its programs has enabled set to true and a real trackingUrl. After a program is approved: paste the tracking URL, set enabled to true, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md.",
   "programs": {
     "appliancepartspros": {
       "id": "appliancepartspros",
@@ -107,36 +107,52 @@
       "id": "parts-common",
       "kicker": "Affiliate placement",
       "title": "Common parts for this repair",
-      "intro": "If you already have a model number and want to look up a part or diagram yourself, these are the parts catalogs we plan to link once an affiliate program is approved. A local technician can also source the part for you.",
-      "programs": ["appliancepartspros", "repairclinic", "searspartsdirect", "partselect"]
+      "intro": "If you already have a model number and want to look up a part or diagram yourself, these catalogs can help. A local technician can also source the part for you.",
+      "programs": [
+        "appliancepartspros",
+        "repairclinic",
+        "searspartsdirect",
+        "partselect"
+      ]
     },
     "parts-ge": {
       "id": "parts-ge",
       "kicker": "Affiliate placement",
       "title": "Genuine GE parts and filters",
-      "intro": "For GE and Profile appliances, a manufacturer parts store is one place to check a filter or OEM part. This placement is reserved until the official program is approved.",
-      "programs": ["ge-parts"]
+      "intro": "For GE and Profile appliances, a manufacturer parts store is one place to check a filter or OEM part.",
+      "programs": [
+        "ge-parts"
+      ]
     },
     "tools": {
       "id": "tools",
       "kicker": "Affiliate placement",
       "title": "Tools people use for simple checks",
-      "intro": "A basic multimeter or hand tool is sometimes enough for a homeowner safety check, but sealed-system and live-voltage work belong with a technician. Links will go live only after a tools program is approved.",
-      "programs": ["harborfreight"]
+      "intro": "A basic multimeter or hand tool is sometimes enough for a homeowner safety check, but sealed-system and live-voltage work belong with a technician.",
+      "programs": [
+        "harborfreight"
+      ]
     },
     "replace-appliance": {
       "id": "replace-appliance",
       "kicker": "Affiliate placement",
       "title": "If you are replacing the machine",
-      "intro": "After a written diagnosis, some people compare the repair quote with a new unit. These retailer placements are reserved until a program is approved. We are not recommending a brand or model here.",
-      "programs": ["ajmadison", "whirlpool"]
+      "intro": "After a written diagnosis, some people compare the repair quote with a new unit. We are not recommending a brand or model here.",
+      "programs": [
+        "ajmadison",
+        "whirlpool"
+      ]
     },
     "warranty-protect": {
       "id": "warranty-protect",
       "kicker": "Affiliate placement",
       "title": "Protect it next time",
-      "intro": "A home warranty or product-protection plan is a different product from hiring a local technician, and the company may dispatch its own network. Compare terms carefully. These links are placeholders; we do not currently earn a commission from them.",
-      "programs": ["choicehomewarranty", "upsie", "ahs"]
+      "intro": "A home warranty or product-protection plan is a different product from hiring a local technician, and the company may dispatch its own network. Compare terms carefully.",
+      "programs": [
+        "choicehomewarranty",
+        "upsie",
+        "ahs"
+      ]
     }
   }
 }

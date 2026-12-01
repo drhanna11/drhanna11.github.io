@@ -24,7 +24,7 @@ Then open http://localhost:8080/. Clean URLs such as `/phoenix/` and `/riverside
 | Guides / compare / best-for | `/guides/...`, `/compare/...`, `/best/...` | templates in `scripts/build.py` (later: optional `data/pages.json`) |
 | Get listed / disclosure / about | `/get-listed/`, `/disclosure/`, `/about/` | templates in `scripts/build.py` |
 
-Site-wide copy and the optional public origin live in `data/site.json`. Affiliate placement copy and tracking-URL placeholders live in `data/affiliates.json`; leave `enabled` false and `trackingUrl` empty until a program is approved, then rebuild.
+Site-wide copy and the optional public origin live in `data/site.json`. Affiliate placement copy and tracking URLs live in `data/affiliates.json`. Leave `enabled` false and `trackingUrl` empty until a program is approved; the build hides a placement until at least one of its programs is enabled with a tracking URL, then rebuild.
 
 ## How to add a listing
 
