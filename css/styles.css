@@ -370,3 +370,36 @@ h3.metro-cats {
 }
 .snippet-block .btn { margin-right: 0.4rem; }
 .shop-snippet h3 { margin: 1.2rem 0 0.3rem; font-size: 1.05rem; }
+
+/* Sponsored banner (B & B Gas & Electric Appliance Repair), Riverside County pages only */
+.sponsor-slot { margin: 1.2rem 0 1.6rem; display: flex; flex-direction: column; align-items: center; }
+.sponsor-ad { position: relative; display: flex; align-items: center; overflow: hidden; background: var(--forest); color: #f6f1e8; border: 2px solid #c4a574; border-radius: 6px; box-sizing: border-box; }
+.sponsor-ad *, .sponsor-ad *::before, .sponsor-ad *::after { box-sizing: border-box; }
+.sponsor-ad a { text-decoration: none; }
+.sponsor-ad .ad-label { position: absolute; top: 0; left: 0; background: #c4a574; color: var(--forest-2); font: 700 10px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-bottom-right-radius: 6px; }
+.sponsor-ad .ad-main { color: inherit; display: block; }
+.sponsor-ad .ad-name { display: block; font-family: var(--font-serif); font-weight: 700; color: #fff; }
+.sponsor-ad .ad-tag { display: block; color: #c4a574; font-weight: 700; }
+.sponsor-ad .ad-sub { display: block; color: #dfe9e2; }
+.sponsor-ad .ad-phone { display: block; background: var(--rust); color: #fff; font-weight: 800; border-radius: 4px; white-space: nowrap; }
+.sponsor-ad .ad-phone:hover { background: var(--rust-dark); color: #fff; }
+.sponsor-ad .ad-cta { color: #fff; text-decoration: underline; }
+.sponsor-ad a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sponsor-ad--728x90 { width: 728px; height: 90px; padding: 14px 14px 8px 16px; gap: 14px; justify-content: space-between; }
+.sponsor-ad--728x90 .ad-main { min-width: 0; }
+.sponsor-ad--728x90 .ad-name { font-size: 20px; line-height: 1.1; margin-top: 6px; }
+.sponsor-ad--728x90 .ad-tag { font-size: 15px; line-height: 1.3; }
+.sponsor-ad--728x90 .ad-sub { font-size: 12px; line-height: 1.4; }
+.sponsor-ad--728x90 .ad-phone { font-size: 20px; line-height: 1.4; padding: 10px 14px; }
+.sponsor-ad--300x250 { display: none; width: 300px; height: 250px; padding: 30px 18px 16px; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.sponsor-ad--300x250 .ad-name { font-size: 25px; line-height: 1.1; }
+.sponsor-ad--300x250 .ad-tag { font-size: 21px; line-height: 1.3; margin-top: 6px; }
+.sponsor-ad--300x250 .ad-sub { font-size: 14px; margin-top: 6px; line-height: 1.35; }
+.sponsor-ad--300x250 .ad-actions { width: 100%; }
+.sponsor-ad--300x250 .ad-phone { font-size: 24px; line-height: 1.4; padding: 11px 0; text-align: center; }
+.sponsor-ad--300x250 .ad-cta { display: block; font-size: 13px; text-align: center; margin-top: 7px; }
+.sponsor-note { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+@media (max-width: 767px) {
+  .sponsor-ad--728x90 { display: none; }
+  .sponsor-ad--300x250 { display: flex; }
+}

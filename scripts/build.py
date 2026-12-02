@@ -1400,6 +1400,44 @@ def page_home() -> None:
     write_page(page, layout(page, fit_seo("Independent Appliance Repair in Phoenix & Riverside County", 60), desc, body, "home", extra_head=schema + itemlist))
 
 
+SPONSOR_BANNER_METROS = {"riverside-county"}
+
+
+def sponsor_banner_html(page_file: str, metro_slug: str) -> str:
+    """Sponsored B & B Gas & Electric Appliance Repair banner. Riverside County pages only (728x90 desktop, 300x250 mobile)."""
+    if metro_slug not in SPONSOR_BANNER_METROS:
+        return ""
+    url = "https://www.bandbgasappliance.com/"
+    tel = "tel:+19516524399"
+    rel = "sponsored noopener"
+    disclosure = href(page_file, "/disclosure/")
+    return f"""
+    <aside class="sponsor-slot" aria-label="Sponsored: B &amp; B Gas &amp; Electric Appliance Repair">
+      <div class="sponsor-ad sponsor-ad--728x90" data-sponsor="bandb">
+        <span class="ad-label">Sponsored</span>
+        <a class="ad-main" href="{url}" rel="{rel}" target="_blank">
+          <span class="ad-name">B &amp; B Gas &amp; Electric Appliance Repair</span>
+          <span class="ad-tag">Serving Hemet since 1966</span>
+          <span class="ad-sub">Hemet &amp; San Jacinto · Same-day estimates · 90-day labor warranty</span>
+        </a>
+        <a class="ad-phone" href="{tel}" rel="{rel}">(951) 652-4399</a>
+      </div>
+      <div class="sponsor-ad sponsor-ad--300x250" data-sponsor="bandb">
+        <span class="ad-label">Sponsored</span>
+        <a class="ad-main" href="{url}" rel="{rel}" target="_blank">
+          <span class="ad-name">B &amp; B Gas &amp; Electric Appliance Repair</span>
+          <span class="ad-tag">Serving Hemet since 1966</span>
+          <span class="ad-sub">Hemet &amp; San Jacinto. Same-day estimates, 90-day labor warranty.</span>
+        </a>
+        <div class="ad-actions">
+          <a class="ad-phone" href="{tel}" rel="{rel}">Call (951) 652-4399</a>
+          <a class="ad-cta" href="{url}" rel="{rel}" target="_blank">Visit bandbgasappliance.com</a>
+        </div>
+      </div>
+      <p class="sponsor-note">Sponsored placement. <a href="{e(disclosure)}">Advertising disclosure</a></p>
+    </aside>"""
+
+
 def page_metro(metro: dict) -> None:
     page = f"{metro['slug']}/index.html"
     shops = listings_for_metro(metro["slug"])
@@ -1482,7 +1520,7 @@ def page_metro(metro: dict) -> None:
       <h1>{e(heading)}</h1>
       <p class="lede">{e(lede)}</p>
     </header>
-    {registration_html(page, metro)}
+    {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
     <p>Browse by appliance: {app_nav}</p>
     {cities_section}
@@ -1631,7 +1669,7 @@ def page_subcity(metro: dict, subcity: dict) -> None:
       <h1>Independent appliance repair in {e(name)}</h1>
       <p class="lede">{e(subcity.get("blurb") or f"Shops in the {label} directory whose own sources name {name}.")}</p>
     </header>
-    {registration_html(page, metro)}
+    {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     {thin}
     <p><a href="{e(href(page, f'/{metro["slug"]}/'))}">All {e(label)} shops</a></p>
     <p>{app_nav}</p>
@@ -1681,7 +1719,7 @@ def page_appliance(metro: dict, app: dict) -> None:
       <h1>{e(app["name"])} repair in {e(label)}</h1>
       <p class="lede">{e(intro)}</p>
     </header>
-    {registration_html(page, metro)}
+    {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p>
       <a href="{e(href(page, f"/{metro["slug"]}/"))}">All shops</a>
     </p>
@@ -2696,7 +2734,7 @@ def page_hemet_fridge() -> None:
       <p class="lede">A refrigerator that quits in Hemet puts your groceries on a clock. This page covers what to do with the food first, how to tell a power problem from a broken refrigerator, why a garage refrigerator can act up in a Hemet winter, and the {len(shops)} shops in our directory that list refrigerator repair and name Hemet — {len(based)} of them based in town — with the fees and hours each one publishes.</p>
       <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 1, 2026.</p>
     </article>
-    {registration_html(page, rc_metro)}
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
     <article class="prose">
       <h2>1. Protect the food first</h2>
       <ul>
@@ -3124,14 +3162,14 @@ def page_disclosure() -> None:
             geo = (prog.get("geoNote") or "").strip()
             geo_bit = f" {e(geo)}" if geo else ""
             items.append(f"<li><strong>{e(prog.get('name') or prog.get('id'))}</strong> via {e(network)}.{geo_bit}</li>")
-        status = f"""      <p><strong>As of {e(TODAY)}, this site includes clearly labeled affiliate links for the programs below.</strong> We may earn a commission if you use those links. This site has no paid featured listings and no sponsored posts.</p>
+        status = f"""      <p><strong>As of {e(TODAY)}, this site includes clearly labeled affiliate links for the programs below.</strong> We may earn a commission if you use those links. Riverside County pages also carry one clearly labeled sponsored banner (see below). There are no sponsored posts.</p>
       <ul>
         {"".join(items)}
       </ul>
       <p>Affiliate links are marked as an advertisement or sponsored link on the page where they appear. A home warranty or product-protection plan is a different product from hiring a local technician, and the company may dispatch its own network.</p>"""
         desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair, including live Choice Home Warranty links via Commission Junction on Phoenix pages.", 155)
     else:
-        status = f"""      <p><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links, no paid featured listings, and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company.</p>"""
+        status = f"""      <p><strong>As of {e(site.get("accessedDate") or TODAY)}, this site has no active affiliate tracking links and no sponsored posts.</strong> We do not currently earn commissions from any retailer or warranty company. Riverside County pages carry one clearly labeled sponsored banner (see below).</p>"""
         desc = fit_seo("Affiliate and advertising disclosure for Indie Appliance Repair. No live tracking links or paid listings as of this build.", 155)
     body = f"""
     <article class="prose hero">
@@ -3142,7 +3180,8 @@ def page_disclosure() -> None:
       <p>If we join additional affiliate programs, we will add clearly labeled links on relevant pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
       <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then other warranty or product-protection plans. Warranty links stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
       <h2>Featured listings and sponsorships</h2>
-      <p>We may later offer shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Featured and sponsored listings will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot. No such placements have been sold.</p>
+      <p>B &amp; B Gas &amp; Electric Appliance Repair (Hemet, CA) is a sponsor of this directory. Its banner, marked &ldquo;Sponsored,&rdquo; appears at the top of the Riverside County pages (the county page, city and area pages, and appliance pages) above the shop listings, and not on Phoenix pages. This is an advertisement, and we may be compensated for it. The sponsorship does not change which shops are listed, the order of the listings, or what any profile says; B &amp; B also has a regular listing like every other shop. Ad links carry rel=&quot;sponsored&quot;.</p>
+      <p>We may later offer other shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Sponsored placements will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot.</p>
       <h2>Editorial standard</h2>
       <p>Listing facts come from sources recorded on each profile. We do not sell the right to hide a competitor or to publish a fake review. See <a href="{e(href(page, "/about/"))}">About &amp; method</a>.</p>
     </article>
