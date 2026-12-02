@@ -2912,7 +2912,6 @@ def page_rc_subzero() -> None:
         "jim-appliance-repair": ("Sub Zero and Wolf appear in a long brand list on its appliance-repair page; family-owned since 1999.", "https://jimappliances.com/services/appliance-repair/"),
         "mg-service": ("Owner-operated; Sub-Zero and Wolf are named on its homepage. Based in Anaheim Hills (Orange County) and lists west Riverside County cities.", "https://mgserviceappliance.com/"),
         "nash-appliance-group": ("Names Sub-Zero, Wolf, and Viking; publishes a $79 diagnostic waived with repair. No street address on the homepage we opened.", "https://nashappliance.com/"),
-        "finch-appliance-repair": ("Family-owned; Sub-Zero and Wolf are in the homepage brand list alongside mainstream brands. Location listed as Hemet.", "https://www.finchappliance.com/"),
     }
 
     def base(l: dict) -> str:

@@ -20,5 +20,16 @@
     "phone": "6027800903",
     "removedDate": "2026-11-29",
     "reason": "Removed from site per owner decision after review flagged a likely lead-generation site (no address or owner, brand-city domain, round stats). Do not contact. Never re-add."
+  },
+  {
+    "id": "finch-appliance-repair",
+    "slug": "finch-appliance-repair",
+    "name": "Finch Appliance Repair",
+    "citySlug": "riverside-county",
+    "website": "https://www.finchappliance.com/",
+    "email": null,
+    "phone": "9514064173",
+    "removedDate": "2026-12-01",
+    "reason": "Removed from site per owner decision after the shop's site said it is a lead-generation service that uses actors in its photos (campaign disclaimer, Appliance Repair Demo copyright, link to daytonappliancepros.com). Do not contact. Never re-add."
   }
 ]
