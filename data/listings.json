@@ -1808,7 +1808,7 @@
       "dryer"
     ],
     "brandsNote": "The website says the company provides repair services for all major brands and models and stocks appliance parts for various makes and models.",
-    "hours": "The website lists Monday–Friday hours in the footer but does not publish opening and closing times on the homepage we opened. Confirm when you call.",
+    "hours": "Website footer: Monday–Friday 10:00 a.m.–6:00 p.m.; Saturday–Sunday closed (accessed 2026-12-01). Confirm when you call.",
     "flags": [
       "family-owned",
       "locally-owned"
@@ -1829,6 +1829,11 @@
         "url": "https://www.bandbgasappliance.com/about",
         "accessed": "2026-11-21",
         "facts": "License # 41773, since 1966, services list including mobile home appliance repair"
+      },
+      {
+        "url": "https://www.bandbgasappliance.com/refrigerator-repair",
+        "accessed": "2026-12-01",
+        "facts": "refrigerator issues handled (temperature control, ice makers, leaks, noises, compressor failures, door seals, defrosting), same-day estimates, service within 1 to 2 days, 90-day labor warranty, footer business hours Mon-Fri 10-6, Sat-Sun closed"
       }
     ],
     "citySlug": "riverside-county",

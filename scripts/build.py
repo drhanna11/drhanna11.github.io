@@ -840,6 +840,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/service-call-fees/"))}">Riverside County service-call fees</a></li>
         <li><a href="{e(href(page_file, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-generation site</a></li>
         <li><a href="{e(href(page_file, "/guides/refrigerator-not-cooling-coachella-valley/"))}">Fridge not cooling? (Coachella Valley)</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/hemet/refrigerator-repair/"))}">Refrigerator repair in Hemet</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -1319,6 +1320,10 @@ def page_home() -> None:
           <h3>Fridge not cooling in the Coachella Valley?</h3>
           <p>Food-safety steps from the USDA, quick checks from the manufacturers, why 110 °F matters, and local shops with their published hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/hemet/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Hemet</h3>
+          <p>Food safety first, an SCE outage check, why a garage fridge can struggle on cold Hemet nights, and local shops with their published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -1519,6 +1524,9 @@ RELATED_GUIDES = {
     ("riverside-county", key): [(FRIDGE_CV_PATH, "Refrigerator not cooling in the Coachella Valley? What to do first")]
     for key in ("coachella-valley", "palm-springs", "palm-desert", "indio", "cathedral-city", "refrigerator")
 }
+for _key in ("hemet", "san-jacinto", "refrigerator"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/hemet/refrigerator-repair/", "Refrigerator repair in Hemet: first steps, garage-fridge tips, local shops"))
 
 
 def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
@@ -1526,7 +1534,8 @@ def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
     if not guides:
         return ""
     links = " · ".join(f'<a href="{e(href(page_file, path))}">{e(label)}</a>' for path, label in guides)
-    return f'<p class="note">Related guide: {links}</p>'
+    word = "Related guides" if len(guides) > 1 else "Related guide"
+    return f'<p class="note">{word}: {links}</p>'
 
 
 def page_subcity(metro: dict, subcity: dict) -> None:
@@ -2605,6 +2614,187 @@ def page_fridge_cv_guide() -> None:
                             desc, body, "guides", crumbs, extra_head=schema + faq))
 
 
+HEMET_FRIDGE_PATH = "/riverside-county/hemet/refrigerator-repair/"
+
+
+def page_hemet_fridge() -> None:
+    """Riverside County city + appliance page: refrigerator repair in Hemet (shops re-checked on `accessed`)."""
+    page = "riverside-county/hemet/refrigerator-repair/index.html"
+    accessed = "2026-12-01"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "sce_area": "https://newsroom.edison.com/internal_redirect/cms.ipressroom.com.s3.amazonaws.com/166/files/20193/SCE%20Service%20Area%20Fact%20Sheet_Ver2_04252019.pdf",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL,MLY-TMIN-NORMAL&dataset=normals-monthly-1991-2020&format=pdf&stations=USC00043896",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    # Only shops re-checked tonight on their own sites. Each value: what the site says about
+    # refrigerators, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "appliance-showroom-hemet": (
+            "In-house service department; its service page lists refrigerators and freezers, in- and out-of-warranty repairs, and a parts department.",
+            "$76 service call for Hemet, San Jacinto, and Valle Vista on its published rate list; basic labor is listed as the initial visit plus $99.",
+            "Store: Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+        "b-and-b-gas-and-electric": (
+            "Refrigerator page lists temperature-control problems, ice makers, leaks, strange noises, compressor failures, door seals, and defrost problems.",
+            "No service-call fee on the pages we opened. Lists same-day estimates, service within 1 to 2 days, a 90-day labor warranty, and 10% off for seniors and for military.",
+            "Mon–Fri 10 a.m.–6 p.m.; Sat–Sun closed (site footer)",
+            "https://www.bandbgasappliance.com/refrigerator-repair",
+        ),
+        "tims-fridge-repair": (
+            "Refrigerator and freezer specialist based in Menifee; Hemet is on its list of cities served, and it says availability depends on the day and location.",
+            "$80 residential diagnostic, applied to the final balance if you go ahead. Mileage of $0.55 per mile may apply when travel is over one hour.",
+            "Not published on the page we opened",
+            "https://chillynow.com/",
+        ),
+        "izzy-5-star": (
+            "Services page lists refrigerator and freezer repair for cooling problems, excess frost, leaks, and unusual noises. Based in Beaumont; its BBB profile lists Hemet as a service area (BBB accessed 2026-11-21).",
+            "No fee on the pages we opened. Its homepage says you can text (951) 761-2398 to schedule service.",
+            "Not published on the pages we opened",
+            "https://www.izzy5star.com/services",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or ""
+
+    based = [l for l in shops if base(l) == "Hemet"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    hemet = href(page, "/riverside-county/hemet/")
+    sj = href(page, "/riverside-county/san-jacinto/")
+    rc_fridge = href(page, "/riverside-county/refrigerator-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Hemet · San Jacinto Valley · Riverside County, California</p>
+      <h1>Refrigerator repair in Hemet, CA</h1>
+      <p class="lede">A refrigerator that quits in Hemet puts your groceries on a clock. This page covers what to do with the food first, how to tell a power problem from a broken refrigerator, why a garage refrigerator can act up in a Hemet winter, and the {len(shops)} shops in our directory that list refrigerator repair and name Hemet — {len(based)} of them based in town — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 1, 2026.</p>
+    </article>
+    {registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Frozen food that still has ice crystals or is at 40 °F or below can be refrozen. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>Hemet is in Southern California Edison’s service area. {a("sce_area", "Source: SCE service-area fact sheet (PDF)")}. If the lights are out too, or a neighbor has lost power, check your address on {a("sce_out", "SCE’s outage status page")} before you book a repair. If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped. If the light is on but it is not cooling, the next two sections apply.</p>
+
+      <h2>3. Garage refrigerator acting up this winter?</h2>
+      <p>Many Hemet homes keep a second refrigerator in the garage. Whirlpool says its full-size refrigerators are designed for indoor use, in a location between 55 °F and 110 °F, and that garages often fall outside that range: “in cold weather, low temperatures can alter compressor cycling and cause freezer fluctuations or partial thawing.” Unless the space is insulated and climate-controlled, Whirlpool does not recommend a garage. {a("wp_loc", "Source: Whirlpool, proper location")}.</p>
+      <p>NOAA’s 1991–2020 climate normals for the Hemet station put the average overnight low at 43.1 °F in December and 44.2 °F in January — well under 55 °F — and the average daytime high at 95.6 °F in July and 96.7 °F in August. {a("noaa", "Source: NOAA NCEI monthly normals, Hemet (USC00043896)")}. A garage is not the same as outdoor air, but if a garage freezer goes soft on cold nights and recovers by afternoon, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage; ask that question before paying for a repair.</p>
+
+      <h2>4. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> they ship at a middle setting. If you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the freezer door seals and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages; blocked vents cause temperature and moisture problems.</li>
+        <li><strong>Condenser coils:</strong> in a dusty or greasy home or one with pets, Whirlpool says the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>5. Hemet-area shops that list refrigerator repair ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Hemet on a source we opened, and lists refrigerator repair. We re-checked each shop’s own website on December 1, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Hemet-based shops are listed first. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>6. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your address.</strong> Two shops above publish a fee: Appliance Showroom’s $76 Hemet service call and Tim’s Fridge Repair’s $80 diagnostic, which is applied to the repair if you go ahead. Compare more shops on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store first. Appliance Showroom’s service page says it handles in-warranty and out-of-warranty repairs and asks whether you bought the unit there.</li>
+        <li><strong>Searching “fridge repair Hemet”?</strong> Several search results use the same template copy, no street address, and no named owner. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(hemet)}">Hemet directory page</a> (washers, dryers, ovens, and more), <a href="{e(sj)}">San Jacinto</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Hemet-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {accessed})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {accessed})</li>
+          <li>{a("sce_area", "Southern California Edison — service-area fact sheet (PDF; lists Hemet)")} and {a("sce_out", "SCE outage status")} (accessed {accessed})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Hemet, CA (USC00043896)")} (accessed {accessed})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {accessed})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Refrigerator not cooling in Hemet? Food-safety steps, SCE outage check, garage-fridge winter tips, and {len(shops)} shops that serve Hemet, with published fees.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Hemet, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Why does my garage refrigerator in Hemet act up in winter?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Whirlpool says its full-size refrigerators are designed for 55 °F to 110 °F and that cold garages can alter compressor cycling and cause freezer fluctuations or partial thawing. NOAA's 1991-2020 normals for Hemet put the average December low at 43.1 °F. Check your manual to see whether your model is rated for a garage."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Hemet?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 1, 2026, Appliance Showroom listed a $76 service call for Hemet, San Jacinto, and Valle Vista, and Tim's Fridge Repair listed an $80 residential diagnostic applied to the final balance. Other shops did not publish a fee on the pages we opened. Confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/hemet/", "Hemet"), (HEMET_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Hemet, CA: Local Shops & First Steps",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -3071,6 +3261,7 @@ def main() -> None:
     page_phx_fees(); remember("phoenix/service-call-fees/index.html")
     page_leadmill_guide(); remember("guides/spot-a-lead-mill-repair-site/index.html")
     page_fridge_cv_guide(); remember("guides/refrigerator-not-cooling-coachella-valley/index.html")
+    page_hemet_fridge(); remember("riverside-county/hemet/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
