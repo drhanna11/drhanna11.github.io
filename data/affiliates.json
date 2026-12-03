@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-01",
-  "notes": "A placement box or page unit renders only when the program has enabled set to true, a real trackingUrl, and (if set) a matching allowedPathPrefixes or allowedPaths for that page. After a program is approved: paste the tracking URL, set enabled to true, set any geo path limits, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md.",
+  "notes": "A placement box or page unit renders only when the program has enabled set to true, a real trackingUrl, and (if set) a matching allowedPathPrefixes or allowedPaths for that page. After a program is approved: paste the tracking URL, set enabled to true, set any geo path limits, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md. SITE RULE: no inline disclosure text on any page; only the footer link and the disclosure page.",
   "programs": {
     "appliancepartspros": {
       "id": "appliancepartspros",

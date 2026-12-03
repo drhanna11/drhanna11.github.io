@@ -67,6 +67,13 @@ LISTINGS_BY_SLUG = {l["slug"]: l for l in listings}
 LISTINGS = sorted(listings, key=lambda l: l["name"].lower())
 
 
+# SITE RULE (owner standing rule, Dec 3, 2026): NO inline affiliate disclosure text, notices,
+# banners, "may earn a commission" lines, "As an Amazon Associate..." sentences, or
+# "affiliate disclosure" callouts on ANY generated page, including all new pages and DIY pages.
+# The ONLY allowed disclosure surfaces are the footer link to /disclosure/ and the content of the
+# disclosure page itself. Do not add disclosure text to templates. Keep rel="sponsored nofollow noopener" on affiliate links.
+
+
 def href(page_file: str, target: str) -> str:
     """Relative URL from a generated file (e.g. phoenix/index.html) to a site path.
 
@@ -864,7 +871,7 @@ def footer_html(page_file: str) -> str:
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p><strong>Affiliate disclosure:</strong> {e(site["disclosureSummary"])}</p>
+    <p>{e(site["disclosureSummary"])}</p>
     <p>© {date.today().year} Indie Appliance Repair. Listings are provided for information only; always confirm details directly with the business. Not affiliated with Angi, Sears, Mr. Appliance, or any manufacturer unless a listing page says a shop made that claim itself.</p>
   </div>
 </footer>"""
@@ -960,14 +967,11 @@ def aff_program_unit(page_file: str, program_id: str) -> str:
             f'alt="{e(alt)}" border="0" loading="lazy"></a></p>'
         )
     return (
-        f'<aside class="aff-box" data-aff="{e(program_id)}" aria-label="Advertisement">'
-        f'<p class="aff-box-kicker">Advertisement &middot; affiliate link</p>'
+        f'<aside class="aff-box" data-aff="{e(program_id)}" aria-label="Related offer">'
         f"<h2>{e(name)}</h2>"
         f"<p>{e(intro)}{offer_html}</p>"
         f'<p class="aff-cta">{link}{pixel_html}</p>'
         f"{banner_html}"
-        f'<p class="aff-box-foot">We may earn a commission if you request a quote through these links. '
-        f'<a href="{e(disclosure)}">Affiliate disclosure</a></p>'
         "</aside>\n"
     )
 
@@ -992,12 +996,10 @@ def aff_box(page_file: str, placement_id: str, extra_intro: str | None = None) -
     kicker = placement.get("kicker") or "Affiliate placement"
     title = e(placement.get("title") or "Related products")
     return (
-        f'<aside class="aff-box" data-aff-placement="{e(placement_id)}" aria-label="Affiliate placement">'
-        f'<p class="aff-box-kicker">{e(kicker)} &middot; some links in this box may earn a commission</p>'
+        f'<aside class="aff-box" data-aff-placement="{e(placement_id)}" aria-label="Related offer">'
         f"<h2>{title}</h2>"
         f"<p>{e(intro)}</p>"
         f'<ul class="aff-actions">{"".join(links)}</ul>'
-        f'<p class="aff-box-foot"><a href="{e(disclosure)}">Affiliate disclosure</a></p>'
         "</aside>\n"
     )
 
@@ -3252,13 +3254,8 @@ def amazon_search_link(query: str, label: str) -> str:
 
 
 def diy_disclosure_html(page_file: str) -> str:
-    return (
-        '<aside class="note" aria-label="Affiliate disclosure"><strong>Disclosure:</strong> '
-        'As an Amazon Associate I earn from qualifying purchases. '
-        'Some links on DIY pages may be affiliate links; if you buy through one we may earn a small commission at no extra cost to you. '
-        'Part names and numbers are listed as plain text, and we do not accept payment for placement in a guide. '
-        f'See our <a href="{e(href(page_file, "/disclosure/"))}">affiliate disclosure</a>.</aside>'
-    )
+    """Intentionally empty: see SITE RULE at top of file (no inline affiliate disclosures)."""
+    return ""
 
 
 def page_diy_hub() -> None:
@@ -3385,7 +3382,7 @@ def page_diy_dryer() -> None:
       </ol>
 
       <h2>Tools and supplies</h2>
-      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer. <strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer.</p>
       <ul>
         <li>{meter}: the tool that tells you which part failed</li>
         <li>{nut}: most dryer cabinets hold together with 1/4 in. or 5/16 in. hex screws</li>
