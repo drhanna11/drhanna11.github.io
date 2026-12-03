@@ -181,27 +181,33 @@
     "products": {
       "multimeter": {
         "asin": "B01ISAMUA6",
-        "title": "AstroAI Digital Multimeter Tester 2000 Counts"
+        "title": "AstroAI Digital Multimeter Tester 2000 Counts",
+        "imageUrl": "https://m.media-amazon.com/images/I/71%2BFegWytVL._AC_US160_.jpg"
       },
       "nut-driver": {
         "asin": "B01N2S3D09",
-        "title": "Klein Tools 65064 2-in-1 Nut Driver, 1/4 and 5/16 inch"
+        "title": "Klein Tools 65064 2-in-1 Nut Driver, 1/4 and 5/16 inch",
+        "imageUrl": "https://m.media-amazon.com/images/I/41c3y4SruFL._AC_US160_.jpg"
       },
       "vent-brush": {
         "asin": "B0FRDMKHV7",
-        "title": "Holikme Dryer Vent Cleaner Kit, 35Ft Flexible Lint Brush"
+        "title": "Holikme Dryer Vent Cleaner Kit, 35Ft Flexible Lint Brush",
+        "imageUrl": "https://m.media-amazon.com/images/I/81jZ1nYabFL._AC_US160_.jpg"
       },
       "transition-duct": {
         "asin": "B0BNX3G8JP",
-        "title": "Heavy Duty Flexible Dryer Vent Duct Hose 4 inch 10FT with 2 Key Hose Clamps"
+        "title": "Heavy Duty Flexible Dryer Vent Duct Hose 4 inch 10FT with 2 Key Hose Clamps",
+        "imageUrl": "https://m.media-amazon.com/images/I/71jLhKOwCZL._AC_US160_.jpg"
       },
       "gloves": {
         "asin": "B09Q5JQ41K",
-        "title": "Schwer ProGuard High Level Cut Resistant Work Gloves, ANSI A9"
+        "title": "Schwer ProGuard High Level Cut Resistant Work Gloves, ANSI A9",
+        "imageUrl": "https://m.media-amazon.com/images/I/81Nmz5kqvdL._AC_US160_.jpg"
       },
       "putty-knife": {
         "asin": "B0B6HLRF7G",
-        "title": "Redeim 5Pcs Putty Knife Set, 1-5 inch"
+        "title": "Redeim 5Pcs Putty Knife Set, 1-5 inch",
+        "imageUrl": "https://m.media-amazon.com/images/I/610FY792AbL._AC_US160_.jpg"
       }
     }
   }
