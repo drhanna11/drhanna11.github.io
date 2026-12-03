@@ -116,6 +116,7 @@ CITY_TITLE_FOCUS = {
     ("phoenix", "gilbert"): "Appliance",
     ("phoenix", "tempe"): "Appliance",
     ("phoenix", "glendale"): "Appliance",
+    ("phoenix", "peoria"): "Appliance",
     ("riverside-county", "hemet"): "Appliance & Fridge",
     ("riverside-county", "temecula"): "Appliance & Fridge",
     ("riverside-county", "menifee"): "Appliance & Fridge",
@@ -362,6 +363,10 @@ def subcity_local_faq(metro: dict, subcity: dict, shops: list[dict], based: list
             f"My washer or dishwasher fills slowly in {name} at certain times of day. Is it broken?",
             "Not always. The City of Glendale says pressure can drop during peak demand, about 6 to 8 a.m. and 6 to 9 p.m., and that permanent low pressure should be reported to the city for a pressure check. If a washer, dishwasher, or ice maker only acts up during those hours, try it at another time and tell the shop what you saw. If pressure is low all day, call the city first (623-930-2700).",
         ),
+        "peoria": (
+            f"Why are so few shops based in {name}?",
+            f"Most shops that serve {name} on this page are based in central Phoenix or elsewhere in the Valley and list {name} in their service area. A shop's base city matters less than whether it covers your ZIP, so ask about your address and any trip charge when you call — far-north {name} near Vistancia and Lake Pleasant can sit at the edge of a route. The City of Peoria also publishes an interactive water hardness map if you suspect scale in a dishwasher or ice maker.",
+        ),
         "hemet": (
             f"Do {name} shops charge extra for farther addresses?",
             "Some do. At least one Hemet shop publishes different service-call amounts by community, with higher tiers for places such as Idyllwild, Anza, and Aguanga. Ask what the service call costs for your address before you book, and have the brand and model ready. If you live in a mobile or manufactured home, say so when you call.",
@@ -483,7 +488,7 @@ def metro_faq_items(metro: dict, shops: list[dict], faq_coverage: str, faq_only:
         )
         local_q = "Do these shops cover West Valley cities such as Youngtown or Sun City?"
         local_a = (
-            "Some do, when they published that city on a source we opened. City pages are live for Mesa, Chandler, Scottsdale, Gilbert, Tempe, and Glendale; other West Valley coverage is listed on each shop’s profile. "
+            "Some do, when they published that city on a source we opened. City pages are live for Mesa, Chandler, Scottsdale, Gilbert, Tempe, Glendale, and Peoria; other West Valley coverage is listed on each shop’s profile. "
             "If your city is not on a shop’s list, still call — coverage can be broader than the website copy, or it may have changed."
         )
     else:
@@ -1482,7 +1487,7 @@ def page_metro(metro: dict) -> None:
         why = (
             "Phoenix is our first metro because it is a large, year-round repair market — desert heat puts extra load on refrigerators, "
             "ice makers, and laundry equipment — and because we could document a deep bench of owner-operated and locally owned shops. "
-            "City pages are rolling out one at a time: Mesa, Chandler, Scottsdale, Gilbert, Tempe, and Glendale are live; Peoria and others are next. Riverside County, California, is live as a second market."
+            "City pages are rolling out one at a time: Mesa, Chandler, Scottsdale, Gilbert, Tempe, Glendale, and Peoria are live; Surprise and others are next. Riverside County, California, is live as a second market."
         )
         faq_coverage = "Many Valley shops cover several cities. Each profile lists only the service areas named on a source we opened. If your city is not listed, still call — coverage can be broader than the website copy, or it may have changed."
         faq_only = "No. This is a researched starting set, not a complete census. If you run or know an independent shop that should be here, use the Get listed page."

@@ -197,6 +197,49 @@
           }
         ],
         "splitBased": true
+      },
+      {
+        "slug": "peoria",
+        "name": "Peoria",
+        "match": [
+          "Peoria"
+        ],
+        "blurb": "Peoria is a long West Valley city that runs from the older neighborhoods near Grand Avenue and Old Town Peoria north through the Loop 101 and Arrowhead areas toward Vistancia and Lake Pleasant, with Glendale to the east and Sun City and Sun City West to the west. Few shops in this directory are based in Peoria itself; most that name it are central Phoenix or other West Valley shops that list Peoria in their service area. This page lists every shop in the directory that names Peoria on a source we opened, with Peoria-based shops first. Always confirm your ZIP when you call, because far-north Peoria addresses can sit at the edge of a shop's route.",
+        "tips": [
+          "Hard-water symptoms? The City of Peoria publishes an interactive water hardness map on its Water Quality page, along with its yearly water quality reports. Hardness can differ by part of the city, so look up your area before you blame the appliance. Mineral scale is a common factor in dishwasher, ice maker, and refrigerator water-line problems; mention white buildup or slow water flow when you call. If your water bill is not from the City of Peoria, check your own water provider's report instead.",
+          "Garage refrigerator acting up in summer? Whirlpool says its full-size refrigerators are meant for a location between 55 °F and 110 °F, and that the best range for performance and electricity use is 60–90 °F. A second fridge or freezer in a hot West Valley garage may be working outside that range. Tell the shop where the unit lives, and check your manual to see whether your model is rated for a garage.",
+          "If you rent, call your landlord or property manager first. Arizona's landlord-tenant law (A.R.S. 33-1324) says a landlord must keep appliances the landlord supplied in good and safe working order. Report the problem in writing and check your lease before you hire a shop yourself. This is general information, not legal advice.",
+          "Ask about the service-call or diagnosis fee up front, and ask whether it is applied to or waived with the repair. Published fees vary widely between Valley shops; our Phoenix service-call fees page lists the ones shops have published, with the date we read them.",
+          "Check the license claim. Arizona contractors are licensed by the Registrar of Contractors (ROC). If a shop prints an ROC number on its site, you can look it up in the ROC's public contractor search before you book.",
+          "Watch for look-alike sites. Some websites built around a city name and the words \"appliance repair\" are lead-generation pages that pass your call to whoever is available. Before you call, make sure the website names the business, its owner or address, and a local phone number that matches other listings."
+        ],
+        "tipSources": [
+          {
+            "label": "City of Peoria: Water Quality (water quality reports and interactive water hardness map)",
+            "url": "https://www.peoriaaz.gov/government/departments/water-services/water-resources"
+          },
+          {
+            "label": "Whirlpool: proper location and environment for a refrigerator",
+            "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator"
+          },
+          {
+            "label": "Arizona Revised Statutes 33-1324 (landlord to maintain fit premises)",
+            "url": "https://www.azleg.gov/ars/33/01324.htm"
+          },
+          {
+            "label": "Arizona Registrar of Contractors: contractor search",
+            "url": "https://azroc.my.site.com/AZRoc/s/contractor-search"
+          },
+          {
+            "label": "Phoenix service-call fees (this site)",
+            "url": "https://indieappliancerepair.com/phoenix/service-call-fees/"
+          },
+          {
+            "label": "How to spot a lead-generation repair site (this site)",
+            "url": "https://indieappliancerepair.com/guides/spot-a-lead-mill-repair-site/"
+          }
+        ],
+        "splitBased": true
       }
     ],
     "licenseSearchUrl": "https://azroc.my.site.com/AZRoc/s/contractor-search",

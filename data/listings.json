@@ -3937,5 +3937,171 @@
         "facts": "service areas including Carefree, locations, phones"
       }
     ]
+  },
+  {
+    "id": "tiger-appliance-repair",
+    "name": "Tiger Appliance Repair",
+    "slug": "tiger-appliance-repair",
+    "citySlug": "phoenix",
+    "phone": "6232576668",
+    "phoneDisplay": "(623) 257-6668",
+    "website": "https://tigermechanical.net/peoria-az/",
+    "address": {
+      "street": "1330 West Boxwood Ave, Ste 1",
+      "city": "Gilbert",
+      "state": "AZ",
+      "zip": "85233"
+    },
+    "addressNotes": "Main address as published in the site footer and on the contact page (the contact page shows ZIP 85232, the footer 85233). The Peoria page lists “Tiger Appliance Repair of Peoria, 16165 North 83rd Avenue, Ste 200, Peoria, AZ 85382” with the Peoria phone above. The main Gilbert line is (480) 275-7872. Confirm which office will serve you when you call.",
+    "serviceAreas": [
+      "Peoria",
+      "Glendale",
+      "Sun City West",
+      "Gilbert",
+      "Mesa",
+      "Scottsdale",
+      "Chandler",
+      "Tempe",
+      "Phoenix",
+      "Gold Canyon",
+      "Paradise Valley",
+      "Prescott Valley",
+      "Chino Valley",
+      "Sedona",
+      "Cottonwood",
+      "Clarkdale"
+    ],
+    "appliances": [
+      "refrigerator",
+      "ice-maker",
+      "oven-range",
+      "dishwasher",
+      "washer",
+      "dryer",
+      "microwave"
+    ],
+    "brands": [
+      "Alfresco",
+      "Amana",
+      "Asko",
+      "Avanti",
+      "Bertazzoni",
+      "Coyote",
+      "Dacor",
+      "DCS",
+      "Gaggenau",
+      "GE",
+      "Haier",
+      "JennAir",
+      "Maytag",
+      "Miele",
+      "Monogram",
+      "Sub-Zero",
+      "Thermador",
+      "Viking"
+    ],
+    "brandsNote": "Brands as listed on the Peoria page; the site says it is factory authorized for brands including Bosch, Gaggenau, Thermador, and True. That is the shop's claim; confirm your model when you call.",
+    "hours": "Monday–Friday 8:00 a.m.–5:00 p.m.; weekends and holidays closed (per the site).",
+    "flags": [
+      "family-owned"
+    ],
+    "license": "ROC# 299148 (as printed in the site footer; confirm in the Arizona ROC search)",
+    "facts": [
+      "The About page says Tom and Barb Kissane started Tiger Appliance Repair LLC in 1997 and that the company has grown to a team of 15. The Locations page describes it as a family owned and operated company.",
+      "The Repair Pricing page says the service charge starts at $139.95 depending on the brand and type of appliance; it is non-refundable and is applied toward the repair if you go ahead. The technician gives a written estimate for parts and labor.",
+      "The Repair Pricing page lists a 1-year labor warranty, a 90-day parts warranty, and a 30-day warranty on service calls, with exclusions (for example, a 6-month labor warranty on outdoor kitchen equipment, commercial appliances, and ice machines).",
+      "The Peoria page says the goal is same-day service but schedules fill fast, and asks you to call before noon to request it.",
+      "The Peoria page names refrigerators (including built-in and counter-depth), ranges, ovens, ventilation, dishwashers, washers and dryers, plus wine coolers, ice machines, warming drawers, and outdoor grills.",
+      "The Locations page lists offices for Gilbert, Scottsdale, Prescott Valley, Sedona, and Peoria; the Peoria office's listed service area includes Glendale and Sun City West."
+    ],
+    "sources": [
+      {
+        "url": "https://tigermechanical.net/peoria-az/",
+        "accessed": "2026-12-02",
+        "facts": "Peoria office address and phone, ROC number, hours, same-day wording, brands, appliance types, founders"
+      },
+      {
+        "url": "https://tigermechanical.net/about/",
+        "accessed": "2026-12-02",
+        "facts": "founded 1997 by Tom and Barb Kissane, team of 15, factory authorized brands, service areas"
+      },
+      {
+        "url": "https://tigermechanical.net/locations/",
+        "accessed": "2026-12-02",
+        "facts": "office list, family owned and operated, Peoria service area"
+      },
+      {
+        "url": "https://tigermechanical.net/contacts/",
+        "accessed": "2026-12-02",
+        "facts": "main Gilbert address and phone, text line, hours"
+      },
+      {
+        "url": "https://tigermechanical.net/repair-pricing/",
+        "accessed": "2026-12-02",
+        "facts": "$139.95 starting service charge applied toward repair, warranty terms"
+      }
+    ]
+  },
+  {
+    "id": "menmax-appliance-repair",
+    "name": "MENMAX Appliance Repair",
+    "slug": "menmax-appliance-repair",
+    "citySlug": "phoenix",
+    "phone": "6028838515",
+    "phoneDisplay": "(602) 883-8515",
+    "website": "https://menmaxrepair.com/",
+    "email": "menmaxcustomers@gmail.com",
+    "address": {
+      "street": null,
+      "city": "Peoria",
+      "state": "AZ",
+      "zip": "85382"
+    },
+    "addressNotes": "The site footer lists “Peoria, AZ 85382” without a street address.",
+    "serviceAreas": [
+      "Peoria",
+      "Surprise",
+      "Phoenix",
+      "Scottsdale",
+      "Tempe",
+      "Gilbert",
+      "Mesa",
+      "Glendale",
+      "Chandler"
+    ],
+    "appliances": [
+      "refrigerator",
+      "freezer",
+      "ice-maker",
+      "washer",
+      "dryer",
+      "oven-range",
+      "dishwasher"
+    ],
+    "brands": [],
+    "brandsNote": "The homepage shows authorized-service-center badges for GE, LG, Samsung, and Forno and logos for brands it works with (including Bosch, Miele, Sub-Zero, Thermador, True, Viking, and Wolf). That is the shop's claim; confirm your model and any warranty work when you call.",
+    "hours": null,
+    "flags": [
+      "family-owned"
+    ],
+    "license": null,
+    "facts": [
+      "The homepage says it repairs residential and commercial appliances: refrigerators and freezers (including ice makers), ice machines and wine coolers, washers, gas and electric dryers, ranges, cooktops and ovens, dishwashers, and commercial refrigeration. It also offers HVAC service.",
+      "The business's Nextdoor page describes it as a local, family-owned team and says it provides a warranty on labor and parts; it lists Phoenix, Peoria, Scottsdale, Glendale, Mesa, Tempe, and Chandler.",
+      "The homepage sells optional monthly memberships ($29.99, $39.99, or $49.99 a month) with labor discounts, free diagnostics, and a 6-month warranty on eligible repairs. It says same-day repair is not guaranteed and depends on parts and technician availability. A membership is optional; ask for the regular service-call price too.",
+      "The site footer lists service areas of Phoenix, Scottsdale, Tempe, Peoria and Surprise, and Gilbert and Mesa."
+    ],
+    "sources": [
+      {
+        "url": "https://menmaxrepair.com/",
+        "accessed": "2026-12-02",
+        "facts": "name, phone, email, Peoria 85382, services, brand badges, membership terms, service areas"
+      },
+      {
+        "url": "https://nextdoor.com/pages/menmax-appliance-repair-glendale-az/",
+        "accessed": "2026-12-02",
+        "facts": "family-owned, labor and parts warranty, cities served"
+      }
+    ]
   }
 ]
