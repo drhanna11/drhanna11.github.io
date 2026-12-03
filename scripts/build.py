@@ -3195,7 +3195,7 @@ def page_disclosure() -> None:
       <p>If we join additional affiliate programs, we will add clearly labeled links on relevant pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
       <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then other warranty or product-protection plans. Warranty links stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
       <h2>DIY guides and Amazon links</h2>
-      <p>Our <a href="{e(href(page, "/diy/"))}">DIY repair guides</a> may link to Amazon search results for common tools such as a multimeter or nut driver set. Those links are marked rel=&quot;sponsored nofollow&quot; and appear only on DIY pages, never on directory or shop pages. Part names and numbers in the guides are plain text. We do not currently link to any parts seller's affiliate program from DIY pages.</p>
+      <p>Our <a href="{e(href(page, "/diy/"))}">DIY repair guides</a> may link to Amazon search results for common tools such as a multimeter or nut driver set. As an Amazon Associate I earn from qualifying purchases. Those links are marked rel=&quot;sponsored nofollow&quot; and appear only on DIY pages, never on directory or shop pages. Part names and numbers in the guides are plain text. We do not currently link to any parts seller's affiliate program from DIY pages.</p>
       <h2>Featured listings and sponsorships</h2>
       <p>B &amp; B Gas &amp; Electric Appliance Repair (Hemet, CA) is a sponsor of this directory. Its banner, marked &ldquo;Sponsored,&rdquo; appears at the top of the Riverside County pages (the county page, city and area pages, and appliance pages) above the shop listings, and not on Phoenix pages. This is an advertisement, and we may be compensated for it. The sponsorship does not change which shops are listed, the order of the listings, or what any profile says; B &amp; B also has a regular listing like every other shop. Ad links carry rel=&quot;sponsored&quot;.</p>
       <p>We may later offer other shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Sponsored placements will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot.</p>
@@ -3252,15 +3252,11 @@ def amazon_search_link(query: str, label: str) -> str:
 
 
 def diy_disclosure_html(page_file: str) -> str:
-    if AMAZON_TAG:
-        amazon = "As an Amazon Associate I earn from qualifying purchases. "
-    else:
-        amazon = "Tool links go to Amazon search results and currently earn us nothing. "
     return (
         '<aside class="note" aria-label="Affiliate disclosure"><strong>Disclosure:</strong> '
-        + amazon
-        + 'Some links on DIY pages may be affiliate links; if you buy through one we may earn a small commission at no extra cost to you. '
-        'Part names and numbers are listed as plain text, and we do not pay for or accept payment for placement in a guide. '
+        'As an Amazon Associate I earn from qualifying purchases. '
+        'Some links on DIY pages may be affiliate links; if you buy through one we may earn a small commission at no extra cost to you. '
+        'Part names and numbers are listed as plain text, and we do not accept payment for placement in a guide. '
         f'See our <a href="{e(href(page_file, "/disclosure/"))}">affiliate disclosure</a>.</aside>'
     )
 
@@ -3389,7 +3385,7 @@ def page_diy_dryer() -> None:
       </ol>
 
       <h2>Tools and supplies</h2>
-      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer.</p>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer. <strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
       <ul>
         <li>{meter}: the tool that tells you which part failed</li>
         <li>{nut}: most dryer cabinets hold together with 1/4 in. or 5/16 in. hex screws</li>

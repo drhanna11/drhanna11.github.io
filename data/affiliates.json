@@ -176,7 +176,7 @@
     }
   },
   "amazon": {
-    "note": "Amazon Associates tag for DIY pages only. Leave tag empty until the Associates account exists; with an empty tag, DIY tool links are plain Amazon links and the page does not claim Associate earnings. Never use on directory/landing pages.",
-    "tag": ""
+    "note": "Amazon Associates tracking tag (account created 2026-11-18). Used by scripts/build.py amazon_search_link() for every Amazon link on DIY pages only. Never use on directory/landing pages.",
+    "tag": "indieapplianc-20"
   }
 }
