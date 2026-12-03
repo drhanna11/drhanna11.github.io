@@ -3264,8 +3264,7 @@ def amazon_product_html(key: str, note: str = "") -> str:
     asin, title = prod["asin"], prod["title"]
     tag = quote(AMAZON_TAG, safe="")
     url = f"https://www.amazon.com/dp/{asin}?tag={tag}"
-    img = ("https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=" + asin +
-           "&Format=_SL160_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=" + tag)
+    img = f"https://m.media-amazon.com/images/P/{asin}.01._SX160_.jpg"  # Amazon product-image CDN; do not use the adsystem widget host (blocked by ad blockers)
     return (
         f'<a class="diy-thumb" href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">'
         f'<img src="{e(img)}" alt="{e(title)}" width="100" height="100" loading="lazy" decoding="async"></a>'
