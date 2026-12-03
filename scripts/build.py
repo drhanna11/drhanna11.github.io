@@ -779,6 +779,7 @@ def nav_html(page_file: str, current: str) -> str:
         items.append((f"/{metro['slug']}/", metro_nav_label(metro), metro["slug"]))
     items.extend([
         ("/guides/repair-vs-replace/", "Guides", "guides"),
+        ("/diy/", "DIY fixes", "diy"),
         ("/compare/independent-vs-chains/", "Compare", "compare"),
         ("/get-listed/", "Get listed", "get-listed"),
     ])
@@ -840,6 +841,7 @@ def footer_html(page_file: str) -> str:
       <ul>
         {metro_links}
         <li><a href="{e(href(page_file, "/guides/repair-vs-replace/"))}">Repair vs. replace</a></li>
+        <li><a href="{e(href(page_file, "/diy/"))}">DIY appliance fixes</a></li>
         <li><a href="{e(href(page_file, "/guides/check-california-bhgs-registration/"))}">Check a CA BHGS registration</a></li>
         <li><a href="{e(href(page_file, "/phoenix/service-call-fees/"))}">Phoenix service-call fees</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/service-call-fees/"))}">Riverside County service-call fees</a></li>
@@ -1528,6 +1530,7 @@ def page_metro(metro: dict) -> None:
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
     <p>Browse by appliance: {app_nav}</p>
+    {diy_link_html(page)}
     {cities_section}
     {costs_html}
     {brands_html}
@@ -1559,6 +1562,11 @@ def page_metro(metro: dict) -> None:
         crumbs,
         extra_head=schema + faq,
     ))
+
+
+def diy_link_html(page_file: str) -> str:
+    return (f'<p class="note">Need a DIY fix? Our <a href="{e(href(page_file, "/diy/"))}">DIY repair guides</a> '
+            'walk through simple repairs and say when to stop and call a technician.</p>')
 
 
 FRIDGE_CV_PATH = "/guides/refrigerator-not-cooling-coachella-valley/"
@@ -1679,6 +1687,7 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     <p><a href="{e(href(page, f'/{metro["slug"]}/'))}">All {e(label)} shops</a></p>
     <p>{app_nav}</p>
     {related_guides_html(page, metro["slug"], subcity["slug"])}
+    {diy_link_html(page)}
     {listing_sections}
     {aff_program_unit(page, "choicehomewarranty")}
     {costs_html}
@@ -1729,6 +1738,7 @@ def page_appliance(metro: dict, app: dict) -> None:
       <a href="{e(href(page, f"/{metro["slug"]}/"))}">All shops</a>
     </p>
     {related_guides_html(page, metro["slug"], app["slug"])}
+    {diy_link_html(page)}
     <section class="section">
       <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that mention {e(app["name"].lower())} repair</h2>
       <div class="grid grid-2">{cards}</div>
@@ -3184,6 +3194,8 @@ def page_disclosure() -> None:
       <h2>What we may add later</h2>
       <p>If we join additional affiliate programs, we will add clearly labeled links on relevant pages, keep a sponsored label on those links, and update this page so it lists the programs actually in use.</p>
       <p>Priority placements, if approved, are for higher-commission parts catalogs (for example AppliancePartsPros, RepairClinic, or Sears PartsDirect), then tools, then replacement-appliance retailers, then other warranty or product-protection plans. Warranty links stay clearly separated from the advice to call a local technician, because a warranty company may dispatch its own network.</p>
+      <h2>DIY guides and Amazon links</h2>
+      <p>Our <a href="{e(href(page, "/diy/"))}">DIY repair guides</a> may link to Amazon search results for common tools such as a multimeter or nut driver set. Those links are marked rel=&quot;sponsored nofollow&quot; and appear only on DIY pages, never on directory or shop pages. Part names and numbers in the guides are plain text. We do not currently link to any parts seller's affiliate program from DIY pages.</p>
       <h2>Featured listings and sponsorships</h2>
       <p>B &amp; B Gas &amp; Electric Appliance Repair (Hemet, CA) is a sponsor of this directory. Its banner, marked &ldquo;Sponsored,&rdquo; appears at the top of the Riverside County pages (the county page, city and area pages, and appliance pages) above the shop listings, and not on Phoenix pages. This is an advertisement, and we may be compensated for it. The sponsorship does not change which shops are listed, the order of the listings, or what any profile says; B &amp; B also has a regular listing like every other shop. Ad links carry rel=&quot;sponsored&quot;.</p>
       <p>We may later offer other shops a paid, clearly labeled featured placement on a city or category page, or a labeled brand-specialist sponsorship (for example on a Sub-Zero page). Sponsored placements will not be the only way to appear in the directory, and we will not invent ratings to justify a paid slot.</p>
@@ -3219,6 +3231,287 @@ def page_about() -> None:
     desc = fit_seo("How Indie Appliance Repair researches listings, why Phoenix and Riverside County are the first markets, and what we will not invent.", 155)
     crumbs = [("/", "Home"), ("/about/", "About")]
     write_page(page, layout(page, "About Indie Appliance Repair, an Independent Directory", desc, body, "home", crumbs))
+
+
+
+# ---------------------------------------------------------------------------
+# DIY section (/diy/). Amazon tool links appear ONLY on these pages.
+# ---------------------------------------------------------------------------
+DIY_PATH = "/diy/"
+DIY_DRYER_PATH = "/diy/dryer-not-heating/"
+DIY_UPDATED = "2026-12-03"
+AMAZON_CFG = affiliates_cfg.get("amazon", {}) or {}
+AMAZON_TAG = (AMAZON_CFG.get("tag") or "").strip()
+
+
+def amazon_search_link(query: str, label: str) -> str:
+    url = "https://www.amazon.com/s?k=" + quote(query, safe="")
+    if AMAZON_TAG:
+        url += "&tag=" + quote(AMAZON_TAG, safe="")
+    return f'<a href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">{e(label)}</a>'
+
+
+def diy_disclosure_html(page_file: str) -> str:
+    if AMAZON_TAG:
+        amazon = "As an Amazon Associate I earn from qualifying purchases. "
+    else:
+        amazon = "Tool links go to Amazon search results and currently earn us nothing. "
+    return (
+        '<aside class="note" aria-label="Affiliate disclosure"><strong>Disclosure:</strong> '
+        + amazon
+        + 'Some links on DIY pages may be affiliate links; if you buy through one we may earn a small commission at no extra cost to you. '
+        'Part names and numbers are listed as plain text, and we do not pay for or accept payment for placement in a guide. '
+        f'See our <a href="{e(href(page_file, "/disclosure/"))}">affiliate disclosure</a>.</aside>'
+    )
+
+
+def page_diy_hub() -> None:
+    page = "diy/index.html"
+    guide = href(page, DIY_DRYER_PATH)
+    phx = href(page, "/phoenix/")
+    rc = href(page, "/riverside-county/")
+    soon = [
+        ("Dishwasher not draining", "Filter, disposal knockout plug, hose and drain pump."),
+        ("Washing machine not draining", "Coin trap or pump filter, hose, and the drain pump."),
+        ("Ice maker not making ice", "Free checks first, then the water inlet valve."),
+        ("Refrigerator not cooling", "Coils, fan and airflow, and where DIY stops."),
+    ]
+    soon_html = "".join(
+        f'<article class="card"><h3>{e(t)}</h3><p>{e(b)}</p><p class="meta"><span class="pill">Coming soon</span></p></article>'
+        for t, b in soon
+    )
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY appliance fixes</p>
+      <h1>DIY appliance repair guides: simple fixes, and when to call a pro</h1>
+      <p class="lede">Some appliance problems are a lint-clogged vent or a $17 fuse. Others are not safe for a homeowner. These guides cover the first kind, in plain steps, and tell you plainly when to stop and call an independent local technician instead.</p>
+      {diy_disclosure_html(page)}
+    </article>
+    <section class="section">
+      <h2>Available now</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3><a href="{e(guide)}">Dryer not heating</a></h3>
+          <p>The dryer tumbles but the clothes stay damp. Clear the airflow, test the thermal fuse and heating element, and replace what failed.</p>
+          <p class="meta">Electric dryers · Easy to medium · about 1 to 2 hours</p>
+          <p><a class="btn" href="{e(guide)}">Read the guide</a></p>
+        </article>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Coming soon</h2>
+      <div class="grid grid-2">{soon_html}</div>
+    </section>
+    <article class="prose">
+      <h2>When to call a professional (any appliance)</h2>
+      <p>Stop and call a technician if any of these apply. There is no shame in it, and some are real safety issues.</p>
+      <ul>
+        <li>You smell gas or hear hissing. Leave the area and call your gas utility first.</li>
+        <li>The job touches refrigerant, a sealed system, a compressor, or a capacitor.</li>
+        <li>You see scorched or melted wiring, sparks, or a breaker that keeps tripping.</li>
+        <li>You cannot be sure the power is off, or the appliance is hardwired and you do not know how to isolate it.</li>
+        <li>There is water near live electrical parts, or a leak you cannot stop.</li>
+        <li>You replaced a part and the same symptom is back, or a new part blew right away. The cause is still undiagnosed.</li>
+        <li>The appliance is heavy, built in, or in a tight space and you cannot move it without straining the cord, gas line, or water line.</li>
+        <li>It is under warranty or owned by your landlord. A DIY repair may cost you coverage, and a landlord should arrange the repair.</li>
+      </ul>
+      <h2>Before any DIY repair</h2>
+      <ol>
+        <li>Unplug the appliance (and shut off water or gas where it applies) before you open any panel.</li>
+        <li>Find the model and serial number. Parts are model-specific, and a wrong part is the most common reason a repair fails.</li>
+        <li>Take photos of every wire and hose before you disconnect it.</li>
+        <li>Wear work gloves. Sheet metal inside appliances is sharp.</li>
+        <li>Never bypass a safety fuse, switch, or thermostat.</li>
+      </ol>
+      <h2>Prefer to hire someone?</h2>
+      <p>Browse independent, locally owned shops in the <a href="{e(phx)}">Phoenix, AZ directory</a> or the <a href="{e(rc)}">Riverside County, CA directory</a>. If a repair site looks local but you cannot find a street address, read how to <a href="{e(href(page, LEADMILL_PATH))}">spot a lead-generation site</a>.</p>
+    </article>
+    """
+    desc = fit_seo("DIY appliance repair guides with safety steps, parts lists and clear 'when to call a pro' advice. Start with a dryer that is not heating.", 155)
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "DIY appliance repair guides",
+        "url": absolute_url(DIY_PATH),
+        "description": desc,
+        "hasPart": [{"@type": "Article", "name": "Dryer not heating: how to find the cause and fix it", "url": absolute_url(DIY_DRYER_PATH)}],
+    })
+    crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes")]
+    write_page(page, layout(page, "DIY Appliance Repair Guides: Safe Fixes and When to Call a Pro", desc, body, "diy", crumbs, extra_head=schema))
+
+
+def page_diy_dryer() -> None:
+    page = "diy/dryer-not-heating/index.html"
+    phx = href(page, "/phoenix/")
+    rc = href(page, "/riverside-county/")
+    hub = href(page, DIY_PATH)
+    src = {
+        "fuse": "https://www.partselect.com/PS11741460-Whirlpool-WP3392519-Dryer-Thermal-Fuse.htm",
+        "rc": "https://www.repairclinic.com/Repair-Library/Article/70/I-Can-Fix-This-Myself",
+        "ifixit": "https://www.ifixit.com/Troubleshooting/Dryer/Electric+Dryer+Not+Heating/479829",
+    }
+
+    def x(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer" target="_blank">{label}</a>'
+
+    meter = amazon_search_link("digital multimeter continuity", "Digital multimeter (continuity test)")
+    nut = amazon_search_link("nut driver set 1/4 5/16", "Nut driver set (1/4 in. and 5/16 in.)")
+    putty = amazon_search_link("putty knife", "Putty knife")
+    gloves = amazon_search_link("cut resistant work gloves", "Work gloves")
+    brush = amazon_search_link("dryer vent cleaning brush kit", "Dryer vent cleaning brush kit")
+    vac = amazon_search_link("dryer vent transition duct foil", "Foil transition duct (if yours is crushed)")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Dryers</p>
+      <h1>Dryer not heating: how to find the cause and fix it</h1>
+      <p class="lede">Your dryer tumbles but the clothes come out damp and cool. On an electric dryer the cause is usually restricted airflow that blew the thermal fuse, or a failed heating element. This guide takes the checks in the order that costs the least, and tells you when to stop.</p>
+      <p class="meta">Electric dryers · Easy to medium · about 1 to 2 hours including vent cleaning · Last updated December 3, 2026</p>
+      {diy_disclosure_html(page)}
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the dryer before you remove any panel.</strong> An electric dryer uses 240 volts, and the terminals can stay live even when the dryer looks dead.</li>
+        <li><strong>Gas dryers: be careful, and know where DIY stops.</strong> If your dryer has a flexible gas line (it will have a gas supply pipe and shutoff valve behind it), you can safely check the lint screen and clear the vent. Do not repair the igniter, gas valve, or burner, and do not pull or kink the gas line when you move the dryer. If you smell gas at any point, leave the home and call your gas utility.</li>
+        <li><strong>Never bypass or jumper a blown thermal fuse.</strong> It is the last safety device between a clogged dryer and a fire.</li>
+        <li>Wear work gloves. The metal edges inside a dryer cabinet are sharp.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Electric or gas?</strong> A large three- or four-prong plug and a heavy cord means electric. A normal-looking plug plus a gas pipe means gas.</li>
+        <li><strong>Check the breakers.</strong> An electric dryer runs on a double breaker. If only half has tripped, the drum turns (120 volts) but there is no heat (needs 240).</li>
+        <li><strong>Check the settings.</strong> Run a timed dry on the highest heat setting. Some cycles are low-heat or air-only by design.</li>
+        <li><strong>Check the lint screen.</strong> Hold it up to the light. If it is coated with a film (often from dryer sheets), wash it with soap and a brush, rinse, and dry it completely.</li>
+        <li><strong>Test airflow.</strong> With the dryer running on heat, go outside and feel the exhaust at the vent cap. A weak puff means the airflow is restricted, and that is the likely reason the fuse blew.</li>
+        <li><strong>Find your model and serial number.</strong> It is usually on a label inside the door frame or on the back panel. Parts differ by model.</li>
+        <li><strong>Plan the work area.</strong> Check that you can pull the dryer out without stretching the power cord, the vent duct, or a gas line.</li>
+        <li><strong>Take a photo of the wiring</strong> before you disconnect anything.</li>
+      </ol>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer.</p>
+      <ul>
+        <li>{meter}: the tool that tells you which part failed</li>
+        <li>{nut}: most dryer cabinets hold together with 1/4 in. or 5/16 in. hex screws</li>
+        <li>Phillips and flathead screwdrivers</li>
+        <li>{putty} for releasing the top panel clips on many models</li>
+        <li>{gloves}</li>
+        <li>{brush}, and a vacuum with a hose attachment</li>
+        <li>{vac}</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Unplug and pull the dryer out</h3>
+      <p>Unplug it. On a gas model, do not disturb the gas line. If the dryer is in a tight alcove and you cannot slide it out without straining the line, stop and call a technician. Disconnect the vent duct at the back and look into it with a flashlight.</p>
+
+      <h3 id="step-2">Step 2. Clear the airflow first</h3>
+      <p>A clogged path is the usual reason a thermal fuse blows, so do this before you test or replace parts, or the new part may fail the same way.</p>
+      <ul>
+        <li>Clean the lint screen slot with a vacuum hose attachment.</li>
+        <li>Run the brush through the whole duct from the dryer to the outdoor cap, pulling the lint out as you go.</li>
+        <li>Check the outdoor flap opens freely, and that the transition duct behind the dryer is not crushed or sagging.</li>
+        <li>If the duct runs up through a wall or roof and you cannot clear it end to end, see the call-a-pro list below.</li>
+      </ul>
+      <p>Reconnect the duct, plug in the dryer, and run a hot load. If it heats now, you are done. The restriction was the whole problem. If it still does not heat, continue.</p>
+
+      <h3 id="step-3">Step 3. Open the cabinet (power off again)</h3>
+      <p>Unplug the dryer again. Remove the rear panel, or on many Whirlpool-family models release the top panel with the putty knife and remove the front. Photograph the layout. You are looking for three things: the thermal fuse (a small white plastic part with two spade terminals, on the blower housing), the heating element box (a metal housing with coiled wire, near the drum outlet), and the thermostats mounted on it.</p>
+
+      <h3 id="step-4">Step 4. Test the thermal fuse</h3>
+      <p>Pull the two wires off the fuse (grip the connector, not the wire). Set the multimeter to continuity or the lowest ohms setting and touch one probe to each terminal. A good fuse reads near zero ohms or beeps. No reading means it is blown. A fuse cannot be reset, it has to be replaced. If you have bought a fuse in the past and it blew again quickly, go back to Step 2.</p>
+
+      <h3 id="step-5">Step 5. Test the heating element and thermostats (electric dryers)</h3>
+      <p>With the dryer still unplugged and the wires off the element terminals, test continuity between the two element terminals. No reading means a broken coil, and the element needs replacing. Then test each thermostat across its terminals the same way. A good thermostat usually reads continuity at room temperature. Replace only the part that fails the test, because replacing parts by guesswork is the most expensive way to fix a dryer.</p>
+
+      <h3 id="step-6">Step 6. Replace the failed part</h3>
+      <p>Use the model-matched part (see the parts list below). Swap one part at a time, match each wire to your photos, and make sure no wire touches bare metal. If the wiring harness or terminals look scorched, melted, or brittle, stop. That is a job for a technician.</p>
+
+      <h3 id="step-7">Step 7. Reassemble and test</h3>
+      <p>Replace the panels, reconnect the vent, push the dryer back without crushing the duct, and plug it in. Run a medium-size load on high heat for a full cycle. Check the exhaust at the outdoor cap for strong, warm air.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your model number on the seller's lookup, because dryers that look alike use different parts. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Thermal fuse (Whirlpool, Kenmore, KitchenAid, Roper)</td><td>WP3392519 (replaces 3392519, 3388651, 694511, AP6008325)</td><td>$17.15 on PartSelect, listed in stock on December 2, 2026. {x("fuse", "PartSelect listing")}</td></tr>
+          <tr><td>Electric heating element (Whirlpool-family)</td><td>WP3398064, also listed as 279838</td><td>Roughly $24 to $50 across several sellers in early December 2026. We did not confirm this one on a single retailer page, so check the fit for your model first.</td></tr>
+          <tr><td>High-limit or cycling thermostat</td><td>Varies by model</td><td>Look up with your model number. Replace only if it tests open.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen in early December 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>You smell gas, or the dryer is gas and the problem is the igniter, valve, or burner.</li>
+        <li>A new fuse blows again soon after. That points to hidden airflow trouble or a shorted element.</li>
+        <li>Wiring or terminals look scorched, melted, or brittle.</li>
+        <li>The vent runs up through a wall or roof, or is too long to clear yourself.</li>
+        <li>Parts test good but the dryer still does not heat. A control board or a wiring fault needs proper test equipment.</li>
+        <li>You cannot move the dryer out without straining the power cord or gas line.</li>
+        <li>You are not sure the power is off, or you are uncomfortable working with 240-volt equipment.</li>
+      </ul>
+      <p>Independent local technicians can do this repair, and an annual vent cleaning prevents a repeat. Browse them in the <a href="{e(phx)}">Phoenix, AZ directory</a> or the <a href="{e(rc)}">Riverside County, CA directory</a>. Before you book, check the <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> or <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area fees</a> some shops publish.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can a thermal fuse be reset?</h3>
+      <p>No. It is a one-time device. When it opens it must be replaced, and the airflow problem that caused it must be fixed too.</p>
+      <h3>Why does my dryer run but not heat?</h3>
+      <p>On an electric dryer the common causes are a blown thermal fuse, a failed heating element, a bad thermostat, or a half-tripped double breaker. A clogged vent is usually behind the first one.</p>
+      <h3>Is it worth repairing an old dryer?</h3>
+      <p>A $17 fuse is almost always worth fixing. If the repair needs several parts or the dryer is very old, compare the cost with a replacement. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("fuse", "PartSelect: Whirlpool WP3392519 dryer thermal fuse")}: description, part number cross-references, and price (December 2, 2026)</li>
+        <li>{x("rc", "RepairClinic: I Can Fix This Myself")}: the thermal fuse as the most common dryer part to fail, and the vent and blower cleaning advice</li>
+        <li>{x("ifixit", "iFixit: Electric Dryer Not Heating")}: troubleshooting order and continuity testing</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and sometimes gas, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Dryer not heating? Check the vent, test the thermal fuse and heating element, and replace the failed part. Safety steps, parts, tools, and when to call a pro.", 155)
+    steps = [
+        ("Unplug and pull the dryer out", "Unplug the dryer. On a gas model do not disturb the gas line. Disconnect the vent duct and look inside it."),
+        ("Clear the airflow", "Vacuum the lint screen slot, brush the full duct to the outdoor cap, and check the flap and transition duct."),
+        ("Open the cabinet", "With the power off, remove the panels and locate the thermal fuse, heating element, and thermostats. Photograph the wiring."),
+        ("Test the thermal fuse", "Remove the wires and check continuity with a multimeter. No continuity means the fuse is blown and must be replaced."),
+        ("Test the heating element and thermostats", "Check continuity across the element terminals and each thermostat. Replace only the part that fails."),
+        ("Replace the failed part", "Install the model-matched part and reconnect each wire as in your photos."),
+        ("Reassemble and test", "Replace panels, reconnect the vent, and run a full cycle on high heat to confirm warm, strong exhaust."),
+    ]
+    howto = ld_json({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to fix an electric dryer that is not heating",
+        "description": desc,
+        "totalTime": "PT2H",
+        "tool": [{"@type": "HowToTool", "name": n} for n in ["Digital multimeter", "Nut driver set", "Phillips and flathead screwdrivers", "Putty knife", "Work gloves", "Dryer vent brush kit"]],
+        "supply": [{"@type": "HowToSupply", "name": "Thermal fuse (for example WP3392519, model-matched)"}, {"@type": "HowToSupply", "name": "Heating element (only if it tests open)"}],
+        "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": t, "url": absolute_url(DIY_DRYER_PATH) + "#step-" + str(i + 1)} for i, (n, t) in enumerate(steps)],
+    })
+    article = ld_json({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Dryer not heating: how to find the cause and fix it",
+        "description": desc,
+        "datePublished": DIY_UPDATED,
+        "dateModified": DIY_UPDATED,
+        "mainEntityOfPage": absolute_url(DIY_DRYER_PATH),
+        "author": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+        "publisher": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "Can a dryer thermal fuse be reset?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a one-time device. When it opens it must be replaced, and the airflow problem that caused it must be fixed too."}},
+            {"@type": "Question", "name": "Why does my dryer run but not heat?", "acceptedAnswer": {"@type": "Answer", "text": "On an electric dryer the common causes are a blown thermal fuse, a failed heating element, a bad thermostat, or a half-tripped double breaker. A clogged vent is usually behind a blown fuse."}},
+            {"@type": "Question", "name": "Is it worth repairing an old dryer?", "acceptedAnswer": {"@type": "Answer", "text": "A thermal fuse costing under $20 is almost always worth fixing. If the repair needs several parts or the dryer is very old, compare the cost with a replacement."}},
+        ],
+    })
+    crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes"), (DIY_DRYER_PATH, "Dryer not heating")]
+    write_page(page, layout(page, "Dryer Not Heating? DIY Fix: Thermal Fuse, Element, Vent", desc, body, "diy", crumbs, extra_head=article + howto + faq))
 
 
 def page_404() -> None:
@@ -3312,6 +3605,8 @@ def main() -> None:
     page_for_shops(); remember("for-shops/index.html")
     page_disclosure(); remember("disclosure/index.html")
     page_about(); remember("about/index.html")
+    page_diy_hub(); remember("diy/index.html")
+    page_diy_dryer(); remember("diy/dryer-not-heating/index.html")
     page_404()
     write_robots_and_sitemap()
     write_cname()
