@@ -3258,6 +3258,21 @@ def diy_disclosure_html(page_file: str) -> str:
     return ""
 
 
+def amazon_product_html(key: str, note: str = "") -> str:
+    """Specific Amazon product link + official Associates image-widget thumbnail (DIY pages only)."""
+    prod = (AMAZON_CFG.get("products") or {})[key]
+    asin, title = prod["asin"], prod["title"]
+    tag = quote(AMAZON_TAG, safe="")
+    url = f"https://www.amazon.com/dp/{asin}?tag={tag}"
+    img = ("https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=" + asin +
+           "&Format=_SL160_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag=" + tag)
+    return (
+        f'<a class="diy-thumb" href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">'
+        f'<img src="{e(img)}" alt="{e(title)}" width="100" height="100" loading="lazy" decoding="async"></a>'
+        f'<span><a href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">{e(title)}</a>{(" " + note) if note else ""}</span>'
+    )
+
+
 def page_diy_hub() -> None:
     page = "diy/index.html"
     guide = href(page, DIY_DRYER_PATH)
@@ -3347,12 +3362,6 @@ def page_diy_dryer() -> None:
     def x(key: str, label: str) -> str:
         return f'<a href="{e(src[key])}" rel="noopener noreferrer" target="_blank">{label}</a>'
 
-    meter = amazon_search_link("digital multimeter continuity", "Digital multimeter (continuity test)")
-    nut = amazon_search_link("nut driver set 1/4 5/16", "Nut driver set (1/4 in. and 5/16 in.)")
-    putty = amazon_search_link("putty knife", "Putty knife")
-    gloves = amazon_search_link("cut resistant work gloves", "Work gloves")
-    brush = amazon_search_link("dryer vent cleaning brush kit", "Dryer vent cleaning brush kit")
-    vac = amazon_search_link("dryer vent transition duct foil", "Foil transition duct (if yours is crushed)")
     body = f"""
     <article class="prose hero">
       <p class="kicker">DIY guide · Dryers</p>
@@ -3382,15 +3391,15 @@ def page_diy_dryer() -> None:
       </ol>
 
       <h2>Tools and supplies</h2>
-      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. Links go to Amazon search results so you can pick the model you prefer.</p>
-      <ul>
-        <li>{meter}: the tool that tells you which part failed</li>
-        <li>{nut}: most dryer cabinets hold together with 1/4 in. or 5/16 in. hex screws</li>
-        <li>Phillips and flathead screwdrivers</li>
-        <li>{putty} for releasing the top panel clips on many models</li>
-        <li>{gloves}</li>
-        <li>{brush}, and a vacuum with a hose attachment</li>
-        <li>{vac}</li>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("multimeter", "The tool that tells you which part failed.")}</li>
+        <li>{amazon_product_html("nut-driver", "Most dryer cabinets hold together with 1/4 in. or 5/16 in. hex screws.")}</li>
+        <li class="diy-plain">Phillips and flathead screwdrivers</li>
+        <li>{amazon_product_html("putty-knife", "For releasing the top panel clips on many models.")}</li>
+        <li>{amazon_product_html("gloves")}</li>
+        <li>{amazon_product_html("vent-brush", "Use it with a vacuum and hose attachment.")}</li>
+        <li>{amazon_product_html("transition-duct", "Only if your old duct is crushed or sagging.")}</li>
       </ul>
 
       <h2>Step-by-step</h2>

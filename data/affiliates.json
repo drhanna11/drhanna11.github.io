@@ -176,7 +176,33 @@
     }
   },
   "amazon": {
-    "note": "Amazon Associates tracking tag (account created 2026-11-18). Used by scripts/build.py amazon_search_link() for every Amazon link on DIY pages only. Never use on directory/landing pages.",
-    "tag": "indieapplianc-20"
+    "note": "Amazon Associates tracking tag (account created 2026-11-18). Used by scripts/build.py amazon_search_link() for every Amazon link on DIY pages only. Never use on directory/landing pages. products{} = reusable DIY tool picks (ASIN + title); rendered by amazon_product_html() with official Associates image widget thumbnail. No prices/ratings/badges shown on our pages.",
+    "tag": "indieapplianc-20",
+    "products": {
+      "multimeter": {
+        "asin": "B01ISAMUA6",
+        "title": "AstroAI Digital Multimeter Tester 2000 Counts"
+      },
+      "nut-driver": {
+        "asin": "B01N2S3D09",
+        "title": "Klein Tools 65064 2-in-1 Nut Driver, 1/4 and 5/16 inch"
+      },
+      "vent-brush": {
+        "asin": "B0FRDMKHV7",
+        "title": "Holikme Dryer Vent Cleaner Kit, 35Ft Flexible Lint Brush"
+      },
+      "transition-duct": {
+        "asin": "B0BNX3G8JP",
+        "title": "Heavy Duty Flexible Dryer Vent Duct Hose 4 inch 10FT with 2 Key Hose Clamps"
+      },
+      "gloves": {
+        "asin": "B09Q5JQ41K",
+        "title": "Schwer ProGuard High Level Cut Resistant Work Gloves, ANSI A9"
+      },
+      "putty-knife": {
+        "asin": "B0B6HLRF7G",
+        "title": "Redeim 5Pcs Putty Knife Set, 1-5 inch"
+      }
+    }
   }
 }

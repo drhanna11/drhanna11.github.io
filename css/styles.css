@@ -403,3 +403,10 @@ h3.metro-cats {
   .sponsor-ad--728x90 { display: none; }
   .sponsor-ad--300x250 { display: flex; }
 }
+
+.diy-tools{list-style:none;padding-left:0}
+.diy-tools li{display:flex;gap:1rem;align-items:center;margin:.75rem 0}
+.diy-tools li.diy-plain{padding-left:116px}
+.diy-tools .diy-thumb{flex:0 0 100px}
+.diy-tools img{width:100px;height:100px;object-fit:contain;background:#fff;border:1px solid #ddd;border-radius:6px}
+@media (max-width:520px){.diy-tools img{width:80px;height:80px}.diy-tools .diy-thumb{flex-basis:80px}.diy-tools li.diy-plain{padding-left:96px}}
