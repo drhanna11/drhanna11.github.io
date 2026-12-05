@@ -634,13 +634,24 @@
     "facts": [
       "The company describes itself as family-owned and operated. The site says the company has been tackling appliance repair in Phoenix, Scottsdale, and surrounding areas since 2021, and refers to over 20 years of appliance repair experience.",
       "The website says work comes with a 1-year warranty on labor and a 'Lifetime Part' warranty for residential services, with stated exclusions (confirm current terms when you call).",
-      "The site says the company aims to turn most appointments around in under 72 hours and that trucks are stocked with commonly needed parts."
+      "The site says the company aims to turn most appointments around in under 72 hours and that trucks are stocked with commonly needed parts.",
+      "The company's Mesa appliance-repair page lists an office at 3707 E Southern Ave Ste 1049, Mesa 85206, with hours Monday–Friday 7 a.m.–7 p.m. and Saturday 8 a.m.–2 p.m.; its Phoenix storefront page lists a $125 dispatch (service) fee, waived if you move forward with the repair (accessed 2026-12-04; confirm by phone)."
     ],
     "sources": [
       {
         "url": "https://www.appliancecareandrepair.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, Phoenix and Mesa addresses, hours, family-owned claim, since 2021, appliances, example brands, service cities, warranty claims"
+      },
+      {
+        "url": "https://www.appliancecareandrepair.com/mesa-appliance-repair",
+        "accessed": "2026-12-04",
+        "facts": "Mesa page: refrigerator and freezer repair, Mesa office address 3707 E Southern Ave Ste 1049, hours, 1-year parts and labor warranty"
+      },
+      {
+        "url": "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+        "accessed": "2026-12-04",
+        "facts": "$125 dispatch (service) fee waived with repair; Mesa-area calls likely dispatched from Mesa"
       }
     ]
   },
@@ -981,7 +992,8 @@
       "The website says the company has served Arizona homes since 1976. It also does heating, cooling, and duct work, and publishes separate East Valley (480) 649-0000, Central (602) 258-1020, and West Valley (623) 931-7223 phone lines.",
       "The website says the diagnostic fee is waived if you go ahead with the repair, and that repairs include a 1-year parts and labor warranty (accessed 2026-11-18; confirm when you call).",
       "The Mesa page says a typical repair is about $250, quoted after the diagnostic, and that your price may be higher or lower (accessed 2026-11-18). We list this as the shop's own published figure, not a quote.",
-      "The Mesa page says same-day visits are usually available if you call before 3 PM, but that same-day service is not guaranteed; it gives a 3-hour arrival window and texts when the tech is on the way."
+      "The Mesa page says same-day visits are usually available if you call before 3 PM, but that same-day service is not guaranteed; it gives a 3-hour arrival window and texts when the tech is on the way.",
+      "The Mesa refrigerator-repair page lists a $129 diagnostic visit, waived if you go ahead with the repair, and $25 off when you book online (accessed 2026-12-04; confirm by phone)."
     ],
     "sources": [
       {
@@ -993,6 +1005,11 @@
         "url": "https://www.azvalleyservices.com/",
         "accessed": "2026-11-18",
         "facts": "family owned and operated, since 1976, three regional phone lines, appliance repair 7 days 6am–9pm, Valley-wide service-area list"
+      },
+      {
+        "url": "https://www.azvalleyservices.com/refrigerator-repair-mesa-az/",
+        "accessed": "2026-12-04",
+        "facts": "refrigerator, freezer and ice maker repair in Mesa; $129 diagnostic waived with repair; typical repair about $250; $25 online-booking discount; 1-year parts and labor warranty"
       }
     ]
   },

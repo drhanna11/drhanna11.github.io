@@ -856,6 +856,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/guides/refrigerator-not-cooling-coachella-valley/"))}">Fridge not cooling? (Coachella Valley)</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/hemet/refrigerator-repair/"))}">Refrigerator repair in Hemet</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/refrigerator-repair/"))}">Refrigerator repair in Temecula</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -1338,6 +1339,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Temecula</h3>
           <p>Food safety first, an SCE outage check, what hard water does to ice makers and dispensers, and 9 shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Mesa, AZ</h3>
+          <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -1588,6 +1593,9 @@ for _key in ("hemet", "san-jacinto", "refrigerator"):
 for _key in ("temecula", "murrieta", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/temecula/refrigerator-repair/", "Refrigerator repair in Temecula: food safety, hard-water ice tips, local shops"))
+for _key in ("mesa", "refrigerator", "ice-maker"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
 
 
 def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
@@ -3081,6 +3089,263 @@ def page_temecula_fridge() -> None:
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
+MESA_FRIDGE_PATH = "/phoenix/mesa/refrigerator-repair/"
+
+
+def page_mesa_fridge() -> None:
+    """Phoenix city + appliance page: refrigerator repair in Mesa, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/mesa/refrigerator-repair/index.html"
+    accessed = "2026-12-04"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "mesa_out": "https://www.mesaaz.gov/Utilities/Power-Outage",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "mesa_ccr": "https://www.mesaaz.gov/files/content/public/v/14/utilities/water-wastewater/water-quality/english-water-quality-report-2025.pdf",
+        "mesa_wq": "https://www.mesaaz.gov/Utilities/Water-Wastewater/Water-Quality",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL,MLY-TMAX-AVGNDS-GRTH100&dataset=normals-monthly-1991-2020&format=pdf&stations=USW00023183",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+    }
+    # USDA FSIS and FoodSafety.gov refuse our fetcher (HTTP 403); their figures were read on 2026-12-01.
+    src_accessed = {"fsis": "2026-12-01", "outage": "2026-12-01"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked tonight on their own sites. Each value: what the site says about
+    # refrigerators and Mesa, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "valley-services": (
+            "Has a Mesa refrigerator page: repairs refrigerators, freezers, and ice makers; based at 535 W. Iron Ave in Mesa; says same day is usually open if you call before 3 p.m. (not guaranteed). Family business, second generation.",
+            "$129 diagnostic, waived if you go ahead with the repair; says a typical repair is about $250, quoted after the diagnostic; $25 off when you book online; 1-year parts and labor warranty.",
+            "6 a.m.–9 p.m., 7 days a week (Mesa page)",
+            "https://www.azvalleyservices.com/refrigerator-repair-mesa-az/",
+        ),
+        "jerrys-affordable-appliance-repair": (
+            "One-man, owner-operated shop in Mesa (85212); lists refrigerator repair and says it covers a 30-mile radius.",
+            "No fee amount published; the site advertises free estimates.",
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 7 a.m.–noon by appointment; Sun closed",
+            "https://jerrysaffordableappliancerepair.com/",
+        ),
+        "true-home-maintenance": (
+            "Mesa HVAC and appliance company (4611 E Virginia St.); lists refrigerators, freezers, and ice makers, names Sub-Zero among brands, and says it offers same-day and emergency appliance repair at no additional cost.",
+            "No diagnostic amount published on the appliance page we opened.",
+            "Not published on the pages we opened (says 24/7 emergency service)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Homepage says family-owned and operated in Mesa for 30+ years; lists refrigerators and ice makers; serves Mesa and the East Valley. No street address published.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://ad-appliance.com/",
+        ),
+        "appliance-care-and-repair": (
+            "Has a Mesa appliance-repair page that covers refrigerator and freezer repair; the page footer lists an office at 3707 E Southern Ave Ste 1049, Mesa 85206 (its directory profile shows the Phoenix storefront). Family-owned; 1-year parts and labor warranty on the Mesa page.",
+            "$125 dispatch (service) fee, waived if you move forward with the repair (published on its Phoenix storefront page, which says Mesa-area calls are likely dispatched from Mesa).",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–2 p.m. (Mesa page)",
+            "https://www.appliancecareandrepair.com/mesa-appliance-repair",
+        ),
+        "beyer-appliance-service": (
+            "Tempe repair shop and parts store (2400 W Southern Ave) in business since 1992; lists refrigerators, freezers, and ice makers; Mesa is on its areas list; says it offers same-day service.",
+            "No fee published on the homepage we opened.",
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "e-and-j-appliance": (
+            "Family-owned Tempe shop serving the East Valley since 1982; lists refrigerators and freezers and names Mesa on its site.",
+            "Service call and diagnosis fee waived with repair (amount not published); 90-day labor warranty.",
+            "Not published on the homepage we opened",
+            "https://www.ejappliance.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Lists refrigerator repair; Mesa is on its service-area list. Says it gives a written quote in person before starting work.",
+            "$85 service call, free if you have the shop do the repair.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); says it specializes in refrigerator repair, including ice makers and dispensers, and is EPA 608 certified for refrigerant handling. Serves Mesa.",
+            "$100 service call, waived if you proceed with repairs; 12-month parts and labor warranty.",
+            "Not published on the homepage we opened",
+            "https://azfreeze.com/",
+        ),
+        "az-major-appliance": (
+            "Family-owned Gilbert shop; names refrigerator repair among its specialties and Mesa among the areas it serves.",
+            "$100 service call, applied toward the cost of repairs and parts.",
+            "Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company (also HVAC) that lists refrigerator, freezer, and ice maker repair; Mesa is first on its South-East Valley list, with Mesa ZIP codes 85201–85215 named.",
+            "No refrigerator service-call amount published on the page we opened.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability",
+            "https://www.aqualityrefrigeration.com/appliances",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop; lists refrigerator, freezer, and ice maker repair and names Mesa; says it usually offers same-day service and gives a diagnosis and parts estimate.",
+            "No fee amount published; homepage lists a 90-day labor, 1-year parts warranty.",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "hometech-appliance-repair": (
+            "Owner-operated: Joe is the owner and technician. Lists refrigerators and names Mesa among the cities served; asks you to call with your model and symptoms.",
+            "No fee amount published; the site says to discuss the diagnosis charge, repair, and warranty with Joe before arranging service.",
+            "Not published on the homepage we opened",
+            "https://hometechappliancerepair.com/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Lists refrigerator repair and names Mesa among the cities it serves; says you hear what the repair costs before any work starts.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, you pay only the service call fee.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Mesa"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    mesa = href(page, "/phoenix/mesa/")
+    gilbert = href(page, "/phoenix/gilbert/")
+    tempe = href(page, "/phoenix/tempe/")
+    phx_fridge = href(page, "/phoenix/refrigerator-repair/")
+    phx_ice = href(page, "/phoenix/ice-maker-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Mesa · East Valley · Phoenix metro, Arizona</p>
+      <h1>Refrigerator repair in Mesa, AZ</h1>
+      <p class="lede">When a refrigerator quits in Mesa, the food comes first and the repair call second. This page covers the food-safety rules, how to check for a power outage (Mesa has two electric providers), what Mesa’s hard water can do to an ice maker and dispenser, why a garage fridge struggles here in summer, and the {len(shops)} shops in our directory that list refrigerator repair and name Mesa — {len(based)} of them based in Mesa — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 4, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>Mesa homes get electricity from either the City of Mesa (in its electric service area) or SRP. The city’s power-outage page lists both numbers: City of Mesa electric, 480-644-2262, and SRP, 602-236-8888, plus an outage map for each. {a("mesa_out", "Source: City of Mesa, Power Outage")}. SRP says its outage map shows areas without power and estimated restoration times. {a("srp_out", "Source: SRP, outages and storm safety")}. Your electric bill tells you which one serves your address. If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped.</p>
+
+      <h2>3. Slow dispenser or small ice? Check the water filter first</h2>
+      <p>The City of Mesa’s 2025 water quality report says City Zone water averages about 12 grains per gallon of hardness and Eastern and Southern Zone water averages 16 gpg, with 2025 samples ranging from 0.4 to 25 gpg. The report has a zone map and suggests starting a water softener at 16 gpg. {a("mesa_ccr", "Source: City of Mesa 2025 Water Quality Report (PDF)")}. If you are not on City of Mesa water, check your own provider’s report.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on your usage and water quality it may need to be changed more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, odd-tasting ice or water, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(phx_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>4. Garage refrigerator in a Mesa summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. NOAA’s 1991–2020 climate normals for Phoenix Sky Harbor, the nearest official normals station to Mesa, put the average daily high at 104.2 °F in June, 106.5 °F in July, and 105.1 °F in August, with about 111 days a year at 100 °F or hotter. {a("noaa", "Source: NOAA NCEI monthly normals, Phoenix Sky Harbor (USW00023183)")}. A closed garage is not the same as outdoor air, but if a garage refrigerator struggles only on the hottest afternoons, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage; ask that before paying for a repair. Back from a summer away? Check the refrigerator before you restock it.</p>
+
+      <h2>5. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> they ship at a middle setting. If you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>6. Shops that list refrigerator repair and name Mesa ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Mesa on a source we opened, and lists refrigerator repair. We re-checked each shop’s own website on December 4, 2026; fees and hours are copied from those pages and can change, so confirm by phone. Mesa-based shops are listed first. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Mesa address.</strong> Five shops above publish a number: Valley Services’ $129 diagnostic (waived with repair), Appliance Care &amp; Repair’s $125 dispatch fee (waived if you go ahead), Arizona Freeze’s $100 service call (waived if you proceed), AZ Major Appliance’s $100 service call (applied toward the repair), and Valley Wide’s $85 service call (free with the repair). Southeast Mesa can be at the edge of some service areas, so ask about distance. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Get the quote before work starts.</strong> Several shops above say they quote the repair after the diagnosis and before any work. Ask for it in writing, with parts and labor and the warranty terms.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “refrigerator repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a> (washers, dryers, ovens, and more), <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Mesa-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {acc("fsis")})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {acc("outage")})</li>
+          <li>{a("mesa_out", "City of Mesa — Power Outage (Mesa electric and SRP numbers)")} and {a("srp_out", "SRP — Power outages and storm safety")} (accessed {accessed})</li>
+          <li>{a("mesa_ccr", "City of Mesa — 2025 Water Quality Consumer Confidence Report (PDF)")}, linked from the city’s {a("mesa_wq", "Water Quality page")} (accessed {accessed})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {accessed})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {accessed})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Phoenix Sky Harbor (USW00023183), PDF")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Mesa, AZ? Food-safety steps, SRP/Mesa outage check, hard-water ice maker tips, and {len(shops)} local shops with published fees.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Mesa, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Why is my refrigerator making small ice or dispensing slowly in Mesa?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Check the water filter first. Whirlpool says a clogged or badly installed filter can cause thin or hollow ice, low ice production, and slow dispensing, and that filters may need changing more often than every 6 months depending on water quality. The City of Mesa's 2025 water quality report lists average hardness of about 12 grains per gallon in the City Zone and 16 gpg in the Eastern and Southern Zones."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Mesa?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 4, 2026, Valley Services listed a $129 diagnostic waived with repair, Appliance Care & Repair a $125 dispatch fee waived if you go ahead, Arizona Freeze and AZ Major Appliance a $100 service call (waived or applied toward the repair), and Valley Wide Appliance Repair an $85 service call that is free with the repair. Other shops did not publish an amount on the pages we opened. Confirm by phone."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/mesa/", "Mesa"), (MESA_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Mesa, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -3831,6 +4096,7 @@ def main() -> None:
     page_fridge_cv_guide(); remember("guides/refrigerator-not-cooling-coachella-valley/index.html")
     page_hemet_fridge(); remember("riverside-county/hemet/refrigerator-repair/index.html")
     page_temecula_fridge(); remember("riverside-county/temecula/refrigerator-repair/index.html")
+    page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
