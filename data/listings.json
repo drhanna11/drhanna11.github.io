@@ -1658,7 +1658,15 @@
     "serviceAreas": [
       "Corona"
     ],
-    "appliances": [],
+    "appliances": [
+      "refrigerator",
+      "freezer",
+      "oven-range",
+      "microwave",
+      "washer",
+      "dryer",
+      "dishwasher"
+    ],
     "brandsNote": "The website says the company services most major brands of old and new appliances and stocks parts for a variety of name-brand appliances. It does not publish a full appliance-by-appliance menu on the homepage we opened.",
     "hours": "Monday–Friday 8:00 a.m.–5:00 p.m.; summer hours also list Saturday 9:00 a.m.–1:00 p.m.",
     "flags": [
@@ -1668,14 +1676,25 @@
     "facts": [
       "The company describes itself as family-owned and operated since 1976, with a parts store and repair service in Corona.",
       "The website emphasizes free advice for do-it-yourself repairs and says the office will often walk callers through simple checks before booking a service call.",
-      "The homepage we opened does not list a complete menu of appliance types. Customer comments published on that page mention refrigerator, microwave, and dishwasher work — confirm what they service when you call.",
-      "The published address is 1141 Pomona Rd #F, Corona, CA 92882. The service area is described as Corona and the surrounding areas, without a city-by-city list on the homepage."
+      "The Appliance Repairs page (accessed 2026-12-05) lists refrigerators, freezers, stoves, ranges, ovens, microwaves, washers, dryers, dishwashers, trash compactors, and garbage disposals. The Appliance Parts page lists parts for the same appliance types and offers free do-it-yourself advice by phone.",
+      "The published address is 1141 Pomona Rd #F, Corona, CA 92882. The service area is described as Corona and the surrounding areas, without a city-by-city list on the homepage.",
+      "The site footer shows \"State Contractor’s License #635254\" (the shop’s claim; a contractor’s license is separate from a BHGS service dealer registration — ask for the BHGS number when you call)."
     ],
     "sources": [
       {
         "url": "https://www.tru-wayappliance.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, email, street address, hours, family-owned since 1976, parts store, DIY advice, Corona and surrounding areas"
+      },
+      {
+        "url": "https://www.tru-wayappliance.com/appliance-repairs",
+        "accessed": "2026-12-05",
+        "facts": "appliance types repaired (refrigerators, freezers, stoves, ranges, ovens, microwaves, washers, dryers, dishwashers, trash compactors, garbage disposals), contractor license number in footer, winter/summer hours"
+      },
+      {
+        "url": "https://www.tru-wayappliance.com/appliance-parts",
+        "accessed": "2026-12-05",
+        "facts": "parts for refrigerators, freezers, stoves, ranges, ovens, microwaves, washers, dryers, trash compactors, garbage disposals, dishwashers; free DIY advice"
       }
     ],
     "citySlug": "riverside-county",
