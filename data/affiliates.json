@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "notes": "A placement box or page unit renders only when the program has enabled set to true, a real trackingUrl, and (if set) a matching allowedPathPrefixes or allowedPaths for that page. After a program is approved: paste the tracking URL, set enabled to true, set any geo path limits, then rebuild with python3 scripts/build.py. Leave enabled false and trackingUrl empty until then. Do not invent rates here; see MONETIZATION.md. SITE RULE: no inline disclosure text on any page; only the footer link and the disclosure page.",
   "programs": {
     "appliancepartspros": {
@@ -208,6 +208,36 @@
         "asin": "B0B6HLRF7G",
         "title": "Redeim 5Pcs Putty Knife Set, 1-5 inch",
         "imageUrl": "https://m.media-amazon.com/images/I/610FY792AbL._AC_US160_.jpg"
+      },
+      "headlamp": {
+        "asin": "B074SJ2YXL",
+        "title": "DanForce Bold-S USB Rechargeable LED Headlamp, 1080 Lumen with Red Light",
+        "imageUrl": "https://m.media-amazon.com/images/I/710WjVkDkNL._AC_US160_.jpg",
+        "verifiedOn": "2026-12-06"
+      },
+      "groove-pliers": {
+        "asin": "B08G89N389",
+        "title": "WORKPRO 10-Inch Groove Joint Pliers, 7-Position Adjustable Pump Pliers",
+        "imageUrl": "https://m.media-amazon.com/images/I/51qgB7ed2zL._AC_US160_.jpg",
+        "verifiedOn": "2026-12-06"
+      },
+      "baster": {
+        "asin": "B0BJDD41Z5",
+        "title": "Kendane Turkey Baster With Cleaning Brush, Baster Syringe",
+        "imageUrl": "https://m.media-amazon.com/images/I/71RhBL224XL._AC_US160_.jpg",
+        "verifiedOn": "2026-12-06"
+      },
+      "coil-brush": {
+        "asin": "B07TBN4CNS",
+        "title": "Boao 4 Pcs AC Coil Brush, HVAC Condenser Refrigerator Cleaner",
+        "imageUrl": "https://m.media-amazon.com/images/I/71dud2uD9vL._AC_US160_.jpg",
+        "verifiedOn": "2026-12-06"
+      },
+      "fridge-thermometer": {
+        "asin": "B089NLQ7SF",
+        "title": "PECULA 2 Pack Refrigerator Thermometer, -20 to 80°F Large Dial",
+        "imageUrl": "https://m.media-amazon.com/images/I/71gFnX8DKrL._AC_US160_.jpg",
+        "verifiedOn": "2026-12-06"
       }
     }
   }

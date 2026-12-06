@@ -1581,9 +1581,22 @@ def page_metro(metro: dict) -> None:
     ))
 
 
-def diy_link_html(page_file: str) -> str:
+DIY_APPLIANCE_GUIDE = {
+    "dryer": ("/diy/dryer-not-heating/", "dryer not heating"),
+    "dishwasher": ("/diy/dishwasher-not-draining/", "dishwasher not draining"),
+    "washer": ("/diy/washer-not-draining/", "washer not draining"),
+    "ice-maker": ("/diy/ice-maker-not-working/", "ice maker not making ice"),
+    "refrigerator": ("/diy/refrigerator-not-cooling/", "refrigerator not cooling"),
+}
+
+
+def diy_link_html(page_file: str, app_slug: str = "") -> str:
+    guide = DIY_APPLIANCE_GUIDE.get(app_slug)
+    extra = ""
+    if guide:
+        extra = f' Start with our guide to <a href="{e(href(page_file, guide[0]))}">{e(guide[1])}</a>.'
     return (f'<p class="note">Need a DIY fix? Our <a href="{e(href(page_file, "/diy/"))}">DIY repair guides</a> '
-            'walk through simple repairs and say when to stop and call a technician.</p>')
+            f'walk through simple repairs and say when to stop and call a technician.{extra}</p>')
 
 
 FRIDGE_CV_PATH = "/guides/refrigerator-not-cooling-coachella-valley/"
@@ -1764,7 +1777,7 @@ def page_appliance(metro: dict, app: dict) -> None:
       <a href="{e(href(page, f"/{metro["slug"]}/"))}">All shops</a>
     </p>
     {related_guides_html(page, metro["slug"], app["slug"])}
-    {diy_link_html(page)}
+    {diy_link_html(page, app["slug"])}
     <section class="section">
       <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that mention {e(app["name"].lower())} repair</h2>
       <div class="grid grid-2">{cards}</div>
@@ -4008,18 +4021,12 @@ def amazon_product_html(key: str, note: str = "") -> str:
 
 def page_diy_hub() -> None:
     page = "diy/index.html"
-    guide = href(page, DIY_DRYER_PATH)
     phx = href(page, "/phoenix/")
     rc = href(page, "/riverside-county/")
-    soon = [
-        ("Dishwasher not draining", "Filter, disposal knockout plug, hose and drain pump."),
-        ("Washing machine not draining", "Coin trap or pump filter, hose, and the drain pump."),
-        ("Ice maker not making ice", "Free checks first, then the water inlet valve."),
-        ("Refrigerator not cooling", "Coils, fan and airflow, and where DIY stops."),
-    ]
-    soon_html = "".join(
-        f'<article class="card"><h3>{e(t)}</h3><p>{e(b)}</p><p class="meta"><span class="pill">Coming soon</span></p></article>'
-        for t, b in soon
+    guide_cards = "".join(
+        f'<article class="card"><h3><a href="{e(href(page, g["path"]))}">{e(g["title"])}</a></h3><p>{e(g["blurb"])}</p>'
+        f'<p class="meta">{e(g["meta"])}</p><p><a class="btn" href="{e(href(page, g["path"]))}">Read the guide</a></p></article>'
+        for g in DIY_GUIDES
     )
     body = f"""
     <article class="prose hero">
@@ -4030,18 +4037,7 @@ def page_diy_hub() -> None:
     </article>
     <section class="section">
       <h2>Available now</h2>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3><a href="{e(guide)}">Dryer not heating</a></h3>
-          <p>The dryer tumbles but the clothes stay damp. Clear the airflow, test the thermal fuse and heating element, and replace what failed.</p>
-          <p class="meta">Electric dryers · Easy to medium · about 1 to 2 hours</p>
-          <p><a class="btn" href="{e(guide)}">Read the guide</a></p>
-        </article>
-      </div>
-    </section>
-    <section class="section">
-      <h2>Coming soon</h2>
-      <div class="grid grid-2">{soon_html}</div>
+      <div class="grid grid-2">{guide_cards}</div>
     </section>
     <article class="prose">
       <h2>When to call a professional (any appliance)</h2>
@@ -4068,14 +4064,14 @@ def page_diy_hub() -> None:
       <p>Browse independent, locally owned shops in the <a href="{e(phx)}">Phoenix, AZ directory</a> or the <a href="{e(rc)}">Riverside County, CA directory</a>. If a repair site looks local but you cannot find a street address, read how to <a href="{e(href(page, LEADMILL_PATH))}">spot a lead-generation site</a>.</p>
     </article>
     """
-    desc = fit_seo("DIY appliance repair guides with safety steps, parts lists and clear 'when to call a pro' advice. Start with a dryer that is not heating.", 155)
+    desc = fit_seo("DIY appliance repair guides with safety steps, parts lists and clear 'when to call a pro' advice: dryer, dishwasher, washer, ice maker and refrigerator.", 155)
     schema = ld_json({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "DIY appliance repair guides",
         "url": absolute_url(DIY_PATH),
         "description": desc,
-        "hasPart": [{"@type": "Article", "name": "Dryer not heating: how to find the cause and fix it", "url": absolute_url(DIY_DRYER_PATH)}],
+        "hasPart": [{"@type": "Article", "name": g["h1"], "url": absolute_url(g["path"])} for g in DIY_GUIDES],
     })
     crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes")]
     write_page(page, layout(page, "DIY Appliance Repair Guides: Safe Fixes and When to Call a Pro", desc, body, "diy", crumbs, extra_head=schema))
@@ -4249,6 +4245,720 @@ def page_diy_dryer() -> None:
     write_page(page, layout(page, "Dryer Not Heating? DIY Fix: Thermal Fuse, Element, Vent", desc, body, "diy", crumbs, extra_head=article + howto + faq))
 
 
+DIY_DISHWASHER_PATH = "/diy/dishwasher-not-draining/"
+DIY_WASHER_PATH = "/diy/washer-not-draining/"
+DIY_ICEMAKER_PATH = "/diy/ice-maker-not-working/"
+DIY_FRIDGE_PATH = "/diy/refrigerator-not-cooling/"
+DIY_NEW_UPDATED = "2026-12-06"
+DIY_NEW_UPDATED_LABEL = "December 6, 2026"
+
+DIY_GUIDES = [
+    {"slug": "dryer-not-heating", "path": DIY_DRYER_PATH, "title": "Dryer not heating",
+     "h1": "Dryer not heating: how to find the cause and fix it",
+     "blurb": "The dryer tumbles but the clothes stay damp. Clear the airflow, test the thermal fuse and heating element, and replace what failed.",
+     "meta": "Electric dryers · Easy to medium · about 1 to 2 hours"},
+    {"slug": "dishwasher-not-draining", "path": DIY_DISHWASHER_PATH, "title": "Dishwasher not draining",
+     "h1": "Dishwasher not draining: find the clog or the failed pump",
+     "blurb": "Dirty water sits in the tub after the cycle. Check the filter, disposal plug, drain hose and air gap, then test and replace the drain pump if it has failed.",
+     "meta": "Electric dishwashers · Easy to medium · about 1 to 3 hours"},
+    {"slug": "washer-not-draining", "path": DIY_WASHER_PATH, "title": "Washer not draining",
+     "h1": "Washer not draining: clear the filter and hose, then check the pump",
+     "blurb": "Water stays in the drum. Clean the coin trap or pump filter, check the hose and standpipe, and know when the drain pump is the real problem.",
+     "meta": "Front-load and top-load washers · Easy to medium · about 30 minutes to 2 hours"},
+    {"slug": "ice-maker-not-working", "path": DIY_ICEMAKER_PATH, "title": "Ice maker not making ice",
+     "h1": "Ice maker not making ice: free checks first, then the water inlet valve",
+     "blurb": "Most ice maker problems start with a switch, a filter, a frozen fill tube or a warm freezer. Work through the free checks, then test the water inlet valve.",
+     "meta": "Refrigerator ice makers · Easy to medium · about 30 minutes to 2 hours"},
+    {"slug": "refrigerator-not-cooling", "path": DIY_FRIDGE_PATH, "title": "Refrigerator not cooling",
+     "h1": "Refrigerator not cooling: coils, airflow, fan, and where DIY stops",
+     "blurb": "Warm food and a cold freezer, or a fridge that just will not keep up. Check the settings, vents, door seal and coils, then the evaporator fan, and stop at the sealed system.",
+     "meta": "Household refrigerators · Easy to medium · about 30 minutes to 2 hours"},
+]
+DIY_GUIDE_BY_SLUG = {g["slug"]: g for g in DIY_GUIDES}
+
+
+def diy_x(url: str, label: str) -> str:
+    return f'<a href="{e(url)}" rel="noopener noreferrer" target="_blank">{label}</a>'
+
+
+def diy_related_html(page: str, current_slug: str, slugs: list[str]) -> str:
+    items = "".join(
+        f'<li><a href="{e(href(page, DIY_GUIDE_BY_SLUG[s]["path"]))}">{e(DIY_GUIDE_BY_SLUG[s]["title"])}</a></li>'
+        for s in slugs if s != current_slug
+    )
+    return (f'<h2>More DIY guides</h2><ul>{items}<li><a href="{e(href(page, DIY_PATH))}">All DIY appliance repair guides</a></li></ul>')
+
+
+def diy_hire_html(page: str, app_slug: str, app_label: str) -> str:
+    phx = href(page, "/phoenix/")
+    rc = href(page, "/riverside-county/")
+    phx_app = href(page, f"/phoenix/{app_slug}-repair/")
+    rc_app = href(page, f"/riverside-county/{app_slug}-repair/")
+    return (
+        f'<p>Independent local technicians do this repair every day. Browse them in the <a href="{e(phx)}">Phoenix, AZ directory</a> '
+        f'or the <a href="{e(rc)}">Riverside County, CA directory</a>, or go straight to '
+        f'<a href="{e(phx_app)}">{e(app_label)} repair in Phoenix</a> or <a href="{e(rc_app)}">{e(app_label)} repair in Riverside County</a>. '
+        f'Before you book, check the <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> or '
+        f'<a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area fees</a> some shops publish.</p>'
+    )
+
+
+def diy_write_guide(page, path, seo_title, h1, desc, body, steps, tools, supplies, faqs, howto_name, total_time):
+    howto = ld_json({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": howto_name,
+        "description": desc,
+        "totalTime": total_time,
+        "tool": [{"@type": "HowToTool", "name": n} for n in tools],
+        "supply": [{"@type": "HowToSupply", "name": n} for n in supplies],
+        "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": t, "url": absolute_url(path) + "#step-" + str(i + 1)} for i, (n, t) in enumerate(steps)],
+    })
+    article = ld_json({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": h1,
+        "description": desc,
+        "datePublished": DIY_NEW_UPDATED,
+        "dateModified": DIY_NEW_UPDATED,
+        "mainEntityOfPage": absolute_url(path),
+        "author": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+        "publisher": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+    })
+    short = [g for g in DIY_GUIDES if g["path"] == path][0]["title"]
+    crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes"), (path, short)]
+    write_page(page, layout(page, seo_title, desc, body, "diy", crumbs, extra_head=article + howto + faq))
+
+
+DIY_COMMON_SRC = {
+    "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+    "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+}
+
+
+def page_diy_dishwasher() -> None:
+    page = "diy/dishwasher-not-draining/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "ifixit": "https://www.ifixit.com/Troubleshooting/Dishwasher/Not+Draining/405193",
+        "pump": "https://www.partselect.com/PS11753379-Whirlpool-WPW10348269-Dishwasher-Drain-Pump.htm",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Dishwashers</p>
+      <h1>Dishwasher not draining: find the clog or the failed pump</h1>
+      <p class="lede">Dirty water sits in the bottom of the tub after the cycle ends. Most of the time the cause is a blockage: the filter, the sump, the drain hose, a garbage disposal plug, or the air gap. This guide goes from the free checks to the drain pump, and tells you when to stop.</p>
+      <p class="meta">Electric dishwashers · Easy to medium · about 1 to 3 hours · Last updated {DIY_NEW_UPDATED_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Turn off the dishwasher's breaker and close its water supply before you replace any electrical part or hose.</strong> iFixit gives the same order. Many dishwashers are hardwired, so there may be no plug to pull. If you cannot be sure the power is off, stop and call a pro.</li>
+        <li><strong>Wear cut-resistant gloves before you reach into the tub or sump.</strong> Broken glass is one of the things that jams a drain pump.</li>
+        <li><strong>Keep the garbage disposal off.</strong> If you need to reach the disposal inlet to remove a knockout plug, switch the disposal off at the wall and its breaker first. Never put your hand into a disposal.</li>
+        <li>Standing water can carry bacteria and food residue. Wipe up spills right away, and do not let water run onto the wiring under the machine.</li>
+        <li>A dishwasher is hooked to power, water and a drain. If pulling it out would strain any of the three, or tear into the countertop, stop and call a technician.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Is it only the dishwasher?</strong> Run the sink faucet. If the sink drains slowly, or water backs up in the sink when the dishwasher runs, the clog is in the home's drain, which is a plumber's job. Most dishwashers share the sink or disposal drain.</li>
+        <li><strong>Did the cycle finish?</strong> iFixit suggests checking that the last cycle completed. If your machine has a "Clean" light and it is off, close the door and press Start. Your owner's manual shows how to run a reset or drain cycle. If the machine does not drain after a reset, keep going.</li>
+        <li><strong>Run the garbage disposal</strong> if you have one, then flush it with cold water for about 20 seconds so debris moves down the drain (iFixit).</li>
+        <li><strong>Was the disposal replaced recently?</strong> A new disposal comes with a knockout plug in the dishwasher inlet. If it was never removed, the dishwasher cannot drain (iFixit).</li>
+        <li><strong>Listen.</strong> A loud buzz suggests a blocked or dirty pump. A low hum or squeal also points at the pump. Silence points to power or controls. Write down what you hear and any error code.</li>
+        <li><strong>Find your model and serial number.</strong> It is usually on a label on the door edge or tub rim. Check your manual. Parts differ by model.</li>
+        <li><strong>Photograph hoses and wire connections</strong> before you disconnect anything.</li>
+        <li><strong>Lay down towels</strong> and have a bucket ready.</li>
+      </ol>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy if you get as far as testing the pump. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves", "For broken glass and sharp edges in the sump.")}</li>
+        <li>{amazon_product_html("baster", "Pulls the last water out of the sump. A sponge and cup work too.")}</li>
+        <li>{amazon_product_html("headlamp", "Keeps both hands free under the sink and in the tub.")}</li>
+        <li>{amazon_product_html("nut-driver", "PartSelect lists a 5/16 in. nut driver for the drain pump swap.")}</li>
+        <li>{amazon_product_html("groove-pliers", "For hose clamps and fittings. PartSelect also lists a 5/8 in. wrench.")}</li>
+        <li>{amazon_product_html("multimeter", "Tells you whether the drain pump motor has failed.")}</li>
+        <li class="diy-plain">Phillips and flathead screwdrivers</li>
+        <li class="diy-plain">Towels, a bucket and a shallow pan</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Power off, water off, and bail the tub</h3>
+      <p>Switch off the breaker and close the water supply valve under the sink. Take out the lower rack, and the spray arm if it is in the way (iFixit). Remove standing water with a sponge and bucket, or with the baster. Put towels down in front of the machine.</p>
+
+      <h3 id="step-2">Step 2. Clean the filters and look in the sump</h3>
+      <p>The filters sit in the bottom of the tub, and on many models you twist them counter-clockwise and lift them out (iFixit). Clean them under running water and soak them if they are greasy. Underneath is the sump, where water collects before the drain pump pushes it out. Look for broken glass, plastic, labels, seeds and other debris and take out anything that should not be there. Some models have a check valve or check ball under the filters, so make sure it is clean and moves freely (iFixit).</p>
+
+      <h3 id="step-3">Step 3. Check the disposal connection, drain hose and air gap</h3>
+      <ul>
+        <li><strong>Knockout plug.</strong> If the dishwasher drains into a new disposal, check the inlet where the dishwasher hose connects. iFixit says the plug sits just inside that fitting and has to be removed. Do this only with the disposal switched off at the wall and its breaker. If you are not comfortable, call a pro.</li>
+        <li><strong>Hose.</strong> Look for a kink behind or under the machine. If the hose is pinched, straighten it. If it stays kinked, replace it (iFixit).</li>
+        <li><strong>Air gap or high loop.</strong> The hose usually runs to an air gap, check valve, or a high loop under the sink before it reaches the disposal or drain. Clear any blockage in the air gap fitting at the sink. iFixit notes air gaps are required by plumbing code in some places and optional in others, so check local rules before you change how it is plumbed.</li>
+        <li><strong>Test for a clog.</strong> iFixit's method: with a pan under the connection, take the hose end off the disposal or drain fitting, hold it in a bucket, then fill and drain the dishwasher to see whether a clog blows out. If only a dribble comes out, the hose may need to be pulled and cleaned or replaced, which means sliding the machine out. Remember there is still water in the machine.</li>
+      </ul>
+      <p>Reconnect everything, restore power and water, and run a short cycle. If it drains now, you are done.</p>
+
+      <h3 id="step-4">Step 4. Inspect the drain pump (power off again)</h3>
+      <p>With the power and water off, remove the filters and look at the pump cover under them. iFixit says this plastic cover can often be pried out with a blunt knife or spoon. Take out any blockage and check that the impeller turns freely. If you cannot reach the pump from inside the tub, the kick plate has to come off and the machine may need to be pulled out. If the pump housing is cracked or leaking, replace the pump (iFixit).</p>
+
+      <h3 id="step-5">Step 5. Test the drain pump</h3>
+      <p>Disconnect the pump's wires after you photograph them. Set the multimeter to ohms and touch one probe to each terminal. iFixit says a reading of about 15 to 40 ohms means the pump is probably fine. No reading, or a pump that only hums when it should run, points to a failed pump. Specs vary, so check your model's service sheet if you have one. If the pump tests good and the inlet is clear, the problem may be a control board or wiring, which is a job for a technician.</p>
+
+      <h3 id="step-6">Step 6. Replace the drain pump</h3>
+      <p>Use the model-matched part (see the parts list below). PartSelect lists a Phillips screwdriver, a 5/16 in. nut driver, a 5/8 in. wrench and a flathead screwdriver for its example pump, and rates the swap "Really Easy, 15 to 30 minutes". Plan on more. One buyer on that page reports about 4 hours including pulling the dishwasher out and putting it back. Swap one part at a time, match each hose and wire to your photos, and replace any cracked hose clamp.</p>
+
+      <h3 id="step-7">Step 7. Reassemble and test</h3>
+      <p>Put the filters, spray arm and rack back. Restore water, then power. Run a short cycle with the door closed and watch under the machine and at every hose joint for drips. Confirm the tub empties. If it leaks or still holds water, switch it off and call a pro.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your model number on the seller's lookup, because dishwashers that look alike use different pumps. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Drain pump (Whirlpool, KitchenAid, Kenmore, Maytag)</td><td>WPW10348269 (replaces AP6020066, 661662, 8558995, 8565839, W10084573, W10158351, W10348269)</td><td>$62.60 on PartSelect, listed in stock on December 6, 2026. {x("pump", "PartSelect listing")}</td></tr>
+          <tr><td>Drain hose, check valve or hose fitting</td><td>Varies by model</td><td>Look up with your model number. Replace only if it is cracked, kinked for good, or the valve will not open.</td></tr>
+          <tr><td>Hose clamps</td><td>Varies by model</td><td>Replace any that are cracked or have lost their spring.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen on December 6, 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>Water is leaking under or around the pump, or the pump body is cracked.</li>
+        <li>The sink also drains slowly or backs up. That points at the home's drain, so call a plumber.</li>
+        <li>The pump tests good, the inlet and hose are clear, and the dishwasher still will not drain. A control board or wiring fault needs proper test equipment.</li>
+        <li>A new pump runs but nothing changes, or it growls or screams. Diagnosis was the problem.</li>
+        <li>The dishwasher is hardwired and you are not sure how to isolate the power, or you are not comfortable disconnecting plumbing and electrical connections.</li>
+        <li>You cannot pull it out without tearing into the countertop, the plumbing or the wiring.</li>
+        <li>You see a cut, scorched or melted wire, water damage, or mold.</li>
+      </ul>
+      {diy_hire_html(page, "dishwasher", "dishwasher")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is there standing water in the bottom of my dishwasher?</h3>
+      <p>The water is not leaving the sump. Common causes are a clogged filter or sump, a kinked or clogged drain hose, a garbage disposal knockout plug that was never removed, a stuck check valve, or a failed drain pump.</p>
+      <h3>Can I fix a dishwasher that will not drain myself?</h3>
+      <p>Often yes. The filter, disposal plug and hose checks need no parts. Replacing the drain pump is a medium job. Turn off the breaker and water first, and stop if you hit anything on the call-a-pro list.</p>
+      <h3>How much does a dishwasher drain pump cost?</h3>
+      <p>It depends on the model. We saw one OEM pump listed at $62.60 on PartSelect on December 6, 2026. Compare the repair cost against the age of the machine. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
+
+      {diy_related_html(page, "dishwasher-not-draining", ["dryer-not-heating", "washer-not-draining"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("ifixit", "iFixit: Dishwasher Not Draining")}: troubleshooting order, disposal knockout plug, filters and sump, drain hose, air gap, check valve, pump continuity range</li>
+        <li>{x("pump", "PartSelect: Whirlpool WPW10348269 dishwasher drain pump")}: part number cross-references, tools listed, install time rating, and price (December 6, 2026)</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and water, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Dishwasher not draining? Check the filter, disposal plug, drain hose and air gap, then test the drain pump. Safety steps, parts, tools, and when to call a pro.", 155)
+    steps = [
+        ("Power off, water off, and bail the tub", "Turn off the breaker and the water supply, remove the lower rack and spray arm if needed, and remove standing water."),
+        ("Clean the filters and look in the sump", "Take out and clean the filters, then remove glass, plastic and other debris from the sump and check the check valve or ball."),
+        ("Check the disposal connection, drain hose and air gap", "Make sure the disposal knockout plug was removed, the hose is not kinked, and the air gap or high loop is clear."),
+        ("Inspect the drain pump", "With power off, remove the pump cover, clear any blockage, and check that the impeller turns freely."),
+        ("Test the drain pump", "Disconnect the pump and check resistance with a multimeter. About 15 to 40 ohms suggests a good pump."),
+        ("Replace the drain pump", "Install the model-matched pump and reconnect hoses and wires as in your photos."),
+        ("Reassemble and test", "Restore water and power, run a short cycle, and check for leaks and for a fully emptied tub."),
+    ]
+    faqs = [
+        ("Why is there standing water in the bottom of my dishwasher?", "The water is not leaving the sump. Common causes are a clogged filter or sump, a kinked or clogged drain hose, a garbage disposal knockout plug that was never removed, a stuck check valve, or a failed drain pump."),
+        ("Can I fix a dishwasher that will not drain myself?", "Often yes. The filter, disposal plug and hose checks need no parts. Replacing the drain pump is a medium job. Turn off the breaker and water first, and stop if you hit anything on the call-a-pro list."),
+        ("How much does a dishwasher drain pump cost?", "It depends on the model. One OEM pump was listed at $62.60 on PartSelect on December 6, 2026."),
+    ]
+    diy_write_guide(page, DIY_DISHWASHER_PATH, "Dishwasher Not Draining? DIY Fix: Filter, Hose, Pump", "Dishwasher not draining: find the clog or the failed pump", desc, body, steps,
+                    ["Work gloves", "Turkey baster or sponge", "Headlamp", "Nut driver set", "Pliers", "Digital multimeter", "Phillips and flathead screwdrivers"],
+                    ["Drain pump (for example WPW10348269, model-matched)", "Hose clamps (if needed)"], faqs,
+                    "How to fix a dishwasher that is not draining", "PT3H")
+
+
+def page_diy_washer() -> None:
+    page = "diy/washer-not-draining/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "rc": "https://www.repairclinic.com/Repair-Library/Article/287/How-Can-You-Unclog-A-Washing-Machine-Drain-Hose-Pump",
+        "pump": "https://www.partselect.com/PS11757304-Whirlpool-WPW10730972-Washer-Drain-Pump.htm",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Washers</p>
+      <h1>Washer not draining: clear the filter and hose, then check the pump</h1>
+      <p class="lede">The cycle ends and the water is still in the drum. Most of the time something is blocking the way out: the coin trap or pump filter, the drain hose, or the home's standpipe. Only when those are clear is the drain pump the likely culprit. This guide works from the easiest check to the hardest, and tells you when to stop.</p>
+      <p class="meta">Front-load and top-load washers · Easy for the filter, medium for the pump · about 30 minutes to 2 hours · Last updated {DIY_NEW_UPDATED_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the washer, or switch off its breaker, before you open any panel or touch the pump or hoses.</strong> RepairClinic gives the same rule.</li>
+        <li><strong>Expect trapped water even after you unplug it.</strong> Put a shallow pan and towels down, and open filters and hoses slowly (RepairClinic).</li>
+        <li><strong>Shut off the hot and cold water valves</strong> if you have to move the washer or disconnect any water connection (RepairClinic).</li>
+        <li><strong>Do not pour caustic drain cleaner into the washer, pump or hose.</strong> RepairClinic warns it can damage appliance materials and can expose you to chemicals when you open the hose or pump later.</li>
+        <li><strong>Do not test for voltage on the pump with the washer powered unless you are trained to.</strong> RepairClinic says to stop after the de-energized checks and have a qualified technician do that test.</li>
+        <li>A washer is heavy and a drum full of water is heavier. Empty the water out before you tilt or move it, and get help for a front-loader.</li>
+        <li>Wear work gloves. The sheet metal behind the panels is sharp.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Is the washer or the house drain the problem?</strong> RepairClinic's test: if water flows out of the washer's hose but the standpipe backs up or overflows, the blockage is in the home's plumbing, not the washer. Stop running loads and clear or call a plumber for the standpipe or P-trap.</li>
+        <li><strong>Listen to the drain cycle.</strong> RepairClinic says a pump that hums or strains with water left in the tub points to the filter, pump or an internal hose. A pump that never runs may not be a clog at all. It could be a control, lid or door-lock problem.</li>
+        <li><strong>Look at the external drain hose.</strong> Pull the washer forward only as far as the hoses and cord allow. A kinked or crushed hose can act like a clog.</li>
+        <li><strong>Front-load or top-load?</strong> Pump filter access, hose routing and pump design differ between the two (RepairClinic). Most front-loaders have a small access panel at the bottom front with a filter or coin trap.</li>
+        <li><strong>Check for an error code</strong> and note it. Also check pockets and the drum for coins, socks, bra wires and small items.</li>
+        <li><strong>Find your model and serial number.</strong> It is usually on a label on the back, the door frame or under the lid. RepairClinic says to use the full model number before you open panels or order parts.</li>
+        <li><strong>Gather towels, a shallow pan, a bucket and a flashlight.</strong></li>
+      </ol>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy if you get as far as testing the pump. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the pump area while both hands are busy.")}</li>
+        <li>{amazon_product_html("groove-pliers", "For spring and screw-type hose clamps. PartSelect lists pliers for this repair.")}</li>
+        <li>{amazon_product_html("nut-driver", "PartSelect lists 1/4 in. and 5/16 in. nut drivers for the pump swap.")}</li>
+        <li>{amazon_product_html("multimeter", "Tells you whether the pump motor has failed, with the power off.")}</li>
+        <li class="diy-plain">A flat-blade screwdriver</li>
+        <li class="diy-plain">A shallow pan, a bucket and towels</li>
+        <li class="diy-plain">A flexible, long-handled brush for the hose (RepairClinic lists one)</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Unplug the washer and contain the water</h3>
+      <p>Stop the cycle and unplug the washer. If a front-loader has an emergency drain tube near the pump filter, uncap it and let the water into a shallow pan in small batches. Otherwise, lower an accessible drain hose into a bucket only if your model and installation allow gravity draining (RepairClinic). Have towels ready.</p>
+
+      <h3 id="step-2">Step 2. Check the hose and the standpipe</h3>
+      <p>Pull the washer forward carefully, without stretching the cord or the water hoses. Straighten any kink or crushed section in the drain hose. Pull the hose out of the standpipe or laundry tub and look at the outlet for lint or debris. If water flows out of the hose but the standpipe overflows, the clog is in the home's drain.</p>
+
+      <h3 id="step-3">Step 3. Clean the coin trap or pump filter</h3>
+      <p>If your washer has a pump filter or coin trap, turn the cap slowly, because more water will come out as the seal opens. Remove coins, lint, hair, fabric and buttons from the filter and its housing. Reinstall the filter fully so the seal seats, then try a drain cycle (RepairClinic). Many washer drain stoppages end here.</p>
+
+      <h3 id="step-4">Step 4. Inspect the pump inlet and impeller</h3>
+      <p>With the power off and the water contained, look into the pump opening and remove debris you can reach safely. RepairClinic says not to force or pry the impeller. If the pump stays unusually noisy or cannot move water after the filter and ports are clear, it may be damaged rather than clogged.</p>
+
+      <h3 id="step-5">Step 5. Check the internal drain hose</h3>
+      <p>A drain hose can clog with lint, hair, detergent residue or a small item. Disconnect it only as your model's service procedure allows. RepairClinic says to flush a removed hose with warm water, use a flexible brush for soft lint, and replace it if it is cracked, collapsed or permanently kinked. Do not force a stiff wire down a hose, because you could puncture it or push it off an internal fitting.</p>
+
+      <h3 id="step-6">Step 6. Test and replace the drain pump</h3>
+      <p>If the filter, hoses and pump inlet are all clear and the washer still will not drain, the pump or the controls are next. With the power off and the wires photographed, disconnect the pump and check its terminals with the multimeter. No continuity at all points to a failed motor, and your model's service sheet may list the expected reading. RepairClinic warns against replacing a pump based on symptoms alone, so match the part to the full model number. PartSelect lists 1/4 in. and 5/16 in. nut drivers, a flat-blade screwdriver and pliers for its example pump. Swap only the pump, put every hose on with the right clamp, and keep each hose routed as it was.</p>
+
+      <h3 id="step-7">Step 7. Reassemble and test</h3>
+      <p>Reconnect every hose and clamp, put the filter and panels back, and restore the water and power. Run a drain or spin cycle. Confirm the tub empties, water flows steadily into the standpipe, and nothing drips at the filter, pump or hose connections (RepairClinic).</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number on the seller's lookup. Pump designs vary widely between brands and between top-load and front-load washers. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Drain pump (Whirlpool, Maytag, Kenmore, Inglis)</td><td>WPW10730972 (replaces AP6023956, 8540024, W10117829, W10190647, W10730972 and others)</td><td>$109.42 on PartSelect, listed in stock on December 6, 2026. This is one example, not a typical price for every washer. {x("pump", "PartSelect listing")}</td></tr>
+          <tr><td>Drain hose and clamps</td><td>Varies by model</td><td>Look up with your model number. Replace if the hose is cracked, collapsed or permanently kinked.</td></tr>
+          <tr><td>Pump filter or coin trap cap</td><td>Varies by model</td><td>Replace only if it is cracked or no longer seals.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen on December 6, 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>Keep it from happening again</h2>
+      <ul>
+        <li>Empty pockets before every load. Coins, paper clips, tissues and keys are common causes (RepairClinic).</li>
+        <li>Clean the pump filter or coin trap at the interval your manufacturer recommends.</li>
+        <li>Use the detergent type and amount your washer's maker specifies. Excess detergent residue can build up in hoses and filters (RepairClinic).</li>
+        <li>Check the drain hose after you move the washer, and make sure it is not kinked or crushed against the wall.</li>
+      </ul>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>The pump runs, the hose and filter are clear, and nothing drains. That points to a control, pressure-switch or lid-lock fault.</li>
+        <li>Water is leaking from the tub, you hear a bearing noise, or the tub looks cracked.</li>
+        <li>It is a heavy front-loader and you cannot move or tilt it safely.</li>
+        <li>You smell burning, see scorched wiring, or have an error code you cannot clear.</li>
+        <li>The standpipe or house drain is clogged and the clog is not at the end of the hose. That is a plumber's job, especially if other drains are slow too.</li>
+        <li>You are not sure the power is off, or you would need to test voltage on a live washer.</li>
+      </ul>
+      {diy_hire_html(page, "washer", "washer")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my washer full of water and not draining?</h3>
+      <p>The water is blocked on the way out. RepairClinic lists the coin trap or pump filter, the drain pump, the drain hose, and the home's standpipe or waste pipe as the usual places. A failed pump or a control problem is possible once the clog checks are clear.</p>
+      <h3>Can I use drain cleaner in my washing machine?</h3>
+      <p>No. RepairClinic says not to pour caustic drain cleaner into the washer, pump or hose. If the household standpipe is clogged, clear that plumbing on its own with a mechanical method, or call a plumber.</p>
+      <h3>Is it worth replacing a washer drain pump?</h3>
+      <p>It can be. We saw one OEM pump listed at $109.42 on PartSelect on December 6, 2026, and prices vary by model. Compare the cost of the part and your time against the age of the washer. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
+
+      {diy_related_html(page, "washer-not-draining", ["dryer-not-heating", "dishwasher-not-draining"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("rc", "RepairClinic: How Can You Unclog a Washing Machine Drain? Hose and Pump")}: where the blockage can be, safety rules, the filter, hose and pump steps, and the standpipe check</li>
+        <li>{x("pump", "PartSelect: Whirlpool WPW10730972 washer drain pump")}: part number cross-references, tools listed, and price (December 6, 2026)</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and water, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Washer not draining? Clear the coin trap or pump filter, check the hose and standpipe, then test the drain pump. Safety steps, parts, tools, and when to call a pro.", 155)
+    steps = [
+        ("Unplug the washer and contain the water", "Unplug the washer and drain the tub in small batches through the emergency drain tube or into a bucket, with towels down."),
+        ("Check the hose and the standpipe", "Straighten any kinked drain hose and check whether the standpipe, not the washer, is backing up."),
+        ("Clean the coin trap or pump filter", "Open the filter slowly, remove coins, lint and fabric, and reseat it fully."),
+        ("Inspect the pump inlet and impeller", "With power off, remove visible debris from the pump opening without forcing the impeller."),
+        ("Check the internal drain hose", "Disconnect, flush and brush the hose only as your model's service procedure allows, and replace it if damaged."),
+        ("Test and replace the drain pump", "If everything is clear, test the pump terminals with the power off and install a model-matched pump if it has failed."),
+        ("Reassemble and test", "Reconnect every hose and clamp, run a drain or spin cycle, and check for steady drainage and no leaks."),
+    ]
+    faqs = [
+        ("Why is my washer full of water and not draining?", "The water is blocked on the way out. Common places are the coin trap or pump filter, the drain pump, the drain hose, and the home's standpipe or waste pipe. A failed pump or a control problem is possible once the clog checks are clear."),
+        ("Can I use drain cleaner in my washing machine?", "No. Do not pour caustic drain cleaner into the washer, pump or hose. If the household standpipe is clogged, clear it separately or call a plumber."),
+        ("Is it worth replacing a washer drain pump?", "It can be. One OEM pump was listed at $109.42 on PartSelect on December 6, 2026, and prices vary by model. Compare the cost against the age of the washer."),
+    ]
+    diy_write_guide(page, DIY_WASHER_PATH, "Washer Not Draining? DIY Fix: Filter, Hose, Pump", "Washer not draining: clear the filter and hose, then check the pump", desc, body, steps,
+                    ["Work gloves", "Headlamp", "Pliers", "Nut driver set", "Digital multimeter", "Flat-blade screwdriver", "Shallow pan, bucket and towels"],
+                    ["Drain pump (for example WPW10730972, model-matched)", "Drain hose and clamps (if damaged)"], faqs,
+                    "How to fix a washing machine that is not draining", "PT2H")
+
+
+def page_diy_icemaker() -> None:
+    page = "diy/ice-maker-not-working/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "wp_ts": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/Ice_Maker_Not_Working_-_Troubleshooting",
+        "wp_blog": "https://www.whirlpool.com/blog/kitchen/ice-maker-troubleshooting.html",
+        "wp_reset": "https://www.whirlpool.com/blog/kitchen/how-to-reset-an-ice-maker.html",
+        "wp_arm": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/How_to_Turn_the_Ice_Maker_On_and_Off",
+        "wp_manual": "https://www.whirlpool.com/content/dam/global/documents/202111/installation-instructions-2181913-reve.pdf",
+        "sears": "https://www.searspartsdirect.com/diy/article/how-to-diagnose-a-faulty-refrigerator-water-inlet-valve",
+        "ps_blog": "https://www.partselect.com/blog/refrigerator-inlet-valve-guide/",
+        "ifixit": "https://www.ifixit.com/Troubleshooting/Frigidaire_Refrigerator/Frigidaire+Ice+Maker+Not+Making+Ice/506989",
+        "ifixit_lg": "https://www.ifixit.com/Guide/LG+Refrigerator+Water+Inlet+Valve+Assembly+Test+and+Replacement/167680",
+        "valve": "https://www.partselect.com/PS11749668-Whirlpool-WPW10179146-Water-Inlet-Valve.htm",
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    fridge = href(page, DIY_FRIDGE_PATH)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Refrigerator ice makers</p>
+      <h1>Ice maker not making ice: free checks first, then the water inlet valve</h1>
+      <p class="lede">The bin is empty and the dispenser has gone quiet. Many ice maker problems have nothing to do with a failed part. The ice maker was switched off, the filter is clogged, the fill tube froze, or the freezer is too warm. This guide takes the free checks first, then the water inlet valve, and tells you when to stop.</p>
+      <p class="meta">Refrigerator ice makers (not built-in or stand-alone ice machines) · Easy to medium · about 30 minutes to 2 hours · Last updated {DIY_NEW_UPDATED_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the refrigerator and shut off its water supply before you reach behind a panel or touch the water valve.</strong> The valve has electrical terminals and water connections side by side.</li>
+        <li><strong>Keep the doors closed while the power is off.</strong> Sears PartsDirect says most food is fine for the short time it takes to check the valve. Use a thermometer if you are unsure, and see the <a href="{e(fridge)}">refrigerator not cooling guide</a> for food safety limits.</li>
+        <li><strong>Do not chip frost or ice with a knife or ice pick, or use an electric heating device on it.</strong> USDA's defrosting guidance warns that these can damage the freezer's inner lining. Thaw a frozen fill tube with warm water or air, as Whirlpool describes below.</li>
+        <li>Wear work gloves. Sheet metal behind the panels is sharp.</li>
+        <li>Water and electricity do not mix. If you see water near the wiring, or the supply line is leaking, stop and call a pro.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (the free checks)</h2>
+      <ol>
+        <li><strong>Is the ice maker on?</strong> On models with a wire bail arm, the arm rises to the OFF position when the bin is full, and lowering it turns the ice maker on ({x("wp_arm", "Whirlpool")}). Make sure the bin is seated and the arm is not stuck behind a clump of ice.</li>
+        <li><strong>Try a reset.</strong> Whirlpool says to find the reset button on the ice maker (check your manual) and hold it for a few seconds. If there is no reset button, unplug the refrigerator for one minute, then plug it back in ({x("wp_ts", "Whirlpool")}).</li>
+        <li><strong>Is the freezer cold enough?</strong> Whirlpool says to set it to 0°F, and one of its help pages gives 0 to 5°F. Check with an appliance thermometer instead of trusting the dial. An overpacked freezer or blocked interior vents can stop ice production ({x("wp_reset", "Whirlpool")}).</li>
+        <li><strong>Does the dispenser give water?</strong> If neither water nor ice comes out, suspect the supply, the filter or the valve. If water works and ice does not, look closer at the fill tube and the ice maker itself. This is a clue, not a rule.</li>
+        <li><strong>Check the supply valve.</strong> Behind the refrigerator, make sure the shut-off valve is fully open and the water line is not kinked or pinched. Whirlpool says not to push the refrigerator too far back against the wall, which can pinch the line.</li>
+        <li><strong>Check the water filter.</strong> Whirlpool says a clogged or improperly installed filter can reduce water to the ice maker and recommends replacing it every 6 months. To check an install, take the filter out and try to dispense water. If water flows, the filter was not seated right ({x("wp_ts", "Whirlpool")}).</li>
+        <li><strong>Look for jams and frost.</strong> Check the bin and chute for clumped ice, and the fill tube at the back of the ice maker for frost or ice ({x("wp_reset", "Whirlpool")}).</li>
+        <li><strong>Find your model and serial number.</strong> It is usually on a label inside the refrigerator wall. Parts differ by model.</li>
+        <li><strong>Be patient.</strong> One Whirlpool ice maker manual says the unit makes ice every 2 to 3 hours and takes 48 hours to fill the bucket ({x("wp_manual", "Whirlpool manual")}). Your model may differ, so check your manual.</li>
+      </ol>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of these are common household tools. The multimeter is the one you will likely need to buy if you get as far as testing the valve. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("fridge-thermometer", "Shows what the freezer is really doing. Whirlpool's target is about 0°F.")}</li>
+        <li>{amazon_product_html("multimeter", "Tests the water inlet valve's coils with the power off.")}</li>
+        <li>{amazon_product_html("nut-driver", "Most rear panels and valve brackets use 1/4 in. or 5/16 in. hex screws.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the back of the refrigerator and the ice maker.")}</li>
+        <li>{amazon_product_html("gloves")}</li>
+        <li class="diy-plain">Phillips and flathead screwdrivers</li>
+        <li class="diy-plain">Towels and a small bucket</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Switch, bin and reset</h3>
+      <p>Make sure the ice maker is on (bail arm lowered, or the switch or setting turned on), the bin is seated, and nothing is jammed in the chute. Try the reset described above. If it was only switched off, give it time to make a batch.</p>
+
+      <h3 id="step-2">Step 2. Temperature and airflow</h3>
+      <p>Put a thermometer in the freezer and give it several hours. If the freezer is warm, the problem is bigger than the ice maker, so go to the <a href="{e(fridge)}">refrigerator not cooling guide</a>. If food is packed against the vents, rearrange it. Whirlpool says too much food and blocked vents can halt ice production, and it also says frequent door openings can warm the freezer enough to affect ice.</p>
+
+      <h3 id="step-3">Step 3. The water path: supply, filter and fill tube</h3>
+      <ul>
+        <li>Straighten the supply line and open the shut-off valve fully.</li>
+        <li>Reseat or replace the filter. Remember to check its age.</li>
+        <li><strong>Frozen fill tube.</strong> Whirlpool says the tube sits behind the ice maker, so you usually have to remove the bin and the ice maker to reach it, and that you can thaw it with warm water or air. Whirlpool also says it is best left to a professional with the right tools. If the tube keeps freezing, stop and call a pro.</li>
+      </ul>
+
+      <h3 id="step-4">Step 4. Check the water supply flow and pressure</h3>
+      <p>Whirlpool and iFixit both say the valve needs at least 20 psi to work, and a Whirlpool installation manual gives 20 to 120 psi. A simple flow check, from Sears PartsDirect: unplug the refrigerator and close the supply valve. Disconnect the supply line from the water inlet valve, hold its end over a bucket, then open the supply valve and watch the flow. A weak or sporadic flow means a supply problem, such as a kinked line, a clogged filter or a partly closed valve. A strong, steady flow means the valve may be restricted or clogged. Only do this if you are comfortable with the fitting. Otherwise, call a pro.</p>
+
+      <h3 id="step-5">Step 5. Test the water inlet valve (power and water off)</h3>
+      <p>Unplug the refrigerator and shut off the water. The valve is usually at the bottom rear of the cabinet (Sears PartsDirect). Photograph the wires, then pull them off the terminals. Each solenoid coil has two terminals, and some valves have more than one coil. Set the multimeter to a low ohms setting and touch one probe to each terminal of a coil. Test every coil. PartSelect's rule of thumb is that a working coil reads about 500 to 1,500 ohms, no reading means a burned-out coil, and a very low reading (under 100 ohms) means a shorted coil. The right number varies by model: iFixit gives 360 to 420 ohms for an LG valve, and the figure may be printed on the valve or in your manual. If a coil fails, replace the valve. If the valve screen looks clogged with mineral or sediment, replace the valve too.</p>
+
+      <h3 id="step-6">Step 6. Replace the valve</h3>
+      <p>Use the model-matched part (see the parts list below). Photograph the wires and water connections, release the supply and ice maker lines, take out the bracket screws, and fit the new valve in the same position. Push the water lines in fully and give each one a gentle tug. A loose push-in fitting is the most common leak. Reconnect the wires from your photos. Turn the water on slowly with the refrigerator still unplugged and check every fitting for drips before you plug it in and slide it back.</p>
+
+      <h3 id="step-7">Step 7. Wait for the first batches</h3>
+      <p>Restore power and let the refrigerator run. Give the ice maker time. One Whirlpool manual says it can take 48 hours for the bin to fill. If it still makes nothing after a full day, or you see water on the floor, switch it off and call a pro.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your model number on the seller's lookup, because refrigerators that look alike use different valves. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Water inlet valve (Whirlpool, Maytag, Kenmore)</td><td>WPW10179146</td><td>$78.26 on PartSelect, listed in stock on December 6, 2026. It fits only certain models, so check the fit for yours. {x("valve", "PartSelect listing")}</td></tr>
+          <tr><td>Water filter</td><td>By model. The number is on the filter or in your manual.</td><td>Whirlpool recommends replacing it about every 6 months.</td></tr>
+          <tr><td>Ice maker assembly</td><td>Varies by model</td><td>Look up with your model number, and check whether your model sells the ice maker as a complete assembly or in separate parts.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen on December 6, 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>Water is leaking inside or behind the refrigerator, or at a supply fitting you cannot fix.</li>
+        <li>Water is near wiring or electrical connections.</li>
+        <li>The fill tube keeps freezing. Whirlpool says to leave it to a pro.</li>
+        <li>The ice maker overflows after you level the refrigerator. Whirlpool's manual says to shut off the water, raise the bail arm to OFF, and call service.</li>
+        <li>You have a built-in or sealed-door model that needs disassembly.</li>
+        <li>The valve, supply and filter all check out and there is still no ice. The ice maker module or control may have failed.</li>
+        <li>The freezer itself is warm. That belongs with the <a href="{e(fridge)}">refrigerator not cooling guide</a> and may be a sealed-system problem.</li>
+        <li>You cannot confirm the power is off, or you are not comfortable working with water lines.</li>
+      </ul>
+      {diy_hire_html(page, "ice-maker", "ice maker")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my ice maker not making ice but I get water?</h3>
+      <p>Whirlpool says a frozen fill tube can keep water from reaching the ice mold even when the supply valve is open. Other possibilities are a bail arm in the OFF position, a warm freezer, or a failed ice maker. The valve is less likely if the dispenser still gives water, but a coil failure can affect the ice maker line only.</p>
+      <h3>How do I reset a refrigerator ice maker?</h3>
+      <p>Whirlpool says to hold the ice maker's reset button for a few seconds. If your model has no reset button, unplug the refrigerator for one minute and plug it back in. Check your manual for the exact steps.</p>
+      <h3>How long does it take for an ice maker to start working again?</h3>
+      <p>One Whirlpool ice maker manual says the unit makes ice every 2 to 3 hours and takes about 48 hours to fill the bucket. Your model may differ.</p>
+
+      {diy_related_html(page, "ice-maker-not-working", ["refrigerator-not-cooling", "dishwasher-not-draining"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("wp_ts", "Whirlpool: Ice Maker Not Working - Troubleshooting")}: supply, freezer temperature, reset and filter checks</li>
+        <li>{x("wp_blog", "Whirlpool: Ice Maker Troubleshooting")}: the 20 psi valve requirement, frozen inlet tube and control arm</li>
+        <li>{x("wp_reset", "Whirlpool: How to Reset an Ice Maker")}: freezer at 0°F, blocked vents, filter and fill tube checks</li>
+        <li>{x("wp_arm", "Whirlpool: How to Turn the Ice Maker On and Off")}: the bail arm</li>
+        <li>{x("wp_manual", "Whirlpool installation instructions (ice maker)")}: water pressure range and ice production times</li>
+        <li>{x("sears", "Sears PartsDirect: How to diagnose a faulty refrigerator water inlet valve")}: valve location, coil continuity test, and supply flow test</li>
+        <li>{x("ps_blog", "PartSelect: How to test and replace the inlet valve")}: coil resistance rule of thumb</li>
+        <li>{x("ifixit", "iFixit: Frigidaire Ice Maker Not Making Ice")}: 20 psi minimum and coil resistance range</li>
+        <li>{x("ifixit_lg", "iFixit: LG water inlet valve test and replacement")}: example model-specific coil resistance</li>
+        <li>{x("valve", "PartSelect: Whirlpool WPW10179146 water inlet valve")}: part description and price (December 6, 2026)</li>
+        <li>{x("fsis", "USDA FSIS: Refrigeration and Food Safety")}: why not to use sharp objects or heating devices on frost</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and water, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Refrigerator ice maker not making ice? Do the free checks first, then test the water inlet valve. Safety steps, parts, tools, and when to call a pro.", 155)
+    steps = [
+        ("Switch, bin and reset", "Make sure the ice maker is on, the bin is seated and nothing is jammed, then try the reset."),
+        ("Temperature and airflow", "Check the freezer with a thermometer. Whirlpool says to set it to 0°F, and blocked vents can halt ice production."),
+        ("The water path: supply, filter and fill tube", "Straighten the supply line, open the shut-off valve, reseat or replace the filter, and thaw a frozen fill tube with warm water or air."),
+        ("Check the water supply flow and pressure", "With the refrigerator unplugged and the supply closed, disconnect the line from the valve over a bucket and check for a strong, steady flow. The valve needs at least 20 psi."),
+        ("Test the water inlet valve", "With power and water off, check each solenoid coil's resistance with a multimeter. No reading or a very low reading means replace the valve."),
+        ("Replace the valve", "Install the model-matched valve, push water lines in fully, reconnect the wires, and check every fitting for leaks before plugging in."),
+        ("Wait for the first batches", "Restore power and allow time for the ice maker to cycle. One Whirlpool manual says up to 48 hours to fill the bin."),
+    ]
+    faqs = [
+        ("Why is my ice maker not making ice but I get water?", "A frozen fill tube can keep water from reaching the ice mold even when the supply valve is open. Other possibilities are the bail arm in the OFF position, a warm freezer, or a failed ice maker."),
+        ("How do I reset a refrigerator ice maker?", "Hold the ice maker's reset button for a few seconds. If your model has no reset button, unplug the refrigerator for one minute and plug it back in. Check your manual for exact steps."),
+        ("How long does it take for an ice maker to start working again?", "One Whirlpool ice maker manual says the unit makes ice every 2 to 3 hours and takes about 48 hours to fill the bucket. Your model may differ."),
+    ]
+    diy_write_guide(page, DIY_ICEMAKER_PATH, "Ice Maker Not Making Ice? DIY Fix: Checks and Water Valve", "Ice maker not making ice: free checks first, then the water inlet valve", desc, body, steps,
+                    ["Refrigerator thermometer", "Digital multimeter", "Nut driver set", "Headlamp", "Work gloves", "Phillips and flathead screwdrivers", "Towels and small bucket"],
+                    ["Water inlet valve (for example WPW10179146, model-matched)", "Water filter (if due)"], faqs,
+                    "How to fix a refrigerator ice maker that is not making ice", "PT2H")
+
+
+def page_diy_fridge() -> None:
+    page = "diy/refrigerator-not-cooling/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "wp_nc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_coil": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Cleaning_and_Care/How_and_When_to_Safely_Clean_the_Condenser_Coils",
+        "ge_coil": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16266",
+        "doe": "https://www1.eere.energy.gov/buildings/appliance_standards/pdfs/26468.pdf",
+        "es": "https://www.energystar.gov/products/refrigerators",
+        "ge_seal": "https://repair.geappliances.com/resources/faq/article/how-do-i-tell-if-a-refrigerator-door-seal-is-bad",
+        "basc": "https://basc.pnnl.gov/diy-guides/clean-refrigerator-condenser-coils",
+        "rc": "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "sears_fan": "https://www.searspartsdirect.com/diy/article/how-to-fix-your-evaporator-cooling-fan",
+        "motor": "https://www.partselect.com/PS11749890-Whirlpool-WPW10189703-Refrigerator-Evaporator-Fan-Motor.htm",
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "fs_gov": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "epa608": DIY_COMMON_SRC["epa608"],
+        "epasales": DIY_COMMON_SRC["epasales"],
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    cv = href(page, FRIDGE_CV_PATH)
+    ice = href(page, DIY_ICEMAKER_PATH)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Refrigerators</p>
+      <h1>Refrigerator not cooling: coils, airflow, fan, and where DIY stops</h1>
+      <p class="lede">Food is warm and the fridge is not keeping up. Some causes are free to check: the setting, blocked vents, a worn door seal, dirty coils. If the freezer is cold but the fresh-food section is warm, a stopped evaporator fan is a common culprit. This guide covers those checks and that one repair, and it stops before the sealed system, which is a job for a licensed technician.</p>
+      <p class="meta">Household refrigerators · Easy to medium · about 30 minutes to 2 hours · Last updated {DIY_NEW_UPDATED_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the refrigerator before you clean the coils or open any panel.</strong> Whirlpool and GE both give this rule. Do not disturb the water lines for the ice maker or dispenser when you move the refrigerator.</li>
+        <li><strong>Do not touch, bend or puncture the refrigerant lines, and do not try to open the sealed system.</strong> If a technician says it needs refrigerant, that is sealed-system work. Under Clean Air Act Section 608 rules, anyone who adds or removes refrigerant from a household refrigerator must hold EPA Section 608 certification, and refrigerant for this equipment can only be sold to certified technicians or their employers. {x("epa608", "EPA: Section 608 certification")}; {x("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Do not chip frost with a knife or ice pick, or use an electric heating device on it.</strong> USDA says this can damage the inner lining.</li>
+        <li>Wear work gloves. Panels and coil fins are sharp. Avoid bending the coil fins or tubing.</li>
+        <li><strong>Protect your food first.</strong> See the food safety box below before you spend hours on a repair.</li>
+      </ul>
+
+      <h2>Food safety first</h2>
+      <p>USDA says a refrigerator set to 40°F or below protects most foods, and that foods held above 40°F for more than 2 hours should not be consumed ({x("fsis", "USDA FSIS")}). FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours during a power outage and that you should never taste food to judge its safety: "When in doubt, throw it out" ({x("fs_gov", "FoodSafety.gov")}). A failing refrigerator is not a power outage, but those are the guides to use. Put an appliance thermometer on a shelf. If the temperature is above 40°F and has been for hours, move perishables to a cooler with ice and use the chart to decide what to keep.</p>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Which section is warm?</strong> If only the fresh-food section is warm and the freezer is still cold, the cause is usually airflow (a blocked vent, a frosted evaporator, or a stopped evaporator fan). If both are warm, check the coils and settings, then listen to the compressor. Warm in both sections with a running or clicking compressor is a call-a-pro situation (see below).</li>
+        <li><strong>Check the controls.</strong> Whirlpool says the factory mid setting is right for most homes. If you adjust it, wait at least 24 hours between adjustments ({x("wp_nc", "Whirlpool")}).</li>
+        <li><strong>Check the vents inside.</strong> Food packages pushed against the air vents restrict airflow ({x("wp_nc", "Whirlpool")}).</li>
+        <li><strong>Check the door seal.</strong> Close the door on a dollar bill or paper strip and pull it out slowly. You should feel tension. If it slides out with little or none, the gasket may not seal at that spot. Test the whole length ({x("ge_seal", "GE Appliances")}).</li>
+        <li><strong>Check the surroundings.</strong> Whirlpool's refrigerators are designed for rooms from 55°F to 110°F, and are not meant to sit next to an oven or other heat source, or behind a cabinet door with the base grille blocked ({x("wp_nc", "Whirlpool")}). A garage refrigerator in summer can sit outside that range.</li>
+        <li><strong>Was it just installed, loaded or opened a lot?</strong> Whirlpool says to allow 24 hours for the freezer to reach proper temperatures after installation, and that a big load of warm food or frequent door openings warms the refrigerator for hours.</li>
+        <li><strong>Listen.</strong> Is the compressor running? Do you hear a fan near the freezer back wall? A loud buzzing that stops when the fridge quits cooling suggests the fan blades hit frost (Sears PartsDirect).</li>
+        <li><strong>Look for frost on the freezer back wall.</strong> Heavy frost points to a defrost problem, which is outside this guide.</li>
+        <li><strong>Find your model and serial number.</strong> It is usually inside the refrigerator wall. Parts differ by model.</li>
+      </ol>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of these are common household tools. The thermometer and coil brush are the two worth owning. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("fridge-thermometer", "USDA says an appliance thermometer is built to read accurately at cold temperatures. Aim for 40°F or below in the refrigerator and about 0°F in the freezer.")}</li>
+        <li>{amazon_product_html("coil-brush", "Short hand brushes for the accessible front of the coils. Pair with a vacuum, and avoid bending the fins.")}</li>
+        <li>{amazon_product_html("multimeter", "Tests the evaporator fan motor with the power off.")}</li>
+        <li>{amazon_product_html("nut-driver", "PartSelect lists a 1/4 in. nut driver for the fan motor swap.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the coils under the cabinet and the freezer back wall.")}</li>
+        <li>{amazon_product_html("gloves")}</li>
+        <li class="diy-plain">A vacuum cleaner with a soft brush attachment (Whirlpool's coil-cleaning tool)</li>
+        <li class="diy-plain">Needle-nose pliers, screwdrivers, a cooler and towels for defrost water</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Settings, vents and load</h3>
+      <p>Check the temperature controls, then clear the vents of food packages and avoid cramming the shelves. Close the doors and give it time. After any adjustment, wait at least 24 hours before you change it again.</p>
+
+      <h3 id="step-2">Step 2. Test the door gaskets</h3>
+      <p>Run the paper or dollar-bill test around the whole refrigerator and freezer doors. Clean a dirty gasket with warm soapy water and a soft cloth, and open the folds to remove crumbs (GE Appliances). A cracked, split or warped gasket usually needs replacing.</p>
+
+      <h3 id="step-3">Step 3. Clean the condenser coils</h3>
+      <p>Check your owner's manual first. Some models do not need coil cleaning, and some can only be cleaned by a technician (Whirlpool). GE says most of its refrigerators made since 2001 have a "NeverClean" condenser. Where you can reach the coils, Whirlpool's steps are: unplug the refrigerator, remove the base grille, use a vacuum with a soft brush on the grille, the open areas behind it and the front of the condenser, put the grille back, then plug it in. Coils may be behind the base grille, on the back of the cabinet, or on top. A coil brush works too. The U.S. Department of Energy says cleaning the coils every six to twelve months can improve efficiency, and Whirlpool says homes with pets, dust or heavy traffic should check every 3 to 6 months. The Building America Solution Center advises finishing the job within about two hours so food does not spoil. GE says to be careful not to run over cords or tubing when you push the refrigerator back.</p>
+      <p>Run the refrigerator again and check it with the thermometer. If it cools now, you are done.</p>
+
+      <h3 id="step-4">Step 4. Listen and look for the evaporator fan</h3>
+      <p>If the freezer is cold and the fresh-food section is warm, the evaporator fan is the first suspect. With the freezer door closed, listen near the back wall. A fan that is silent, scraping, buzzing or squealing needs a look. Move food to a cooler, unplug the refrigerator, and remove the freezer shelves and the back panel (usually held by a few screws). Look at the evaporator coils behind it.</p>
+      <ul>
+        <li><strong>Heavy frost on the coils or back wall.</strong> RepairClinic says frost clogging the evaporator usually points to a failed defrost system. Sears PartsDirect says you can unplug the refrigerator for about 8 hours to melt the frost and free the fan, but this is only a temporary fix when the automatic defrost system is broken, because frost builds back up in a day or two. Call a pro to find the defrost fault.</li>
+        <li><strong>Clear coils, fan that does not turn.</strong> Spin the fan blade by hand. RepairClinic says if it does not turn freely or the motor is unusually noisy, replace the fan motor.</li>
+        <li><strong>The fan spins freely but does not run.</strong> Disconnect the motor and test its windings with the multimeter. RepairClinic says if the windings have no continuity, replace the motor.</li>
+      </ul>
+
+      <h3 id="step-5">Step 5. Replace the evaporator fan motor</h3>
+      <p>Use the model-matched part (see the parts list below). PartSelect says its example motor needs a 1/4 in. nut driver and needle-nose pliers, and that the motor uses two brackets sold separately. It rates the job "Easy, 30 to 60 minutes". Photograph the wiring and fan position before you remove anything. Never bypass the door switch or any other safety device.</p>
+
+      <h3 id="step-6">Step 6. Reassemble and give it time</h3>
+      <p>Put the back panel and shelves back, plug the refrigerator in, and return the food only after it is cold. Whirlpool says to allow 24 hours for the freezer to reach proper temperatures after installation, and to wait 24 hours between control adjustments, so give it a full day. Then check with the thermometer. USDA says to keep the refrigerator at 40°F or below, and ENERGY STAR suggests 35 to 38°F. Whirlpool says to set the freezer to 0°F. If it still is not holding temperature after a full day, stop and call a pro.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your model number on the seller's lookup, because refrigerators that look alike use different parts. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Evaporator fan motor (Whirlpool, Kenmore, KitchenAid, Amana)</td><td>WPW10189703 (replaces AP6016598, 10449505, 2188848, W10189703 and others)</td><td>$53.20 on PartSelect, listed in stock on December 6, 2026. PartSelect says the motor uses 2 brackets sold separately. {x("motor", "PartSelect listing")}</td></tr>
+          <tr><td>Door gasket</td><td>Varies by model</td><td>Look up with your model number. Replace only if it is cracked, split or warped.</td></tr>
+          <tr><td>Condenser fan motor (models that have one)</td><td>Varies by model</td><td>Look up with your model number.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen on December 6, 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>Both the refrigerator and the freezer are warm, and the compressor is running, clicking or humming. That can be a sealed-system or start-relay problem. We never advise opening the sealed system.</li>
+        <li>Heavy frost builds up again. That points to a defrost-system fault.</li>
+        <li>You see oil stains or smell a chemical odor near the lines, or any refrigerant line is damaged.</li>
+        <li>A new fan motor does not fix it.</li>
+        <li>Food was warm for hours. Do not wait on a DIY fix. Check the food safety chart and throw out what is unsafe.</li>
+        <li>You cannot confirm the power is off, or you cannot move the refrigerator without straining the cord or water line.</li>
+        <li>The refrigerator is built in, or you are not comfortable with the panels and wiring.</li>
+      </ul>
+      {diy_hire_html(page, "refrigerator", "refrigerator")}
+      <p>In the Coachella Valley? Read <a href="{e(cv)}">what to do first when a fridge stops cooling</a>. If the problem is only ice, try our <a href="{e(ice)}">ice maker guide</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my freezer cold but my refrigerator warm?</h3>
+      <p>RepairClinic lists a frosted-over evaporator (often from a failed defrost system), a dead or seized evaporator fan motor, and a door that does not close fully as the most likely causes. Blocked vents are another.</p>
+      <h3>How often should I clean the refrigerator coils?</h3>
+      <p>The U.S. Department of Energy says every six to twelve months. Whirlpool says homes with pets, dust or construction should check every 3 to 6 months. Check your manual, because some models do not need it.</p>
+      <h3>Is it safe to keep food in a refrigerator that is not cooling?</h3>
+      <p>Check the temperature with a thermometer. USDA says foods held above 40°F for more than 2 hours should not be consumed. FoodSafety.gov says never to taste food to judge its safety.</p>
+
+      {diy_related_html(page, "refrigerator-not-cooling", ["ice-maker-not-working", "dryer-not-heating"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("wp_nc", "Whirlpool: Not Cooling")}: settings, vents, installation, location and temperature range, coil cleaning steps</li>
+        <li>{x("wp_coil", "Whirlpool: How and When to Safely Clean the Condenser Coils")}: coil cleaning interval and safety</li>
+        <li>{x("ge_coil", "GE Appliances: Cleaning Condenser Coils")}: coil locations and the NeverClean note</li>
+        <li>{x("doe", "U.S. Department of Energy: Energy-Efficient Appliances")}: coil cleaning every six to twelve months</li>
+        <li>{x("basc", "Building America Solution Center: Clean Refrigerator Condenser Coils")}: coil cleaning steps and the two-hour food guideline</li>
+        <li>{x("es", "ENERGY STAR: Refrigerators")}: temperature and coil tips</li>
+        <li>{x("ge_seal", "GE Appliances: How do I tell if a refrigerator door seal is bad?")}: the dollar bill test</li>
+        <li>{x("rc", "RepairClinic: Refrigerator Freezer Is Cold But Refrigerator Is Warm")}: frost, evaporator fan motor diagnosis</li>
+        <li>{x("sears_fan", "Sears PartsDirect: How to fix your evaporator cooling fan")}: frost, fan noise and the temporary thaw</li>
+        <li>{x("motor", "PartSelect: Whirlpool WPW10189703 evaporator fan motor")}: part description, tools, brackets, and price (December 6, 2026)</li>
+        <li>{x("fsis", "USDA FSIS: Refrigeration and Food Safety")}: 40°F, 2 hours, and not chipping frost</li>
+        <li>{x("fs_gov", "FoodSafety.gov: Food Safety During Power Outage")}: 4-hour guidance and what to discard</li>
+        <li>{x("epa608", "U.S. EPA: Section 608 Technician Certification Requirements")} and {x("epasales", "Refrigerant Sales Restriction")}</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity, and a refrigerator's sealed system is for licensed technicians only, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Refrigerator not cooling? Check settings, vents, door seals and coils, then the evaporator fan. Food safety, parts, tools, and when to call a pro.", 155)
+    steps = [
+        ("Settings, vents and load", "Check the temperature controls, clear blocked vents, and avoid overloading. Wait 24 hours between adjustments."),
+        ("Test the door gaskets", "Close a dollar bill or paper in each door and pull it out. You should feel tension all around."),
+        ("Clean the condenser coils", "Unplug the refrigerator, remove the base grille if needed, and vacuum or brush the coils without bending the fins."),
+        ("Listen and look for the evaporator fan", "If the freezer is cold and the refrigerator warm, unplug it, open the freezer back panel, and look for frost and a stuck fan."),
+        ("Replace the evaporator fan motor", "If the blade is stiff, the motor is noisy, or the windings have no continuity, install a model-matched motor."),
+        ("Reassemble and give it time", "Plug in, allow about 24 hours, and check temperatures with a thermometer. Call a pro if it still does not hold."),
+    ]
+    faqs = [
+        ("Why is my freezer cold but my refrigerator warm?", "Likely causes are a frosted-over evaporator from a failed defrost system, a dead or seized evaporator fan motor, a door that does not close fully, or blocked vents."),
+        ("How often should I clean the refrigerator coils?", "The U.S. Department of Energy says every six to twelve months. Whirlpool says homes with pets, dust or construction should check every 3 to 6 months. Check your manual, because some models do not need it."),
+        ("Is it safe to keep food in a refrigerator that is not cooling?", "Check the temperature with a thermometer. USDA says foods held above 40°F for more than 2 hours should not be consumed, and FoodSafety.gov says never to taste food to judge its safety."),
+    ]
+    diy_write_guide(page, DIY_FRIDGE_PATH, "Refrigerator Not Cooling? DIY Checks: Coils, Fan, Seal", "Refrigerator not cooling: coils, airflow, fan, and where DIY stops", desc, body, steps,
+                    ["Refrigerator thermometer", "Coil cleaning brush", "Vacuum with soft brush attachment", "Digital multimeter", "Nut driver set", "Headlamp", "Work gloves", "Needle-nose pliers"],
+                    ["Evaporator fan motor (for example WPW10189703, model-matched)", "Door gasket (if damaged)"], faqs,
+                    "How to troubleshoot a refrigerator that is not cooling", "PT2H")
+
+
 def page_404() -> None:
     page = "404.html"
     body = f"""
@@ -4345,6 +5055,10 @@ def main() -> None:
     page_about(); remember("about/index.html")
     page_diy_hub(); remember("diy/index.html")
     page_diy_dryer(); remember("diy/dryer-not-heating/index.html")
+    page_diy_dishwasher(); remember("diy/dishwasher-not-draining/index.html")
+    page_diy_washer(); remember("diy/washer-not-draining/index.html")
+    page_diy_icemaker(); remember("diy/ice-maker-not-working/index.html")
+    page_diy_fridge(); remember("diy/refrigerator-not-cooling/index.html")
     page_404()
     write_robots_and_sitemap()
     write_cname()
