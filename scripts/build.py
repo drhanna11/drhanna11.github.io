@@ -754,7 +754,9 @@ def registration_html(page_file: str, metro: dict) -> str:
             return (
                 f'<p class="note"><strong>Before you book:</strong> see the '
                 f'<a href="{e(href(page_file, "/phoenix/service-call-fees/"))}">service-call fees Phoenix-area shops publish</a> '
-                f'and what “waived with repair” means.</p>'
+                f'and what “waived with repair” means, and '
+                f'<a href="{e(href(page_file, "/guides/check-arizona-roc-license/"))}">how to check an Arizona ROC license</a> '
+                f'(needed for gas hookups and larger jobs).</p>'
             )
         return ""
     search = metro.get("registrationSearchUrl") or "https://search.dca.ca.gov/"
@@ -850,6 +852,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/guides/repair-vs-replace/"))}">Repair vs. replace</a></li>
         <li><a href="{e(href(page_file, "/diy/"))}">DIY appliance fixes</a></li>
         <li><a href="{e(href(page_file, "/guides/check-california-bhgs-registration/"))}">Check a CA BHGS registration</a></li>
+        <li><a href="{e(href(page_file, "/guides/check-arizona-roc-license/"))}">Check an Arizona ROC license</a></li>
         <li><a href="{e(href(page_file, "/phoenix/service-call-fees/"))}">Phoenix service-call fees</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/service-call-fees/"))}">Riverside County service-call fees</a></li>
         <li><a href="{e(href(page_file, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-generation site</a></li>
@@ -1315,6 +1318,10 @@ def page_home() -> None:
         <a class="card cat-card" href="{e(href(page, "/guides/check-california-bhgs-registration/"))}">
           <h3>Check a California BHGS registration</h3>
           <p>Step-by-step lookup of an appliance repair dealer in the state license search, what the results mean, and how to file a complaint.</p>
+        </a>
+        <a class="card cat-card" href="{e(href(page, "/guides/check-arizona-roc-license/"))}">
+          <h3>Check an Arizona ROC license</h3>
+          <p>When a Valley appliance repair needs a contractor license (gas hookups, $1,000+ jobs), how to look up an ROC number, and where to complain.</p>
         </a>
         <a class="card cat-card" href="{e(href(page, "/riverside-county/service-call-fees/"))}">
           <h3>Riverside County service-call fees</h3>
@@ -1849,7 +1856,10 @@ def page_profile(listing: dict) -> None:
             brand_dd = (brand_dd + ". " if brand_dd else "") + e(listing["brandsNote"])
         rows.append(f"<div><dt>Brands</dt><dd>{brand_dd}</dd></div>")
     if listing.get("license"):
-        rows.append(f"<div><dt>License</dt><dd>{e(listing['license'])}</dd></div>")
+        lic_dd = e(listing["license"])
+        if listing.get("citySlug") == "phoenix" and ("ROC" in listing["license"] or "Registrar of Contractors" in listing["license"]):
+            lic_dd += f' <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">How to check an ROC number</a>.'
+        rows.append(f"<div><dt>License</dt><dd>{lic_dd}</dd></div>")
 
     website_btn = (
         f'<a class="btn btn-ghost" href="{e(listing["website"])}" rel="noopener noreferrer">Website</a>'
@@ -2098,6 +2108,158 @@ def page_bhgs_guide() -> None:
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), (BHGS_GUIDE_PATH, "Check a BHGS registration")]
     write_page(page, layout(page, "California BHGS Registration & Citation Lookup", desc, body, "guides", crumbs, extra_head=faq))
+
+
+ROC_GUIDE_PATH = "/guides/check-arizona-roc-license/"
+
+# Phoenix shops whose own websites print an ROC number (re-checked on each site 2026-12-06).
+ROC_PUBLISHED = [
+    ("beyer-appliance-service", "ROC #342422", "Homepage", "https://beyerapplianceservice.com/"),
+    ("appliance-works", "ROC #323128", "Homepage", "https://applianceworksaz.com/"),
+    ("frost-appliance", "“Register of Contractors Number: 319575”", "Homepage footer", "https://www.frostappliancerepair.com/"),
+    ("valley-services", "ROC #081753 and #081733", "Mesa appliance repair page", "https://www.azvalleyservices.com/appliance-repair-mesa-az/"),
+    ("true-home-maintenance", "ROC# 284503", "Homepage footer", "https://truehomeac.com/"),
+    ("united-appliances-and-air", "ROC#348336", "Homepage", "https://unitedapplianceandair.com/"),
+    ("tiger-appliance-repair", "ROC# 299148", "Peoria page footer", "https://tigermechanical.net/peoria-az/"),
+]
+
+
+def page_roc_guide() -> None:
+    page = "guides/check-arizona-roc-license/index.html"
+    phx_metro = next((m for m in cities if m.get("slug") == "phoenix"), {})
+    src = {
+        "search": phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search",
+        "hire": "https://roc.az.gov/before-hire",
+        "classes": "https://roc.az.gov/license-classifications-page",
+        "complaint": "https://roc.az.gov/file-complaint",
+        "s1121": "https://www.azleg.gov/ars/32/01121.htm",
+        "s1124": "https://www.azleg.gov/ars/32/01124.htm",
+        "s1162": "https://www.azleg.gov/ars/32/01162.htm",
+        "ag": "https://www.azag.gov/complaints/consumer",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    by_slug = {l["slug"]: l for l in LISTINGS}
+    rows = []
+    for slug, number, where, url in ROC_PUBLISHED:
+        l = by_slug.get(slug)
+        if not l:
+            continue
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a></th>'
+            f'<td>{e(number)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">{e(where)}</a></td>'
+            f'<td><a href="{tel_href(l["phone"])}">{e(l["phoneDisplay"])}</a></td></tr>'
+        )
+    n_phx = len(listings_for_metro("phoenix"))
+    phoenix = href(page, "/phoenix/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Guide · Arizona · Phoenix metro</p>
+      <h1>How to check an Arizona ROC license before an appliance repair</h1>
+      <p class="lede">Arizona licenses contractors through the Registrar of Contractors (ROC). Plenty of good appliance techs never need an ROC license, but some jobs do — and when a shop prints an ROC number, you can check it for free in about two minutes. Here is when a license applies, how to look one up, what to look for, and where to complain. Every rule below links to the official source.</p>
+      <p class="note">This is a plain-language summary, not legal advice. If anything here differs from the official pages linked below, the official pages win. Last checked: December 6, 2026.</p>
+
+      <h2>Does an appliance repair shop need an ROC license?</h2>
+      <p>Arizona does not have an appliance-repair registration like California’s BHGS that we could find. Instead, the ROC licenses <em>contractors</em>: the ROC says any business that contracts to build, alter, or repair a building or structure, or do any part of that work — including “connections to utility service lines” and “mechanical or structural service to a structure” — must be licensed. {a("classes", "Source: ROC License Classifications page")}.</p>
+      <p>The state’s “handyman exemption” covers small jobs. Under A.R.S. § 32-1121(A)(14), a person without a license may take a job whose total price, labor and materials included, is <strong>less than $1,000</strong>, if the work is “casual or minor.” The price of a plug-in appliance that is unmodified and runs only on electricity is left out of that total. The exemption does <strong>not</strong> apply when:</p>
+      <ul>
+        <li>the work needs a local building permit;</li>
+        <li>the job is part of a larger project, or is split into smaller contracts to stay under $1,000; or</li>
+        <li>the person advertises without the words <strong>“not a licensed contractor.”</strong></li>
+      </ul>
+      <p><strong>Gas appliances are the big exception.</strong> Section 32-1121(D)(2) says the exemption never applies to work — “including installing, maintaining and repairing devices, appliances or equipment” — that involves connecting to a supply of natural gas, propane, or other gaseous fuel. If a tech will disconnect or reconnect a gas range, oven, cooktop, or gas dryer, ask for an ROC number and look it up. {a("s1121", "Source: A.R.S. § 32-1121")}.</p>
+      <p>In practice, a plug-in refrigerator or washer repair under $1,000 may be done by an unlicensed tech, which is why many appliance-only shops do not print an ROC number. Shops that also do HVAC or refrigeration contracting often do. Ask which credential covers <em>your</em> job.</p>
+
+      <h2>How to look up an ROC license (step by step)</h2>
+      <ol>
+        <li><strong>Get the number.</strong> A licensed contractor must show its license number, preceded by “ROC,” on written bids and estimates, on advertising and letterhead, and on internet ads (or on the website an ad links to). {a("s1124", "Source: A.R.S. § 32-1124(B)")}.</li>
+        <li><strong>Open the official search.</strong> Use the {a("search", "ROC Contractor Search")}. You can search by license number or by name; no field is required.</li>
+        <li><strong>Enter all six digits.</strong> The ROC says license numbers are six digits and a leading zero must be included — “1234” is searched as “001234.” For a person’s name, type first name then last name.</li>
+        <li><strong>No number?</strong> Use Advanced Search to filter by city, license classification, and status. A license search also lists qualifying parties, officers, former names, and DBAs, which helps when the truck says one name and the invoice says another.</li>
+      </ol>
+      <p>{a("search", "Source: ROC Contractor Search instructions")}. You can also call the ROC at (602) 542-1525 or toll-free 1-877-692-9762 (customer service Mon–Fri 8:30 a.m.–4:30 p.m., as published on the ROC site).</p>
+
+      <h2>What to check on the record</h2>
+      <ul>
+        <li><strong>The name matches.</strong> The business on the record should be the business on your estimate and the one you pay. The ROC says to make checks payable to the company named in your contract, never to someone else.</li>
+        <li><strong>The class fits the job.</strong> The ROC tells homeowners to make sure the license class allows the work listed in the contract, and to call its License Department with questions.</li>
+        <li><strong>The person is real.</strong> The ROC suggests confirming that the person you are dealing with represents the licensed company by calling the phone number listed on the ROC record — not just the number on an ad.</li>
+        <li><strong>“Licensed, bonded and insured” is not proof.</strong> The ROC warns that ad claims are not verified, that a licensed contractor must carry a bond, and that apart from workers’ compensation the ROC does not require insurance. It also warns that a “local” number may be answered by a telemarketer in another state.</li>
+      </ul>
+      <p>{a("hire", "Source: ROC, Before You Hire a Contractor")}.</p>
+
+      <h2>Valley shops in our directory that print an ROC number</h2>
+      <p>Of the {n_phx} Phoenix-metro shops in our directory, these {len(rows)} print an ROC number on their own websites. We re-checked each number on the page linked below on December 6, 2026. This is the shop’s claim; we have not confirmed the status in the ROC search, so look it up yourself before you book. A shop missing from this list may simply not need a license for appliance-only work.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Shop</th><th scope="col">Number as printed</th><th scope="col">Where we saw it</th><th scope="col">Phone</th></tr></thead>
+          <tbody>
+            {"".join(rows)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Get the price in writing first</h2>
+      <p>The ROC’s hiring advice fits a repair visit, too:</p>
+      <ul>
+        <li>Get a written estimate that spells out the work and the price, and make sure the final paperwork matches it.</li>
+        <li>Any change that adds cost should be written down and signed by both of you.</li>
+        <li>Do not pay in cash, and do not let payments get ahead of the work (special-order parts may need to be paid up front).</li>
+        <li>Never make a hurried decision, and be wary of door-to-door offers.</li>
+      </ul>
+      <p>{a("hire", "Source: ROC, Before You Hire a Contractor")}. For typical diagnostic charges, see the <a href="{e(href(page, "/phoenix/service-call-fees/"))}">service-call fees Valley shops publish</a>.</p>
+
+      <h2>If something goes wrong</h2>
+      <ol>
+        <li><strong>Talk to the shop first,</strong> in writing, with your invoice and dates.</li>
+        <li><strong>Licensed contractor: file with the ROC.</strong> The ROC investigates complaints against licensed and unlicensed contractors. For repairs, a complaint against a licensed contractor must be filed within two years of the date the work was last performed. You file through the ROC online portal, and the ROC says an investigator will reach out within a couple of days. {a("complaint", "Source: ROC, File a Formal Complaint")}; {a("s1162", "A.R.S. § 32-1162")}.</li>
+        <li><strong>Recovery Fund (licensed residential contractors only).</strong> Under certain conditions, a homeowner who used a licensed residential contractor can apply to the ROC’s Residential Contractors’ Recovery Fund for up to $30,000 to have work corrected or completed. The ROC says you have no recourse through the ROC if you hire an unlicensed entity. {a("hire", "Source: ROC, Before You Hire a Contractor")}.</li>
+        <li><strong>Deceptive pricing or advertising: the Attorney General.</strong> The Arizona Attorney General’s Office takes consumer complaints about deceptive or unfair practices in selling or advertising goods or services, online or by a mailed form. Its page notes that a private person may also sue under the Consumer Fraud Act within one year. Phoenix consumer line: (602) 542-5763. {a("ag", "Source: Arizona Attorney General, File a Consumer Complaint")}.</li>
+      </ol>
+
+      <h2>How we use ROC numbers on this site</h2>
+      <p>When a Phoenix-area shop prints an ROC number on its own website, we quote it on that shop’s profile as the shop’s claim and link here. We do not invent license numbers, and a number on a website does not prove the license is active today. In California, the matching check is a BHGS registration — see <a href="{e(href(page, BHGS_GUIDE_PATH))}">how to check a California BHGS registration</a>.</p>
+
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("s1121", "A.R.S. § 32-1121 — Persons not required to be licensed")} (accessed 2026-12-06)</li>
+          <li>{a("s1124", "A.R.S. § 32-1124 — License issuance; required posting and placement")} (accessed 2026-12-06)</li>
+          <li>{a("s1162", "A.R.S. § 32-1162 — Statute of limitations")} (accessed 2026-12-06)</li>
+          <li>{a("hire", "Arizona Registrar of Contractors — Before You Hire a Contractor")} (accessed 2026-12-06)</li>
+          <li>{a("classes", "Arizona Registrar of Contractors — License Classifications")} (accessed 2026-12-06)</li>
+          <li>{a("complaint", "Arizona Registrar of Contractors — File a Formal Complaint")} (accessed 2026-12-06)</li>
+          <li>{a("search", "Arizona Registrar of Contractors — Contractor Search")} (accessed 2026-12-06)</li>
+          <li>{a("ag", "Arizona Attorney General — File a Consumer Complaint")} (accessed 2026-12-06)</li>
+          <li>Shop websites linked in the table above (each re-checked 2026-12-06)</li>
+        </ul>
+      </section>
+
+      <h2>Find a local tech</h2>
+      <p>Browse the <a href="{e(phoenix)}">Phoenix-metro directory</a> or a city page: <a href="{e(href(page, "/phoenix/mesa/"))}">Mesa</a>, <a href="{e(href(page, "/phoenix/chandler/"))}">Chandler</a>, <a href="{e(href(page, "/phoenix/scottsdale/"))}">Scottsdale</a>, <a href="{e(href(page, "/phoenix/gilbert/"))}">Gilbert</a>, <a href="{e(href(page, "/phoenix/tempe/"))}">Tempe</a>, <a href="{e(href(page, "/phoenix/glendale/"))}">Glendale</a>, <a href="{e(href(page, "/phoenix/peoria/"))}">Peoria</a>. Related: <a href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">how to spot a lead-generation repair site</a>, <a href="{e(href(page, "/compare/independent-vs-chains/"))}">independent shops vs. chains</a>, and <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+    </article>
+    """
+    desc = fit_seo(
+        "When an Arizona appliance repair needs an ROC license (gas work, $1,000+ jobs), how to look up an ROC number, and where to complain.",
+        155,
+    )
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "Does an appliance repair technician in Arizona need an ROC license?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Not always. Under A.R.S. 32-1121(A)(14), an unlicensed person may do casual or minor work under $1,000 (labor and materials, not counting an unmodified electric plug-in appliance) if no building permit is needed and ads say \"not a licensed contractor.\" Under 32-1121(D)(2), that exemption never applies to work that involves connecting appliances to natural gas, propane, or other gaseous fuel."}},
+            {"@type": "Question", "name": "How do I look up an Arizona ROC license number?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Use the Arizona Registrar of Contractors Contractor Search. Enter the six-digit license number including any leading zero (1234 becomes 001234), or a business or person's name (first name then last name). Advanced Search filters by city, classification, and status. You can also call the ROC at (602) 542-1525."}},
+            {"@type": "Question", "name": "How long do I have to file an ROC complaint about a repair?",
+             "acceptedAnswer": {"@type": "Answer", "text": "For remodels and repairs, the ROC says a complaint against a licensed contractor must be filed within two years from the date the work was last performed. Complaints are filed through the ROC online portal."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), (ROC_GUIDE_PATH, "Check an Arizona ROC license")]
+    write_page(page, layout(page, "Arizona ROC License Lookup for Appliance Repair", desc, body, "guides", crumbs, extra_head=faq))
 
 
 FEES_PATH = "/riverside-county/service-call-fees/"
@@ -2365,7 +2527,7 @@ def page_phx_fees() -> None:
       <p>That is a small sample. Use it to sanity-check a quote, not as a price list — and if a repair quote is a large share of the cost of a new machine, read <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> first.</p>
 
       <h2>Arizona: who to check, and the out-of-state phone number problem</h2>
-      <p>Arizona does not have an appliance-repair registration like California’s BHGS that we could find. Some Valley shops also do HVAC or other contracting work and hold a license from the Arizona Registrar of Contractors (ROC), which you can look up in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. The ROC’s “Before You Hire a Contractor” page has two warnings that apply to booking any home repair:</p>
+      <p>Arizona does not have an appliance-repair registration like California’s BHGS that we could find. Some Valley shops also do HVAC or other contracting work and hold a license from the Arizona Registrar of Contractors (ROC), which you can look up in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a> (<a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">step-by-step guide, and when a license is required</a>). The ROC’s “Before You Hire a Contractor” page has two warnings that apply to booking any home repair:</p>
       <ul>
         <li><strong>The local number may not be local.</strong> The ROC warns that the local phone number you think you are calling may be answered by a telemarketer in another state. Every shop on this page publishes its own number on its own website, and click-to-call on our profiles goes to that number.</li>
         <li><strong>Get the price in writing and do not pay in cash.</strong> The ROC advises written estimates, checks or payments made to the company named on the paperwork, and never letting payments get ahead of the work.</li>
@@ -5038,6 +5200,7 @@ def main() -> None:
             remember(f"{metro['slug']}/techs/{listing['slug']}/index.html")
     page_guide(); remember("guides/repair-vs-replace/index.html")
     page_bhgs_guide(); remember("guides/check-california-bhgs-registration/index.html")
+    page_roc_guide(); remember("guides/check-arizona-roc-license/index.html")
     page_rc_fees(); remember("riverside-county/service-call-fees/index.html")
     page_phx_fees(); remember("phoenix/service-call-fees/index.html")
     page_leadmill_guide(); remember("guides/spot-a-lead-mill-repair-site/index.html")
