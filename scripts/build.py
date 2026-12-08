@@ -860,6 +860,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/hemet/refrigerator-repair/"))}">Refrigerator repair in Hemet</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/refrigerator-repair/"))}">Refrigerator repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/corona/refrigerator-repair/"))}">Refrigerator repair in Corona</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/riverside/refrigerator-repair/"))}">Refrigerator repair in Riverside</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
@@ -1351,6 +1352,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Corona</h3>
           <p>Food safety first, Corona Utilities vs. SCE outage numbers, hard-water ice maker tips, and 8 shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/riverside/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Riverside</h3>
+          <p>Food safety first, the Riverside Public Utilities outage line, hard-water ice maker tips, garage-fridge heat limits, and local shops with their published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1621,6 +1626,9 @@ for _key in ("temecula", "murrieta", "refrigerator", "ice-maker"):
 for _key in ("corona", "refrigerator"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/corona/refrigerator-repair/", "Refrigerator repair in Corona: Corona Utilities vs. SCE outages, hard-water ice tips, local shops"))
+for _key in ("riverside", "refrigerator"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/riverside/refrigerator-repair/", "Refrigerator repair in Riverside: RPU outage line, hard-water ice tips, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -3502,6 +3510,241 @@ def page_corona_fridge() -> None:
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
+RIVERSIDE_FRIDGE_PATH = "/riverside-county/riverside/refrigerator-repair/"
+
+
+def page_riverside_fridge() -> None:
+    """Riverside County city + appliance page: refrigerator repair in the City of Riverside (shops re-checked on `accessed`)."""
+    page = "riverside-county/riverside/refrigerator-repair/index.html"
+    accessed = "2026-12-07"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "rpu_out": "https://www.riversideca.gov/utilities/power-outage-information",
+        "rpu_types": "https://riversideca.gov/utilities/outage-types",
+        "rpu_contact": "https://riversideca.gov/utilities/residents/contact-us",
+        "rpu_wmp": "https://riversideca.gov/utilities/sites/riversideca.gov.utilities/files/pdf/2025%20Wildfire%20Mitigation%20Plan.pdf",
+        "rpu_fin": "https://riversideca.gov/finance/acfr/pdf/2025%20ACFR/2_Electric%20and%20Water%202025%20Financial%20Report.pdf",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "ccr": "https://riversideca.gov/utilities/sites/riversideca.gov.utilities/files/pdf/water-quality/2025%20Water%20Quality%20Report.pdf",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    # USDA FSIS and FoodSafety.gov refuse our fetcher (HTTP 403); their figures were read on 2026-12-01.
+    # Whirlpool, EPA, and BHGS pages were last opened for the Temecula page on 2026-12-03.
+    src_accessed = {"fsis": "2026-12-01", "outage": "2026-12-01", "wp_filter": "2026-12-03", "wp_filter2": "2026-12-03",
+                    "wp_cool": "2026-12-03", "wp_loc": "2026-12-03", "epa608": "2026-12-03", "epasales": "2026-12-03",
+                    "bhgs": "2026-12-03", "sce_out": "2026-12-05"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked tonight on their own sites, and only where a page we opened names Riverside.
+    # Each value: what the site says, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside, locally owned since 2013, no walk-in storefront; the owner, Michael, answers the phone and does the repair. Lists refrigerator repair for not cooling, leaking, ice maker down, or running constantly. Riverside is on its service-area list.",
+            "Service-call fee waived with a completed repair (amount not published); it asks you to call or text your ZIP. Says every completed repair has a written parts-and-labor warranty.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/service-area",
+        ),
+        "brand-appliance-repair": (
+            "Family-owned and operated, located in Corona. Its Refrigerator Repair page covers not cooling, dripping water, not making ice, and noise. The ZIP list it serves includes Riverside ZIPs 92501–92508.",
+            "No fee published; the site says to call for a quote.",
+            "Not published on the pages we opened",
+            "https://www.brandappliancerepair.com/refrigerator-repairs",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated company (appliance repair plus heating, air conditioning, and refrigeration). Its city list includes Riverside, CA, and its Appliance Repair page lists refrigerators among the appliance types it works on.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/services/appliance-repair/",
+        ),
+        "av-appliance-repair": (
+            "Based in Corona, local since 2008; repairs standard and built-in refrigerators (built-in brands named include Sub-Zero, GE Monogram, and Viking). Riverside is on its service-area list. Site shows Lic. #A45173.",
+            "$65 refrigerator service call; $85 for a built-in refrigerator. Waived when you go ahead with the repair.",
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://avappliancerepair.com/appliance-service-call-pricing/",
+        ),
+        "mg-service": (
+            "Owner-operated (George); based in Anaheim Hills. Riverside is on its Riverside County service list. Lists refrigerators and freezers of all brands.",
+            "Service call waived with repair (no amount published). Says to call before 4 p.m. for same-day service.",
+            "Not published on the homepage we opened",
+            "https://mgserviceappliance.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Family-owned; based in the French Valley / Temecula area. Its Areas page says it serves Riverside and surrounding areas; lists refrigerator repair and a 6-month warranty on all repairs.",
+            "No fee published on the pages we opened.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sun emergency only",
+            "https://adessaappliance.com/areas",
+        ),
+        "family-appliance-repair": (
+            "Says it has served the Inland Empire for over 20 years and refers to family-owned expertise. Riverside is on its city list (most others are in San Bernardino County). Lists refrigeration repair. No base city or street address published.",
+            "No fee published on the homepage we opened.",
+            "Mon–Sun 8 a.m.–6 p.m.",
+            "https://www.familyappliancerepairservices.com/",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+    techpulse = by_slug.get("techpulse-services")
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Riverside"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    rsd = href(page, "/riverside-county/riverside/")
+    cor_fridge = href(page, CORONA_FRIDGE_PATH)
+    rc_fridge = href(page, "/riverside-county/refrigerator-repair/")
+    rc_ice = href(page, "/riverside-county/ice-maker-repair/")
+    tp_note = ""
+    if techpulse:
+        tp_note = (f'<p class="note"><a href="{e(href(page, listing_url(techpulse)))}">{e(techpulse["name"])}</a>, a Riverside-based shop in our directory, '
+                   f'is not in the table: its website did not load when we re-checked it on December 7, 2026, so we could not confirm tonight what it says about refrigerators. Its profile shows what we recorded earlier.</p>')
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Riverside · Arlington · La Sierra · Riverside County, California</p>
+      <h1>Refrigerator repair in Riverside, CA</h1>
+      <p class="lede">When a refrigerator quits in Riverside, save the food first, then make the repair call. This page covers the food-safety rules, the Riverside Public Utilities outage line (the city runs its own electric utility, so most Riverside homes do not call Edison), what Riverside’s hard water can do to an ice maker and dispenser, the checks Whirlpool suggests before you book, and the {len(shops)} shops in our directory that list refrigerator repair and name Riverside — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 7, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power? In Riverside, call RPU — not Edison</h2>
+      <p>Riverside Public Utilities is the city’s own electric and water utility. Its 2025 Wildfire Mitigation Plan says the electric utility serves the entire City of Riverside, a territory of about 81.5 square miles. {a("rpu_wmp", "Source: RPU 2025 Wildfire Mitigation Plan (PDF)")}. So if your home is inside Riverside city limits, a power outage is RPU’s to fix:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> RPU says that if your outage is not on its outage map, check your circuit breaker; if that does not restore power, report it. {a("rpu_types", "Source: RPU, Outage Types")}.</li>
+        <li><strong>Report or check an outage:</strong> call RPU at (951) 782-0330 (24-hour line for power and water emergencies), use RPU’s live outage map, or file a 311 service request during business hours. For a major or life-threatening emergency, call 9-1-1. {a("rpu_out", "Source: RPU, Power Outage Information")}.</li>
+        <li><strong>Billing or account questions:</strong> RPU Customer Service at the same number, Monday–Friday 7 a.m.–6 p.m. {a("rpu_contact", "Source: RPU, Contact Us")}.</li>
+        <li><strong>Outside city limits?</strong> Many shops below also serve Jurupa Valley, Eastvale, and other nearby areas with a Riverside mailing address. Check who sends your electric bill; if it is Southern California Edison, use {a("sce_out", "SCE’s outage status page")}.</li>
+      </ul>
+      <p>If the lights are on and only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped before you book a repair.</p>
+
+      <h2>3. Slow dispenser or small ice? Check the water filter first</h2>
+      <p>Riverside Public Utilities’ 2025 water quality report lists an average hardness of 197 mg/L — 12 grains per gallon — with a range of 180–210 mg/L. RPU says it met all of its 2025 water needs from groundwater in the Bunker Hill and Riverside basins and blends its sources before the water enters the system. {a("ccr", "Source: RPU 2025 Water Quality Report (PDF)")}. RPU delivers water to most, but not all, of the city, so check your water bill to see who serves your address. {a("rpu_fin", "Source: RPU 2025 Financial Report (PDF)")}.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on your usage and water quality it may need to be changed more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, odd-tasting ice or water, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(rc_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>4. Garage refrigerator in a Riverside summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. Riverside gets close to that ceiling outdoors: RPU’s 2025 financial report records the utility’s highest single hour of electric use at 4 p.m. on September 6, 2024, at 109.7 degrees. {a("rpu_fin", "Source: RPU 2025 Financial Report (PDF)")}. A closed garage on an afternoon like that can run hotter than the outdoor air. If a garage refrigerator struggles only on the hottest days, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage; ask that question before paying for a repair.</p>
+
+      <h2>5. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> they ship at a middle setting. If you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+      <p>Prefer to try a simple fix yourself? Our <a href="{e(href(page, "/diy/refrigerator-not-cooling/"))}">refrigerator not cooling DIY guide</a> walks through the safe checks and says when to stop. Leave refrigerant and sealed-system work to a certified technician (see below).</p>
+
+      <h2>6. Shops that list refrigerator repair and name Riverside ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Riverside on a page we opened, and lists refrigerator repair. We re-checked each shop’s own website on December 7, 2026; fees and hours are copied from those pages and can change, so confirm when you call. {"The Riverside-based shop is listed first." if len(based) == 1 else "Riverside-based shops are listed first."} Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      {tp_note}
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your address.</strong> One shop above publishes a number: AV Appliance Repair’s $65 refrigerator service call ($85 for a built-in), waived with a repair. MMO and MG Service say the service call is waived with a repair but do not publish the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Built-in or panel-ready refrigerator?</strong> Say so on the first call. AV Appliance Repair prices built-in visits separately, and our <a href="{e(href(page, "/best/sub-zero/riverside-county/"))}">Sub-Zero and Wolf page for Riverside County</a> lists shops whose sites name those brands. If a Sub-Zero is still under the factory warranty, call Sub-Zero first.</li>
+        <li><strong>Ask about the warranty.</strong> Terms differ: on the pages we opened, MMO says it gives a written parts-and-labor warranty, Adessa says 6 months on all repairs, and J.I.M. states a 30-day labor warranty. Get the terms on your invoice.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>. A contractor’s license number (one shop above shows one) is a different license.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Searching “refrigerator repair Riverside”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call: a business name, a street address or base city, and a registration number.</li>
+      </ul>
+      <p>More options: the full <a href="{e(rsd)}">Riverside directory page</a> (washers, dryers, ovens, and more), <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Riverside-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {acc("fsis")})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {acc("outage")})</li>
+          <li>{a("rpu_out", "Riverside Public Utilities — Power Outage Information")}, {a("rpu_types", "Outage Types")}, and {a("rpu_contact", "Contact Us")} (accessed {accessed})</li>
+          <li>{a("rpu_wmp", "Riverside Public Utilities — 2025 Wildfire Mitigation Plan (PDF; electric service area)")} and {a("rpu_fin", "2025 Electric and Water Financial Report (PDF; water service area, peak-hour temperature)")} (accessed {accessed})</li>
+          <li>{a("ccr", "Riverside Public Utilities — 2025 Water Quality Report (PDF)")} (accessed {accessed})</li>
+          <li>{a("sce_out", "SCE outage status")} (accessed {acc("sce_out")})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {acc("wp_filter")})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {acc("wp_loc")})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {acc("wp_cool")})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {acc("epa608")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Riverside, CA? Food-safety steps, the RPU outage line, hard-water ice tips, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Riverside, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Who do I call about a power outage in Riverside, CA?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Riverside Public Utilities serves the entire City of Riverside with electricity. Check your breaker first, then call RPU at (951) 782-0330 (24-hour power and water emergencies) or check its outage map. If you live outside city limits and get an Edison bill, use SCE's outage status page."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Riverside?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 7, 2026, AV Appliance Repair listed a $65 refrigerator service call ($85 for built-in models), waived with a repair. MMO Appliance Repair and MG Service say the service call is waived with a repair but do not publish the amount. Confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/riverside/", "Riverside"), (RIVERSIDE_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Riverside, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
 MESA_FRIDGE_PATH = "/phoenix/mesa/refrigerator-repair/"
 
 
@@ -5208,6 +5451,7 @@ def main() -> None:
     page_hemet_fridge(); remember("riverside-county/hemet/refrigerator-repair/index.html")
     page_temecula_fridge(); remember("riverside-county/temecula/refrigerator-repair/index.html")
     page_corona_fridge(); remember("riverside-county/corona/refrigerator-repair/index.html")
+    page_riverside_fridge(); remember("riverside-county/riverside/refrigerator-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
