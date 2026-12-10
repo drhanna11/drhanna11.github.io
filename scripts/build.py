@@ -861,6 +861,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/temecula/refrigerator-repair/"))}">Refrigerator repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/corona/refrigerator-repair/"))}">Refrigerator repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/riverside/refrigerator-repair/"))}">Refrigerator repair in Riverside</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/murrieta/refrigerator-repair/"))}">Refrigerator repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
@@ -1357,6 +1358,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Riverside</h3>
           <p>Food safety first, the Riverside Public Utilities outage line, hard-water ice maker tips, garage-fridge heat limits, and local shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/murrieta/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Murrieta</h3>
+          <p>Food safety first, an SCE outage check, which of four water districts serves you, garage-fridge heat limits, and local shops with their published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1634,6 +1639,9 @@ for _key in ("corona", "refrigerator"):
 for _key in ("riverside", "refrigerator"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/riverside/refrigerator-repair/", "Refrigerator repair in Riverside: RPU outage line, hard-water ice tips, local shops"))
+for _key in ("murrieta", "refrigerator"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/murrieta/refrigerator-repair/", "Refrigerator repair in Murrieta: SCE outage check, which water district serves you, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -4261,6 +4269,223 @@ def page_scottsdale_fridge() -> None:
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 
+MURRIETA_FRIDGE_PATH = "/riverside-county/murrieta/refrigerator-repair/"
+
+
+def page_murrieta_fridge() -> None:
+    """Riverside County city + appliance page: refrigerator repair in Murrieta (shops re-checked on `accessed`)."""
+    page = "riverside-county/murrieta/refrigerator-repair/index.html"
+    accessed = "2026-12-09"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "city_util": "https://www.murrietaca.gov/DocumentCenter/View/16623/Utility-and-School-District-Contact-Information-PDF",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "wmwd_ccr": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3310049&Year=2025&isCert=false",
+        "rcwd": "https://www.ranchowater.com/DocumentCenter/View/10695/CCR-2025-sm",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    # USDA FSIS and FoodSafety.gov refuse our fetcher (HTTP 403); their figures were read on 2026-12-01.
+    # Whirlpool, EPA, BHGS, and Rancho Water pages were read for the Temecula page on 2026-12-03.
+    src_accessed = {"fsis": "2026-12-01", "outage": "2026-12-01", "rcwd": "2026-12-03", "wp_filter": "2026-12-03",
+                    "wp_filter2": "2026-12-03", "wp_cool": "2026-12-03", "wp_loc": "2026-12-03", "epa608": "2026-12-03",
+                    "epasales": "2026-12-03", "bhgs": "2026-12-03", "sce_out": "2026-12-03"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked tonight on their own sites, and only if that site names Murrieta.
+    checked = {
+        "inland-valley-appliance-service": (
+            "Murrieta family business (mailing address on Washington Ave, Murrieta); lists refrigerator repair and names Murrieta among the cities it serves. Publishes License #A43064.",
+            "No amount published on the homepage we opened.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "assured-appliance-repair": (
+            "Lists refrigerators among the appliances it services and names Murrieta on its list of southwest Riverside County communities. Owner Michael says he is a Temecula Valley native; it strives for same-day or next-day service but says it cannot promise same day every time.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Refrigerator repair for not cooling, leaking, or noise; says same-day service is available for all major brands. Family-owned; names French Valley, Temecula, and Murrieta.",
+            "No fee amount published; the site advertises a 6-month warranty.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sun emergency only",
+            "https://adessaappliance.com/",
+        ),
+        "socal-appliance-co": (
+            "Lists refrigerators among the appliances it repairs and names Murrieta among its service areas; address line reads Temecula, CA. Says it is BEAR certified, licensed, and insured (no registration number on the homepage).",
+            "No fee published on the homepage we opened.",
+            "Says it is available 24 hours a day, 7 days a week, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "nash-appliance-group": (
+            "Lists refrigerator and freezer repair and names Murrieta among the cities it serves; brands named include Sub-Zero, Wolf, Viking, LG, and Samsung. No street address on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+        "appliance-showroom-hemet": (
+            "Hemet appliance store with an in-house service department that lists refrigerators and freezers. Murrieta is in its farthest rate tier.",
+            "$129 service call for Temecula, Murrieta, Wildomar, and Lake Elsinore on its published rate list; basic labor is listed as the initial visit plus $99.",
+            "Store: Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Murrieta"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    tims = by_slug.get("tims-fridge-repair")
+    tims_note = (f' <a href="{e(href(page, listing_url(tims)))}">Tim’s Fridge Repair</a> (Menifee, a refrigerator specialist) is in our directory for this area, but its website did not load for our checker tonight, so it is not in the table; call to confirm it serves your Murrieta address.'
+                 if tims else "")
+    mur = href(page, "/riverside-county/murrieta/")
+    tem_fridge = href(page, TEMECULA_FRIDGE_PATH)
+    rc_fridge = href(page, "/riverside-county/refrigerator-repair/")
+    rc_ice = href(page, "/riverside-county/ice-maker-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Murrieta · Southwest Riverside County, California</p>
+      <h1>Refrigerator repair in Murrieta, CA</h1>
+      <p class="lede">When a refrigerator stops cooling in Murrieta, protect the food first, then rule out the power and the water filter before you pay for a visit. This page covers the food-safety rules, which utilities serve Murrieta, a quick SCE outage check, the checks Whirlpool suggests before you book, and the {len(shops)} shops in our directory whose own sites list refrigerator repair and name Murrieta — {len(based)} of them based in Murrieta — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 9, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>The City of Murrieta’s utility contact sheet (revised June 2026) lists Southern California Edison as the electric company, at 1-800-655-4555. {a("city_util", "Source: City of Murrieta utility information (PDF)")}. If the lights are out too, or a neighbor has lost power, check your address on {a("sce_out", "SCE’s outage status page")} before you book a repair. If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped.</p>
+
+      <h2>3. Slow dispenser or small ice? Know your water district, then check the filter</h2>
+      <p>Murrieta does not have a single water provider. The same city sheet lists four water districts with service boundaries inside the city: Western Municipal Water District, Eastern Municipal Water District, Elsinore Valley Municipal Water District, and Rancho California Water District. {a("city_util", "Source: City of Murrieta utility information (PDF)")}. Your water bill tells you which one serves your address, and each district publishes an annual water quality report with its hardness figures.</p>
+      <ul>
+        <li><strong>Western Water (Murrieta service area):</strong> its 2025 water quality report says Murrieta customers receive a blend of imported water and groundwater from two wells. {a("wmwd_ccr", "Source: Western Water 2025 report")}.</li>
+        <li><strong>Rancho Water:</strong> its 2025 report lists hardness of 228–232 mg/L (average 230) for imported water and 5–340 mg/L (average 151) for district wells. {a("rcwd", "Source: Rancho Water 2025 Consumer Confidence Report (PDF)")}.</li>
+      </ul>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on usage and water quality it may need changing more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(rc_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>4. Garage refrigerator in a Murrieta summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. A closed garage on a hot afternoon can run well above the house. If a garage refrigerator struggles only on the hottest days, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage; ask that before paying for a repair.</p>
+
+      <h2>5. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> they ship at a middle setting. If you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>6. Shops that list refrigerator repair and name Murrieta ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Murrieta on its own website, and lists refrigerator repair. We re-checked each site on December 9, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Murrieta-based shops are listed first. Not ranked.{tims_note}</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for a Murrieta address.</strong> Two shops above publish a number: NaSh Appliance Group’s $79 diagnostic (waived with repair) and Appliance Showroom’s $129 service call for Murrieta. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “refrigerator repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a> (washers, dryers, ovens, and more), <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Murrieta-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {acc("fsis")})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {acc("outage")})</li>
+          <li>{a("city_util", "City of Murrieta — Utility and School District Contact Information (PDF, revised 06/2026)")} (accessed {acc("city_util")})</li>
+          <li>{a("sce_out", "SCE outage status")} (accessed {acc("sce_out")})</li>
+          <li>{a("wmwd_ccr", "Western Municipal Water District — 2025 Annual Water Quality Report (State Water Board copy)")} (accessed {acc("wmwd_ccr")})</li>
+          <li>{a("rcwd", "Rancho California Water District — 2025 Consumer Confidence Report (PDF)")} (accessed {acc("rcwd")})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {acc("wp_filter")})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {acc("wp_loc")})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {acc("wp_cool")})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {acc("epa608")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Murrieta? Food-safety steps, SCE outage check, which water district serves you, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Murrieta, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Who provides electricity and water in Murrieta?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The City of Murrieta's utility sheet (revised June 2026) lists Southern California Edison for electricity and four water districts: Western Municipal, Eastern Municipal, Elsinore Valley Municipal, and Rancho California. Your water bill shows which district serves your address."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Murrieta?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 9, 2026, NaSh Appliance Group listed a $79 diagnostic waived with repair, and Appliance Showroom listed a $129 service call for Murrieta. Other shops did not publish a fee on the pages we opened. Confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/murrieta/", "Murrieta"), (MURRIETA_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Murrieta, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -5711,6 +5936,7 @@ def main() -> None:
     page_temecula_fridge(); remember("riverside-county/temecula/refrigerator-repair/index.html")
     page_corona_fridge(); remember("riverside-county/corona/refrigerator-repair/index.html")
     page_riverside_fridge(); remember("riverside-county/riverside/refrigerator-repair/index.html")
+    page_murrieta_fridge(); remember("riverside-county/murrieta/refrigerator-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
