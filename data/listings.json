@@ -703,7 +703,7 @@
       "Zephyr"
     ],
     "brandsNote": "The website says the company services most major brands and all major appliances, and it specifically describes factory-authorized or full-line service for U-Line, Marvel, Asko, Summit, Scotsman, CellarPro, Z-Line, Hestan, and Zephyr.",
-    "hours": null,
+    "hours": "Monday–Sunday 8:00 a.m.–8:00 p.m. (per the website).",
     "flags": [
       "family-owned"
     ],
@@ -711,13 +711,19 @@
     "facts": [
       "The company describes itself as a third-generation family-owned and operated appliance repair company, licensed and insured, with a warranty on repairs.",
       "The homepage advertises same-day evening and weekend service at no extra charge.",
-      "The site says you can schedule online or by call, text, or email, and asks that you have the model and serial number available when possible."
+      "The site says you can schedule online or by call, text, or email, and asks that you have the model and serial number available when possible.",
+      "The website publishes a $89.95 residential diagnostic fee ($59.95 for each additional appliance in the same visit), waived when you proceed with the repair, a 90-day labor warranty, and hours of Monday–Sunday 8:00 a.m.–8:00 p.m. (accessed 2026-12-09; confirm when you call)."
     ],
     "sources": [
       {
         "url": "https://scottsdalerefrigeration.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, email, family-owned third-generation claim, service areas, appliances, specialty brands, same-day evening/weekend claim"
+      },
+      {
+        "url": "https://scottsdalerefrigeration.com/services/refrigerator-freezer-repair/",
+        "accessed": "2026-12-09",
+        "facts": "residential diagnostic fee and waiver, 90-day labor warranty, brands, hours"
       }
     ]
   },

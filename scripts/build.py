@@ -862,6 +862,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/corona/refrigerator-repair/"))}">Refrigerator repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/riverside/refrigerator-repair/"))}">Refrigerator repair in Riverside</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -1360,6 +1361,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/phoenix/scottsdale/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Scottsdale, AZ</h3>
+          <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in brand questions to ask, and 11 shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -1632,6 +1637,9 @@ for _key in ("riverside", "refrigerator"):
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
+for _key in ("scottsdale", "refrigerator", "ice-maker"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/scottsdale/refrigerator-repair/", "Refrigerator repair in Scottsdale, AZ: SRP/APS outage check, hard-water ice tips, built-in brands, local shops"))
 
 
 def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
@@ -4002,6 +4010,257 @@ def page_mesa_fridge() -> None:
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 
+SCOTTSDALE_FRIDGE_PATH = "/phoenix/scottsdale/refrigerator-repair/"
+
+
+def page_scottsdale_fridge() -> None:
+    """Phoenix city + appliance page: refrigerator repair in Scottsdale, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/scottsdale/refrigerator-repair/index.html"
+    accessed = "2026-12-09"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "elec_map": "https://ww2.scottsdaleaz.gov/Assets/ScottsdaleAZ/General+Plan/maps/ElectricalReferenceMap.pdf",
+        "aps_contact": "https://www.aps.com/en/Utility/Contact-Us",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "sc_ccr": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/water/water-quality/annual-reports/2025-water-quality-report.pdf",
+        "sc_wq": "https://www.scottsdaleaz.gov/water/water-quality/water-quality-reports",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL,MLY-TMAX-AVGNDS-GRTH100&dataset=normals-monthly-1991-2020&format=pdf&stations=USW00023183",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+    }
+    # USDA FSIS and FoodSafety.gov refuse our fetcher (HTTP 403); their figures were read on 2026-12-01.
+    src_accessed = {"fsis": "2026-12-01", "outage": "2026-12-01"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked on `accessed` on their own sites. Each value: what the site says about
+    # refrigerators and Scottsdale, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "scottsdale-refrigeration": (
+            "Scottsdale-based, family-owned company (says three generations in the appliance business); lists refrigerator and freezer repair for built-in and freestanding units, plus wine coolers and residential ice machines. Names Sub-Zero, Viking, Monogram, U-Line, and Marvel among its brands. Says you get a fixed price in writing before work starts, 7 days a week.",
+            "$89.95 residential diagnostic ($59.95 for each additional appliance in the same visit), waived when you go ahead with the repair; 90-day labor warranty.",
+            "Mon–Sun 8 a.m.–8 p.m.",
+            "https://scottsdalerefrigeration.com/services/refrigerator-freezer-repair/",
+        ),
+        "anderson-appliance": (
+            "Owner-operated by Steve Anderson, in the Phoenix area since 1996; focuses on luxury residential appliances, including premium refrigeration. Says it is a Viking Platinum Preferred Service Company and an authorized factory servicer for AGA, Marvel, and U-Line. A good first call for built-in brands.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://andersonappliancellc.com/",
+        ),
+        "all-city-appliance-repair": (
+            "Has a Scottsdale page that lists refrigerator repair (leaking, not keeping food cold, noisy) and says most calls get same-day service. The pages we opened do not say who owns it.",
+            "Service call is free with the repair (amount not published); site also advertises 10% off online booking.",
+            "Not published on the pages we opened",
+            "https://www.allcityappliancerepairservice.com/appliance-repair/scottsdale.html",
+        ),
+        "hillside-appliance-services": (
+            "Based at 10975 E Mary Katherine Dr, Scottsdale 85259; family-owned since 2004. Lists refrigerator and freezer repair (not cooling, leaks, ice buildup), names Sub-Zero, Wolf, Thermador, Viking, Miele, and Monogram, and says it comes the same day when it can.",
+            "No fee amount published on the homepage we opened; 90-day labor warranty, manufacturer warranty on parts.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/",
+        ),
+        "high-desert-appliance-repair": (
+            "Locally owned and operated at 16427 N Scottsdale Rd, Scottsdale 85254; lists refrigerators and serves Scottsdale, North Phoenix, Cave Creek, Carefree, Paradise Valley, and Fountain Hills. Says its employees pass background checks and drug screenings.",
+            "$89 diagnosis fee, waived when you repair with them; discounts listed for military, first responders, educators, and seniors (mention them before you pay).",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.; Sun closed",
+            "https://highdesertappliancerepair.com/pricing-discounts/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists refrigerator repair and names Sub-Zero and Wolf among its brands. The site lists a Scottsdale office at 8390 E Via de Ventura, Suite F-110 (85258) alongside its Phoenix shop, and shows Arizona ROC number 319575.",
+            "No fee published on the homepage we opened.",
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "appliance-works": (
+            "Arizona family-owned company with a Scottsdale page; lists refrigerator repair and names Sub-Zero and GE Monogram among the brands it works on in Scottsdale. Shows ROC #323128 on its pages. Multi-office company (main office on N Cave Creek Rd in Phoenix), so ask which office and technician will come.",
+            "No fee published on the Scottsdale page we opened.",
+            "Not published on the Scottsdale page we opened",
+            "https://applianceworksaz.com/scottsdale-appliance-repair/",
+        ),
+        "lux-appliance-care": (
+            "North Phoenix-based, family-owned company founded in 2021; lists refrigerator and freezer repair and names Scottsdale among its service areas. Says it offers same-day service based on availability and a warranty on parts and labor.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you go ahead.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "robbys-appliance-repair": (
+            "Owner-operated Phoenix business (10 years) that lists refrigerator and freezer repair and names Scottsdale among the cities it serves. Says same-day appointments are available and you work with the owner. Veterans get 10% off and seniors 5%.",
+            "$75 service fee, waived if you have the repair done.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat–Sun 9 a.m.–2 p.m.",
+            "https://www.robbysappliancerepair.com/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); says it specializes in refrigerator repair, including ice makers and dispensers, and is EPA 608 certified for refrigerant handling. Names Scottsdale among the cities it serves and says to call before noon for same-day service.",
+            "$100 service call, waived if you proceed with repairs; 12-month parts and labor warranty.",
+            "Not published on the homepage we opened",
+            "https://azfreeze.com/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Has a Scottsdale refrigerator page and lists ZIP codes 85250–85266 for Scottsdale. Says you hear what the repair costs before any work starts. Note: it says it does not take on sealed-system, compressor, or refrigerant work, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, you pay only the service call fee.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/service-areas",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Scottsdale"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    scottsdale = href(page, "/phoenix/scottsdale/")
+    mesa_fridge = href(page, "/phoenix/mesa/refrigerator-repair/")
+    tempe = href(page, "/phoenix/tempe/")
+    phx_fridge = href(page, "/phoenix/refrigerator-repair/")
+    phx_ice = href(page, "/phoenix/ice-maker-repair/")
+    sz = href(page, "/best/sub-zero/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Scottsdale · Phoenix metro, Arizona</p>
+      <h1>Refrigerator repair in Scottsdale, AZ</h1>
+      <p class="lede">When a refrigerator quits in Scottsdale, the food comes first and the repair call second. This page covers the food-safety rules, how to tell whether it is your refrigerator or the power (Scottsdale is split between two electric companies), what Scottsdale’s hard water can do to an ice maker and dispenser, why a garage fridge struggles here in summer, and the {len(shops)} shops in our directory that list refrigerator repair and name Scottsdale — {len(based)} of them based in Scottsdale — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 9, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>Scottsdale has no city electric company; two utilities split the city. The City of Scottsdale’s General Plan electrical map shades the areas served by SRP and the areas served by APS, and the dividing line does not follow a single street. {a("elec_map", "Source: City of Scottsdale, Electrical Reference Map (PDF)")}. Your electric bill, or the address lookup on either utility’s site, tells you which one is yours.</p>
+      <ul>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows areas without power, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> its Contact Us page lists an outage hotline of 602-371-3680 or 855-688-2437. {a("aps_contact", "Source: APS, Contact Us")}. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+      <p>If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped.</p>
+
+      <h2>3. Slow dispenser or small ice? Check the water filter first</h2>
+      <p>Scottsdale Water’s 2025 Water Quality Report lists approximate hardness of 13–15 grains per gallon south of Indian School Road, and 13–17 grains per gallon from Indian School Road north (about 215–290 mg/L). {a("sc_ccr", "Source: Scottsdale Water 2025 Water Quality Report (PDF)")}. If your home is not on Scottsdale Water, check your own provider’s report.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on your usage and water quality it may need to be changed more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, odd-tasting ice or water, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(phx_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>4. Garage or patio refrigerator in a Scottsdale summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. NOAA’s 1991–2020 climate normals for Phoenix Sky Harbor, the official normals station we use across our Phoenix pages, put the average daily high at 104.2 °F in June, 106.5 °F in July, and 105.1 °F in August, with about 111 days a year at 100 °F or hotter. {a("noaa", "Source: NOAA NCEI monthly normals, Phoenix Sky Harbor (USW00023183)")}. A closed garage is not the same as outdoor air, but if a garage refrigerator struggles only on the hottest afternoons, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage or covered patio; check that before paying for a repair. Back from a summer away? Check the refrigerator before you restock it.</p>
+
+      <h2>5. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> they ship at a middle setting. If you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>6. Built-in or luxury refrigerator? Ask before you book</h2>
+      <p>Scottsdale kitchens often have built-in refrigeration. Several shops below name Sub-Zero, Wolf, Viking, Monogram, or U-Line on their own sites, and one says it is a Viking Platinum Preferred Service Company. Those are the shops’ own claims, so ask whether the technician has worked on your exact model, and call the manufacturer first if the unit is still under warranty. Our <a href="{e(sz)}">Sub-Zero page</a> lists Phoenix-area shops whose sites mention that brand.</p>
+
+      <h2>7. Shops that list refrigerator repair and name Scottsdale ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Scottsdale on a source we opened, and lists refrigerator repair. We re-checked each shop’s own website on December 9, 2026; fees and hours are copied from those pages and can change, so confirm by phone. Scottsdale-based shops are listed first. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>8. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your address.</strong> Four shops above publish a number: Scottsdale Refrigeration’s $89.95 diagnostic (waived with repair), High Desert’s $89 diagnosis fee (waived if you repair with them), Robby’s $75 service fee (waived with repair), Arizona Freeze’s $100 service call (waived if you proceed), and several others say the fee is waived or applied to the repair without giving an amount. North Scottsdale and the Carefree and Cave Creek edge can be at the far end of some service areas, so ask about distance. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Get the quote before work starts.</strong> Several shops above say they quote the repair after the diagnosis and before any work. Ask for it in writing, with parts and labor and the warranty terms.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}. Some shops, such as Kaelric above, say they do not do sealed-system work at all.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “refrigerator repair Scottsdale AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(scottsdale)}">Scottsdale directory page</a> (washers, dryers, ovens, and more), <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Scottsdale-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {acc("fsis")})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {acc("outage")})</li>
+          <li>{a("elec_map", "City of Scottsdale — General Plan, Electrical Reference Map (PDF)")}, {a("srp_out", "SRP — Power outages and storm safety")}, and {a("aps_contact", "APS — Contact Us")} (accessed {accessed})</li>
+          <li>{a("sc_ccr", "Scottsdale Water — 2025 Water Quality Report (PDF)")}, linked from {a("sc_wq", "Scottsdale Water quality reports")} (accessed {accessed})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {accessed})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {accessed})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Phoenix Sky Harbor (USW00023183), PDF")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Scottsdale, AZ? Food-safety steps, SRP/APS outage check, hard-water ice maker tips, and {len(shops)} local shops with published fees.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Scottsdale, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Is Scottsdale on SRP or APS power?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Both. The City of Scottsdale's General Plan electrical map shows areas served by SRP and areas served by APS, and the line does not follow one street. Check your electric bill. SRP's outage line is (602) 236-8888; APS lists an outage hotline of 602-371-3680 or 855-688-2437."}},
+            {"@type": "Question", "name": "Why is my refrigerator making small ice or dispensing slowly in Scottsdale?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Check the water filter first. Whirlpool says a clogged or badly installed filter can cause thin or hollow ice, low ice production, and slow dispensing, and that filters may need changing more often than every 6 months depending on water quality. Scottsdale Water's 2025 report lists approximate hardness of 13 to 17 grains per gallon."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Scottsdale?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 9, 2026, Scottsdale Refrigeration listed an $89.95 residential diagnostic waived with repair, High Desert Appliance Repair an $89 diagnosis fee waived with repair, Robby's Appliance Repair a $75 service fee waived with repair, and Arizona Freeze a $100 service call waived if you proceed. Other shops did not publish an amount on the pages we opened. Confirm by phone."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/scottsdale/", "Scottsdale"), (SCOTTSDALE_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Scottsdale, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -5453,6 +5712,7 @@ def main() -> None:
     page_corona_fridge(); remember("riverside-county/corona/refrigerator-repair/index.html")
     page_riverside_fridge(); remember("riverside-county/riverside/refrigerator-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
+    page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
