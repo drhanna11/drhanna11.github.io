@@ -864,6 +864,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/refrigerator-repair/"))}">Refrigerator repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -1370,6 +1371,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Scottsdale, AZ</h3>
           <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in brand questions to ask, and 11 shops with published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Chandler, AZ</h3>
+          <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in refrigerator questions, and 21 shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -1648,6 +1653,9 @@ for _key in ("mesa", "refrigerator", "ice-maker"):
 for _key in ("scottsdale", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/scottsdale/refrigerator-repair/", "Refrigerator repair in Scottsdale, AZ: SRP/APS outage check, hard-water ice tips, built-in brands, local shops"))
+for _key in ("chandler", "refrigerator", "ice-maker"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/chandler/refrigerator-repair/", "Refrigerator repair in Chandler, AZ: SRP/APS outage check, hard-water ice tips, built-in refrigerator questions, local shops"))
 
 
 def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
@@ -4486,6 +4494,317 @@ def page_murrieta_fridge() -> None:
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
+CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
+
+
+def page_chandler_fridge() -> None:
+    """Phoenix city + appliance page: refrigerator repair in Chandler, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/chandler/refrigerator-repair/index.html"
+    accessed = "2026-12-10"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "ch_energy": "https://www.chandleraz.gov/government/city-managers-office/sustainability/energy-conservation",
+        "aps_contact": "https://www.aps.com/en/Utility/Contact-Us",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "ch_ccr": "https://www.chandleraz.gov/sites/default/files/departments/water/City-of-Chandler-2025-Drinking-Water-Quality-Consumer-Confidence-Report.pdf",
+        "ch_wq_faq": "https://www.chandleraz.gov/residents/water/water-quality/faqs",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL,MLY-TMAX-AVGNDS-GRTH100&dataset=normals-monthly-1991-2020&format=pdf&stations=USW00023183",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+    }
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    # Only shops re-checked on `accessed` on their own sites, each naming Chandler and listing
+    # refrigerator repair. Each value: what the site says, the visit fee it publishes, hours, source URL.
+    checked = {
+        "hometech-appliance-repair": (
+            "Small, owner-operated company at 451 W Ranch Rd, Chandler 85225; founder Joe has more than 20 years in appliance repair and, the Chandler page says, does every job himself. Its refrigerator page covers units that stop cooling, leak, frost up, or run nonstop, says it repairs built-in and counter-depth models, and says same-day visits are often available Monday to Saturday. Its Chandler page names Ocotillo, Fulton Ranch, Sun Lakes, Downtown Chandler, and Andersen Springs.",
+            "No fee amount published; the pricing page says to ask Joe what the diagnosis visit and proposed repair include, and the site promises a clear price before work starts.",
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/service-areas/chandler/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run appliance repair business based in Chandler, AZ (About Us page); lists refrigerator repair and same-day or next-day service, with a parts-and-service estimate before work begins. Offers free advice over the phone first. Service area listed: Chandler, Gilbert, Mesa, Tempe, Guadalupe, Scottsdale, Queen Creek, San Tan Valley.",
+            "Service charge for travel and diagnosis (amount not published), waived if you go ahead with the complete repair (parts and labor); flat-rate price plus parts; 90-day labor, 1-year parts warranty.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sat–Sun 10 a.m.–3 p.m. (About Us page; the homepage words its hours differently)",
+            "https://jazzappliancerepair.com/home-appliance-repair/about-us/",
+        ),
+        "quality-on-site": (
+            "Family-owned business at 4055 W Dublin St., Chandler 85226; lists refrigerator repair for cooling issues, leaks, and other common problems. Offers discounts to military personnel and senior citizens. Its published service list is dryers, refrigerators, microwaves, ranges, stoves, ovens, and cooktops.",
+            "No fee amount published; the refrigerator page says you get an estimate when the technician arrives.",
+            "Not published on the pages we opened",
+            "https://www.qualityonsite.com/service-page/refrigerator-repair",
+        ),
+        "valley-services": (
+            "Mesa-based family business; its Chandler appliance page says it sends appliance techs to homes all over Chandler, lists refrigerator, freezer, and ice maker repair, and names Chandler neighborhoods from downtown to Ocotillo, Fulton Ranch, and Sun Lakes. Says same-day visits are usually available if you call before 3 p.m. and that appliance techs work Saturday and Sunday.",
+            "$129 diagnostic visit, waived if you go ahead with the repair; says a typical repair is around $250, quoted after the diagnostic; $25 off when you book online; 1-year parts and labor warranty.",
+            "Appliance techs work weekends (Chandler page); main site lists appliance repair 7 days, 6 a.m.–9 p.m.",
+            "https://www.azvalleyservices.com/appliance-repair-chandler-az/",
+        ),
+        "true-home-maintenance": (
+            "Mesa HVAC and appliance company (4611 E Virginia St.); lists refrigerators, freezers, and ice makers, names Sub-Zero among brands, and says it offers same-day and 24/7 emergency appliance repair at no additional cost. Its service-area list names Chandler.",
+            "No diagnostic amount published on the appliance page we opened; says it gives free estimates.",
+            "Not published on the appliance page (says 24/7 emergency service)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Homepage says family-owned and operated in Mesa for 30+ years; lists refrigerators and ice makers, and lists Chandler among the East Valley cities it serves. No street address published.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://ad-appliance.com/",
+        ),
+        "beyer-appliance-service": (
+            "Tempe repair shop and parts store (2400 W Southern Ave) in business since 1992; lists refrigerators, freezers, and ice makers, names Chandler on its cities list, and says it offers same-day service. Shows ROC #342422. Also works with landlords and property managers.",
+            "No fee published on the homepage we opened.",
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "e-and-j-appliance": (
+            "Family-owned Tempe shop (5010 S Ash Ave) serving the East Valley since 1982; lists refrigerators and names Chandler on its serving-area list and FAQ.",
+            "No fee published on the pages we opened; 90-day labor warranty.",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/about",
+        ),
+        "az-major-appliance": (
+            "Family-owned Gilbert shop; names refrigerator repair among its specialties and Chandler among the areas it serves.",
+            "$100 service call, applied toward the cost of repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company (835 W. Warner Rd.; also HVAC) that lists refrigerator and freezer repair; Chandler and Sun Lakes are on its South-East Valley list.",
+            "$85 service charge (pricing page); 30-day labor warranty on service calls, parts guaranteed 90 days.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability; Sun closed",
+            "https://www.aqualityrefrigeration.com/pricing",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop; lists refrigerator, freezer, and ice maker repair and names Chandler and Sun Lakes among its East Valley areas; advertises same-day service and a diagnosis and parts estimate.",
+            "No fee amount published; homepage lists a 90-day labor, 1-year parts warranty.",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "tiger-appliance-repair": (
+            "Family-owned company with a Gilbert office (1330 West Boxwood Ave) whose Gilbert service area lists Chandler; says it is factory authorized for brands such as Bosch and Thermador (its claim). Shows ROC #299148. Multi-office company, so ask which office will send the technician.",
+            "Service charge starting at $139.95 depending on brand and appliance, non-refundable, applied toward the repair; written estimate for parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.; weekends and holidays closed",
+            "https://tigermechanical.net/locations/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale-based, family-owned since 2004; its Chandler page lists refrigerator, freezer, and ice maker repair, says it services built-in refrigerators in Ocotillo, Fulton Ranch, and other South Chandler neighborhoods, and names Sub-Zero, Wolf, Viking, and Thermador among brands it repairs. Military and veterans save 5%.",
+            "No fee amount published on the Chandler page; quote before any work; 90-day labor warranty.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/areas/chandler-appliance-repair-services",
+        ),
+        "all-city-appliance-repair": (
+            "Scottsdale-area company that names Chandler in its service area and says most service calls receive same-day service. Refrigerator repair is named on its Scottsdale page. The pages we opened do not say who owns it.",
+            "Service call is free with the repair (amount not published); site also advertises 10% off online booking.",
+            "Not published on the pages we opened",
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); says it specializes in refrigerator repair, including ice makers and dispensers, and is EPA 608 certified for refrigerant handling. Names Chandler among the cities it serves and says to call before noon for same-day service.",
+            "$100 service call, waived if you proceed with repairs; 12-month parts and labor warranty.",
+            "Not published on the homepage we opened",
+            "https://azfreeze.com/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists refrigerator repair and names Sub-Zero and Wolf among its brands. Lists Chandler under Eastern Phoenix service areas and shows ROC number 319575.",
+            "No fee published on the homepage we opened.",
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "lux-appliance-care": (
+            "North Phoenix-based, family-owned company founded in 2021; lists refrigerator and freezer repair (built-in, French door, side-by-side) and names Chandler among its service areas. Says it offers same-day service based on availability.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you go ahead.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned company with Phoenix and Mesa offices; lists Chandler and Chandler Heights among the cities it serves, and covers refrigerator problems such as leaks, frost in the dispenser, and temperature issues. 1-year labor warranty and a “Lifetime Part” warranty on residential repairs (some exclusions).",
+            "$125 dispatch (service) fee, waived if you move forward with the repair (published on its Phoenix storefront page).",
+            "Office: Mon–Fri 7 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.; Sun closed (contact page)",
+            "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+        ),
+        "kaelric-appliance-solutions": (
+            "Lists Chandler refrigerator repair with ZIP codes 85224, 85225, 85226, 85248, 85249, and 85286; says you hear what the repair costs before any work starts. Note: it says it does not take on sealed-system or refrigerant work, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, you pay only the service call fee.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/service-areas",
+        ),
+        "united-appliances-and-air": (
+            "Phoenix appliance and HVAC/refrigeration contractor (4722 E Bell Rd); lists refrigerator and freezer repair, names Chandler among its service areas, and shows ROC #348336. Also does commercial refrigeration, so confirm the job type when you call.",
+            "No fee published on the homepage we opened.",
+            "Listed as 24/7, every day",
+            "https://unitedapplianceandair.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Says it has served the Valley for over 30 years; lists refrigerator repair and names Chandler and Sun Lakes in its service areas. Says it gives a written quote in person before starting work. No street address or base city on the site.",
+            "$85 service call, free if you choose the company to do the repair.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Chandler"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    menmax = by_slug.get("menmax-appliance-repair")
+    menmax_note = (f' <a href="{e(href(page, listing_url(menmax)))}">MENMAX Appliance Repair</a> (Peoria) is in our directory and was listed for Chandler earlier, but its own homepage tonight lists Phoenix, Scottsdale, Tempe, Peoria &amp; Surprise, and Gilbert &amp; Mesa as service areas, without Chandler, so it is not in the table; ask when you call.'
+                   if menmax else "")
+    chandler = href(page, "/phoenix/chandler/")
+    mesa_fridge = href(page, "/phoenix/mesa/refrigerator-repair/")
+    scottsdale_fridge = href(page, SCOTTSDALE_FRIDGE_PATH)
+    gilbert = href(page, "/phoenix/gilbert/")
+    tempe = href(page, "/phoenix/tempe/")
+    phx_fridge = href(page, "/phoenix/refrigerator-repair/")
+    phx_ice = href(page, "/phoenix/ice-maker-repair/")
+    sz = href(page, "/best/sub-zero/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Chandler · Phoenix metro, Arizona</p>
+      <h1>Refrigerator repair in Chandler, AZ</h1>
+      <p class="lede">When a refrigerator quits in Chandler, the food comes first and the repair call second. This page covers the food-safety rules, how to tell whether it is your refrigerator or the power (Chandler is split between two electric companies), what Chandler’s hard water can do to an ice maker and dispenser, why a garage fridge struggles here in summer, and the {len(shops)} shops in our directory that list refrigerator repair and name Chandler on their own sites — {len(based)} of them based in Chandler — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 10, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>Chandler has no city electric company; two utilities serve it. The City of Chandler’s energy conservation page lists both APS and SRP as providers that residents can call with energy-use questions. {a("ch_energy", "Source: City of Chandler, energy conservation")}. Your electric bill, or the address lookup on either utility’s site, tells you which one is yours.</p>
+      <ul>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows areas without power, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> its Contact Us page lists an outage hotline of 602-371-3680 or 855-688-2437. {a("aps_contact", "Source: APS, Contact Us")}. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+      <p>If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped.</p>
+
+      <h2>3. Slow dispenser or small ice? Check the water filter first</h2>
+      <p>The City of Chandler’s 2025 Drinking Water Quality Report lists total hardness of 173–288 mg/L, or 10.1–16.8 grains per gallon. {a("ch_ccr", "Source: City of Chandler 2025 Drinking Water Quality Report (PDF)")}. The city’s water quality FAQ gives a wider range for setting a softener, from 5 to 20 grains per gallon, with an average of 16.5. {a("ch_wq_faq", "Source: City of Chandler water quality FAQs")}. Hometech, a Chandler-based shop in the table below, says on its Chandler page that scale buildup in ice makers and refrigerator water lines is behind many of the repairs it makes.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on your usage and water quality it may need to be changed more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, odd-tasting ice or water, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(phx_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>4. Garage or patio refrigerator in a Chandler summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. NOAA’s 1991–2020 climate normals for Phoenix Sky Harbor, the official normals station we use across our Phoenix pages, put the average daily high at 104.2 °F in June, 106.5 °F in July, and 105.1 °F in August, with about 111 days a year at 100 °F or hotter. {a("noaa", "Source: NOAA NCEI monthly normals, Phoenix Sky Harbor (USW00023183)")}. A closed garage is not the same as outdoor air, but if a garage refrigerator struggles only on the hottest afternoons, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage or covered patio; check that before paying for a repair.</p>
+
+      <h2>5. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> if you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>6. Built-in refrigerator? Ask before you book</h2>
+      <p>If you have a built-in refrigerator, ask about it before you book. Hillside’s Chandler page says it services built-in refrigerators in Ocotillo, Fulton Ranch, and other South Chandler neighborhoods; Hometech says it repairs built-in and counter-depth models; and Frost, True Home, and Lux name built-in or premium brands such as Sub-Zero and Viking on their sites. Those are the shops’ own claims, so ask whether the technician has worked on your exact model, and call the manufacturer first if the unit is still under warranty. Our <a href="{e(sz)}">Sub-Zero page</a> lists Phoenix-area shops whose sites mention that brand.</p>
+
+      <h2>7. Shops that list refrigerator repair and name Chandler ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Chandler on its own website, and lists refrigerator repair. We re-checked each shop’s own website on December 10, 2026; fees and hours are copied from those pages and can change, so confirm by phone. Chandler-based shops are listed first. Not ranked.{menmax_note}</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators and Chandler</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>8. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your address.</strong> Shops above that publish a number include Valley Services ($129 diagnostic, waived with repair), Tiger (from $139.95, applied toward the repair), Appliance Care &amp; Repair ($125 dispatch fee, waived with repair), Arizona Freeze and AZ Major ($100 service call), and A-Quality and Valley Wide ($85). Several others say the fee is waived or applied to the repair without giving an amount. Sun Lakes and the Chandler Heights edge can be at the far end of some service areas, so ask about distance. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Get the quote before work starts.</strong> Several shops above say they quote the repair after the diagnosis and before any work. Ask for it in writing, with parts and labor and the warranty terms.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}. Some shops, such as Kaelric above, say they do not do sealed-system work at all.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. If the manufacturer’s authorized technician cannot come for days, ask the manufacturer what it allows in the meantime before paying an independent shop.</li>
+        <li><strong>Searching “refrigerator repair Chandler AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a> (washers, dryers, ovens, and more), <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scottsdale_fridge)}">refrigerator repair in Scottsdale</a>, <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Chandler-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {accessed})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {accessed})</li>
+          <li>{a("ch_energy", "City of Chandler — Energy Conservation (APS and SRP contacts)")}, {a("srp_out", "SRP — Power outages and storm safety")}, and {a("aps_contact", "APS — Contact Us")} (accessed {accessed})</li>
+          <li>{a("ch_ccr", "City of Chandler — 2025 Drinking Water Quality Report (PDF)")} and {a("ch_wq_faq", "City of Chandler — Water quality FAQs")} (accessed {accessed})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {accessed})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {accessed})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Phoenix Sky Harbor (USW00023183), PDF")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Chandler, AZ? Food-safety steps, SRP/APS outage check, hard-water ice maker tips, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Chandler, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Is Chandler on SRP or APS power?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Both. The City of Chandler's energy conservation page lists APS and SRP as providers residents can call with energy-use questions. Check your electric bill. SRP's outage line is (602) 236-8888; APS lists an outage hotline of 602-371-3680 or 855-688-2437."}},
+            {"@type": "Question", "name": "Why is my refrigerator making small ice or dispensing slowly in Chandler?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Check the water filter first. Whirlpool says a clogged or badly installed filter can cause thin or hollow ice, low ice production, and slow dispensing, and that filters may need changing more often than every 6 months depending on water quality. Chandler's 2025 water quality report lists total hardness of 10.1 to 16.8 grains per gallon."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Chandler?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 10, 2026, Valley Services listed a $129 diagnostic waived with repair, Tiger a service charge starting at $139.95 applied toward the repair, Appliance Care & Repair a $125 dispatch fee waived with repair, Arizona Freeze a $100 service call waived if you proceed, AZ Major a $100 service call applied to the repair, and A-Quality and Valley Wide an $85 service charge. Other shops did not publish an amount on the pages we opened. Confirm by phone."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/chandler/", "Chandler"), (CHANDLER_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Chandler, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
 def page_compare() -> None:
     page = "compare/independent-vs-chains/index.html"
     body = f"""
@@ -5939,6 +6258,7 @@ def main() -> None:
     page_murrieta_fridge(); remember("riverside-county/murrieta/refrigerator-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
+    page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
