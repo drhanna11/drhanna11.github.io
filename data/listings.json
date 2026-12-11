@@ -4145,5 +4145,81 @@
         "facts": "family-owned, labor and parts warranty, cities served"
       }
     ]
+  },
+  {
+    "id": "dons-appliances",
+    "name": "Don's Appliances",
+    "slug": "dons-appliances",
+    "citySlug": "riverside-county",
+    "phone": "9515297870",
+    "phoneDisplay": "(951) 529-7870",
+    "website": "https://donsappliancessocal.com/",
+    "email": "service@donsappliancessocal.com",
+    "address": {
+      "street": null,
+      "city": "Murrieta",
+      "state": "CA",
+      "zip": null
+    },
+    "addressNotes": "The website and Nextdoor page list a Murrieta office (951 number) without a street address. The company also has a Long Beach office at (562) 437-6666.",
+    "serviceAreas": [
+      "Murrieta",
+      "Temecula",
+      "Wildomar",
+      "Menifee",
+      "Lake Elsinore",
+      "French Valley",
+      "Winchester",
+      "Canyon Lake"
+    ],
+    "appliances": [
+      "refrigerator",
+      "oven-range",
+      "washer",
+      "dryer",
+      "dishwasher"
+    ],
+    "brands": [],
+    "brandsNote": "The website says it services all major appliance brands, including Whirlpool and Frigidaire. Ask whether your brand is covered when you call.",
+    "hours": "Service hours: Monday–Friday 8:00 a.m.–7:00 p.m.; Saturday depending on availability; Sunday closed. Office hours: Monday–Friday 9:00 a.m.–4:30 p.m. (accessed 2026-12-11; confirm when you call).",
+    "flags": [
+      "family-owned"
+    ],
+    "license": null,
+    "facts": [
+      "The website describes Don's Appliances as family-owned and -operated. The About page says it was founded by Don Muldoon and is carried on by his grandson, Anthony Weidner.",
+      "The website lists a Murrieta office and a Long Beach office, each with its own phone number. The Murrieta page lists Murrieta, Temecula, Wildomar, Menifee, Lake Elsinore, French Valley, Winchester, and Canyon Lake as the communities it serves.",
+      "The website lists repair of refrigerators, stoves and ovens, washers and dryers, and dishwashers, plus heater repair, appliance installation, coin-operated laundry repair, and property-management repair.",
+      "The website says it works on residential and commercial appliances and advertises a 1-year warranty. It lists payment by major credit cards, check, Zelle, and Venmo.",
+      "The Nextdoor business page lists Murrieta, CA, and weekday hours of 9:00 a.m.–4:30 p.m. It says the shop guarantees its service fee for 30 days from the service date, so follow-up work on the same issue in that period has no additional service-visit charge. The shop has not published a dollar amount on the pages we opened.",
+      "The owner replied to our outreach on 2026-12-10 and asked to be listed."
+    ],
+    "sources": [
+      {
+        "url": "https://donsappliancessocal.com/",
+        "accessed": "2026-12-11",
+        "facts": "name, phones, family-owned claim, services, 1-year warranty claim, Murrieta and Long Beach offices"
+      },
+      {
+        "url": "https://donsappliancessocal.com/murrieta/",
+        "accessed": "2026-12-11",
+        "facts": "Murrieta phone, email, communities served"
+      },
+      {
+        "url": "https://donsappliancessocal.com/request-service/",
+        "accessed": "2026-12-11",
+        "facts": "service and office hours, payment methods, brands named (Whirlpool, Frigidaire)"
+      },
+      {
+        "url": "https://donsappliancessocal.com/about/",
+        "accessed": "2026-12-11",
+        "facts": "founder Don Muldoon, grandson Anthony Weidner, services list"
+      },
+      {
+        "url": "https://nextdoor.com/pages/dons-appliances-murrieta-ca/",
+        "accessed": "2026-12-11",
+        "facts": "Murrieta, CA business page, weekday hours, 30-day service-fee guarantee post"
+      }
+    ]
   }
 ]

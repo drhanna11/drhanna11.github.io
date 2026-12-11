@@ -4284,6 +4284,7 @@ def page_murrieta_fridge() -> None:
     """Riverside County city + appliance page: refrigerator repair in Murrieta (shops re-checked on `accessed`)."""
     page = "riverside-county/murrieta/refrigerator-repair/index.html"
     accessed = "2026-12-09"
+    shop_accessed = {"dons-appliances": "2026-12-11"}
     src = {
         "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
         "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
@@ -4318,6 +4319,12 @@ def page_murrieta_fridge() -> None:
             "No amount published on the homepage we opened.",
             "Mon–Fri 8 a.m.–5 p.m.",
             "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Lists refrigerator repair among its services (not cooling or leaking) and names Murrieta, Temecula, Wildomar, Menifee, Lake Elsinore, French Valley, Winchester, and Canyon Lake. Family-owned; also has a Long Beach office. Advertises a 1-year warranty.",
+            "No amount published; its Nextdoor page says the service fee is guaranteed for 30 days, so same-issue follow-up work in that time has no extra service-visit charge.",
+            "Service: Mon–Fri 8 a.m.–7 p.m.; Sat by availability; Sun closed",
+            "https://donsappliancessocal.com/request-service/",
         ),
         "assured-appliance-repair": (
             "Lists refrigerators among the appliances it services and names Murrieta on its list of southwest Riverside County communities. Owner Michael says he is a Temecula Valley native; it strives for same-day or next-day service but says it cannot promise same day every time.",
@@ -4368,7 +4375,7 @@ def page_murrieta_fridge() -> None:
             f'<br><span class="meta">Based in {e(base(l))}</span></th>'
             f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
             f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
-            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(shop_accessed.get(l["slug"], accessed))}</span></td></tr>'
         )
     cards = "".join(listing_card(page, l) for l in shops)
     tims = by_slug.get("tims-fridge-repair")
@@ -4419,7 +4426,7 @@ def page_murrieta_fridge() -> None:
       </ol>
 
       <h2>6. Shops that list refrigerator repair and name Murrieta ({len(shops)})</h2>
-      <p>Every shop below is in our directory, names Murrieta on its own website, and lists refrigerator repair. We re-checked each site on December 9, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Murrieta-based shops are listed first. Not ranked.{tims_note}</p>
+      <p>Every shop below is in our directory, names Murrieta on its own website, and lists refrigerator repair. We re-checked each site on December 9, 2026 (Don’s Appliances on December 11, 2026); fees and hours are copied from those pages and can change, so confirm when you call. Murrieta-based shops are listed first. Not ranked.{tims_note}</p>
       <div class="table-scroll">
       <table>
         <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
@@ -4458,7 +4465,7 @@ def page_murrieta_fridge() -> None:
           <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {acc("wp_cool")})</li>
           <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {acc("epa608")})</li>
           <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
-          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {shop_accessed.get(l["slug"], accessed)})</li>' for l in shops)}
         </ul>
       </section>
     </article>
