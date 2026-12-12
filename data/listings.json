@@ -24,7 +24,8 @@
       "Anthem",
       "Desert Hills",
       "Cave Creek",
-      "Avondale"
+      "Avondale",
+      "Tempe"
     ],
     "appliances": [
       "refrigerator",
@@ -52,6 +53,11 @@
         "url": "https://www.robbysappliancerepair.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, ZIP 85024, hours, owner-operated claim, service areas, appliances mentioned, $75 service fee, same-day claim, veteran/senior discounts, 10 years in the metro"
+      },
+      {
+        "url": "https://www.robbysappliancerepair.com/",
+        "accessed": "2026-12-11",
+        "facts": "Tempe on its Areas We Serve list; $75 service fee waived with repair; hours re-checked"
       }
     ]
   },
@@ -142,7 +148,8 @@
       "Laveen",
       "Desert Ridge",
       "Encanto-Palmcroft",
-      "Sunnyslope"
+      "Sunnyslope",
+      "Tempe"
     ],
     "appliances": [
       "refrigerator",
@@ -176,6 +183,11 @@
         "url": "https://promasteraz.com/phoenix-appliance-repair/",
         "accessed": "2026-11-18",
         "facts": "name, locally owned / not a franchise claim, phone, email, Phoenix service neighborhoods, appliances, brands, same-day before 4 p.m., published diagnostic fee range"
+      },
+      {
+        "url": "https://promasteraz.com/phoenix-appliance-repair/",
+        "accessed": "2026-12-11",
+        "facts": "says that near Phoenix it also covers Tempe; $55–125 diagnostic credited to repair; Mon–Sat 9–6; same-day by 4 p.m."
       }
     ]
   },
@@ -387,7 +399,8 @@
       "Gilbert",
       "Scottsdale",
       "Fountain Hills",
-      "Sun City"
+      "Sun City",
+      "Tempe"
     ],
     "appliances": [
       "refrigerator",
@@ -423,6 +436,11 @@
         "url": "https://applianceworksaz.com/",
         "accessed": "2026-11-18",
         "facts": "name, Phoenix Valley phone, main office address, other Arizona offices and phones, ROC #323128, local Arizona company positioning, appliance types and brands seen in homepage job examples"
+      },
+      {
+        "url": "https://applianceworksaz.com/tempe-appliance-repair/",
+        "accessed": "2026-12-11",
+        "facts": "Tempe service page; fridges among appliances it works on; ROC #323128"
       }
     ]
   },

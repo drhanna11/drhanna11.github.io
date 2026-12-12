@@ -865,6 +865,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
@@ -1375,6 +1376,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Chandler, AZ</h3>
           <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in refrigerator questions, and 21 shops with published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">
+          <h3>Refrigerator repair in Tempe, AZ</h3>
+          <p>Food safety first, an SRP / APS outage check, what renters should do first, hard-water ice maker tips, and 23 shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
           <h3>Independent vs. chains</h3>
           <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
@@ -1656,6 +1661,9 @@ for _key in ("scottsdale", "refrigerator", "ice-maker"):
 for _key in ("chandler", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/chandler/refrigerator-repair/", "Refrigerator repair in Chandler, AZ: SRP/APS outage check, hard-water ice tips, built-in refrigerator questions, local shops"))
+for _key in ("tempe", "refrigerator", "ice-maker"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/tempe/refrigerator-repair/", "Refrigerator repair in Tempe, AZ: SRP/APS outage check, renter tips, hard-water ice tips, local shops"))
 
 
 def related_guides_html(page_file: str, metro_slug: str, key: str) -> str:
@@ -3973,7 +3981,7 @@ def page_mesa_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a> (washers, dryers, ovens, and more), <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a> (washers, dryers, ovens, and more), <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">refrigerator repair in Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Mesa-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -4809,6 +4817,335 @@ def page_chandler_fridge() -> None:
     })
     crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/chandler/", "Chandler"), (CHANDLER_FRIDGE_PATH, "Refrigerator repair")]
     write_page(page, layout(page, "Refrigerator Repair in Chandler, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
+TEMPE_FRIDGE_PATH = "/phoenix/tempe/refrigerator-repair/"
+
+
+def page_tempe_fridge() -> None:
+    """Phoenix city + appliance page: refrigerator repair in Tempe, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/tempe/refrigerator-repair/index.html"
+    accessed = "2026-12-11"
+    src = {
+        "fsis": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration",
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "tp_energy": "https://www.tempe.gov/EnergyResourceHub",
+        "aps_contact": "https://www.aps.com/en/Utility/Contact-Us",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "tp_ccr": "https://www.tempe.gov/ccr",
+        "tp_wq_faq": "https://tempe.gov/government/public-works/water/water-quality/faq-water",
+        "ars1324": "https://www.azleg.gov/ars/33/01324.htm",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_filter2": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Control_Usage_and_Idicator_Lights/Indicator_Alerts_and_Dispenser_Control/Replace_Filter_-_Refrigerator",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "wp_loc": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator",
+        "noaa": "https://www.ncei.noaa.gov/access/services/data/v1?dataTypes=MLY-TMAX-NORMAL,MLY-TMAX-AVGNDS-GRTH100&dataset=normals-monthly-1991-2020&format=pdf&stations=USW00023183",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "epasales": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+    }
+    # General references carried over from the Chandler page (opened 2026-12-10); Tempe sources
+    # and every shop below were opened on `accessed`.
+    src_accessed = {k: "2026-12-10" for k in ("fsis", "outage", "aps_contact", "srp_out", "wp_filter", "wp_filter2", "wp_cool", "wp_loc", "noaa", "epa608", "epasales")}
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    # Only shops re-checked on `accessed` on their own sites, each naming Tempe and listing
+    # refrigerator repair. Tempe-based shops first. Each value: what the site says, the visit fee
+    # it publishes, hours, source URL.
+    checked = {
+        "beyer-appliance-service": (
+            "Tempe repair shop, parts counter, and used-appliance store at 2400 W Southern Ave #101 (85282); says it has been part of the community since 1992 and calls Tempe its home base. Lists refrigerators and freezers, says it offers same-day service, and works with landlords, tenants, and property managers. Shows ROC #342422.",
+            "No fee published on the homepage we opened.",
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "e-and-j-appliance": (
+            "Family-owned Tempe shop at 5010 S Ash Ave #103 (85282); says it has served Tempe since 1982 and lists kitchen and laundry repairs, including refrigerators.",
+            "No fee published on the homepage we opened; 90-day labor warranty, manufacturer warranties on parts.",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/",
+        ),
+        "hometech-appliance-repair": (
+            "Owner-operated Chandler company (451 W Ranch Rd); its Tempe page says owner Joe has more than 20 years of repair experience and does every job himself, lists refrigerator problems from not cooling to leaks and frost, and names South Tempe, Lakeshore, Warner Ranch, Kiwanis Park, and The Lakes. Says hard-water scale is behind many of the repairs it makes.",
+            "No fee amount on the Tempe page we opened; the site has a separate pricing page — ask what the visit includes.",
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/service-areas/tempe/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run business based in Chandler (About Us page); lists refrigerator repair and same-day or next-day service, with a parts-and-service estimate before work begins, and offers free advice over the phone first. Its service list names Tempe and Guadalupe.",
+            "Service charge for travel and diagnosis (amount not published), waived if you go ahead with the complete repair; flat-rate price plus parts; 90-day labor, 1-year parts warranty.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sat–Sun 10 a.m.–3 p.m.",
+            "https://jazzappliancerepair.com/home-appliance-repair/about-us/",
+        ),
+        "valley-services": (
+            "Mesa-based family business; its Tempe page says it sends appliance techs to homes, condos, and rentals all over Tempe, and that same-day visits are usually available. Says appliance techs work Saturday and Sunday and text when they are on the way, with a 3-hour arrival window.",
+            "$129 diagnostic visit, waived if you go ahead with the repair; says a typical repair is around $250, quoted after the diagnostic; $25 off when you book online; 1-year parts and labor warranty.",
+            "Appliance techs work weekends (Tempe page); main site lists appliance repair 7 days, 6 a.m.–9 p.m.",
+            "https://www.azvalleyservices.com/appliance-repair-tempe-az/",
+        ),
+        "true-home-maintenance": (
+            "Mesa HVAC and appliance company (4611 E Virginia St.); lists refrigerators, freezers, and ice makers, names Sub-Zero among brands, and says it offers same-day and 24/7 emergency appliance repair at no additional cost. Its service-area list names Tempe. Shows ROC# 284503.",
+            "No diagnostic amount published on the appliance page we opened; says it gives free estimates.",
+            "Not published on the appliance page (says on-call technicians 24/7)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Homepage says family-owned and operated in Mesa for 30+ years; lists refrigerators and names Tempe among the East Valley cities it serves. No street address published.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://ad-appliance.com/",
+        ),
+        "az-major-appliance": (
+            "Family-owned Gilbert shop; names refrigerator repair among its specialties and Tempe among the areas it serves.",
+            "$100 service call, applied toward the cost of repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company (835 W. Warner Rd.; also HVAC) that lists refrigerator and freezer repair; Tempe is on its South-East Valley list.",
+            "$85 service charge (pricing page); 30-day labor warranty on service calls.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability; Sun closed",
+            "https://www.aqualityrefrigeration.com/pricing",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop; lists refrigerator, freezer, and ice maker repair and names Tempe among its East Valley areas; says usually same-day service and a diagnosis and parts estimate.",
+            "No fee amount published; homepage lists a 90-day labor, 1-year parts warranty.",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "tiger-appliance-repair": (
+            "Family-owned company with several Maricopa County offices; its locations page lists Tempe under the Gilbert office (1330 West Boxwood Ave, (480) 275-7872), says it is factory authorized for leading brands (its claim), and says to call before noon to request same-day service. Shows ROC# 299148. Ask which office will send the technician.",
+            "No fee amount on the locations page we opened; ask about the service charge.",
+            "Mon–Fri 8 a.m.–5 p.m.; weekends and holidays closed",
+            "https://tigermechanical.net/locations/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale-based, family-owned company (10975 E Mary Katherine Dr); its Tempe page lists refrigerator, freezer, and ice maker repair, says it repairs built-in and premium appliances from The Lakes to Warner Ranch and South Tempe, and offers same-day visits when available.",
+            "No fee amount published on the Tempe page; quote before any work; 90-day labor warranty.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/areas/tempe-appliance-repair-services/",
+        ),
+        "all-city-appliance-repair": (
+            "Scottsdale-area company that names Tempe in its service area and says most service calls receive same-day service. The pages we opened do not say who owns it.",
+            "Service call is free with the repair (amount not published); site also advertises 10% off online booking.",
+            "Not published on the pages we opened",
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); says it specializes in refrigerator repair, including ice makers and dispensers, and names Tempe among the cities it serves. Says to call before noon for same-day service.",
+            "$100 service call, waived if you proceed with repairs.",
+            "Not published on the homepage we opened",
+            "https://azfreeze.com/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists refrigerator repair and names Sub-Zero and Wolf among its brands. Lists Tempe among its service areas and shows ROC number 319575.",
+            "No fee published on the homepage we opened.",
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "lux-appliance-care": (
+            "North Phoenix-based, family-owned company; lists refrigerator and freezer repair (built-in, French door, side-by-side) and names Tempe among its service areas. Says it strives to offer same-day service based on availability and gives an upfront estimate before starting.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you go ahead.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned company with Phoenix and Mesa offices; lists Tempe among the cities it dispatches to and covers refrigerators that cannot stay cold.",
+            "$125 dispatch (service) fee, waived if you move forward with the repair (published on its Phoenix storefront page).",
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.; Sun closed",
+            "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+        ),
+        "appliance-works": (
+            "Arizona multi-office company (main office in Phoenix, plus Tucson and Prescott-area numbers) with a Tempe page that calls it a family owned and operated Tempe appliance repair company and lists fridges among the appliances it works on. Shows ROC #323128. Ask which office and technician will come.",
+            "No fee published on the Tempe page we opened.",
+            "Not published on the Tempe page we opened",
+            "https://applianceworksaz.com/tempe-appliance-repair/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Lists Tempe appliance repair with ZIP codes 85281, 85282, 85283, 85284, and 85288, and lists refrigerators among its repairs. Says the team calls to go over the fee before booking and the technician tells you what the repair will cost after the diagnosis. Also has programs for rental portfolios and property managers.",
+            "Fee explained by phone before your visit is confirmed (amount not published on the page we opened).",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/service-areas",
+        ),
+        "valley-wide-appliance-repair": (
+            "Lists refrigerator repair and names Tempe in its service areas. No street address or base city on the site.",
+            "$85 service call, free if you choose the company to do the repair.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "robbys-appliance-repair": (
+            "Owner-operated Phoenix business (ZIP 85024) that lists refrigerator and freezer repair and names Tempe among the areas it serves; says same-day appointments are often available.",
+            "$75 service fee, waived if you get the repair done.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat–Sun 9 a.m.–2 p.m.",
+            "https://www.robbysappliancerepair.com/",
+        ),
+        "promaster-az": (
+            "Phoenix company whose Phoenix page lists refrigerator and freezer repair and says that near Phoenix it also covers Tempe; says same-day service when you call by 4 p.m.",
+            "Diagnostic visit $55–125, which it says comes off your repair bill.",
+            "Mon–Sat 9 a.m.–6 p.m.",
+            "https://promasteraz.com/phoenix-appliance-repair/",
+        ),
+        "menmax-appliance-repair": (
+            "Peoria-based company (85382) whose homepage lists refrigerators and names Tempe among its service areas. Also sells monthly memberships; you do not need one to book a repair.",
+            "No standalone service-call amount on the homepage we opened (membership plans list free diagnostics for members).",
+            "Office Mon–Fri 7 a.m.–7 p.m.; Sat–Sun 8 a.m.–6 p.m.",
+            "https://menmaxrepair.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Tempe"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    tempe = href(page, "/phoenix/tempe/")
+    mesa_fridge = href(page, "/phoenix/mesa/refrigerator-repair/")
+    scottsdale_fridge = href(page, SCOTTSDALE_FRIDGE_PATH)
+    chandler_fridge = href(page, CHANDLER_FRIDGE_PATH)
+    phx_fridge = href(page, "/phoenix/refrigerator-repair/")
+    phx_ice = href(page, "/phoenix/ice-maker-repair/")
+    sz = href(page, "/best/sub-zero/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Tempe · Phoenix metro, Arizona</p>
+      <h1>Refrigerator repair in Tempe, AZ</h1>
+      <p class="lede">When a refrigerator quits in Tempe, protect the food first and book the repair second. This page covers the food-safety rules, how to tell whether it is the refrigerator or the power (Tempe homes can be on SRP or APS), what to do first if you rent, what Tempe’s hard water can do to an ice maker and dispenser, why a garage fridge struggles in summer, and the {len(shops)} shops in our directory that list refrigerator repair and name Tempe on their own sites — {len(based)} of them based in Tempe — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or hear loud electrical buzzing, unplug the refrigerator (or switch off its breaker) and call a technician. Last checked: December 11, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>40 °F is the line.</strong> The USDA says a refrigerator should hold 40 °F or below, and food held above 40 °F for more than 2 hours should not be eaten. An appliance thermometer on a middle shelf tells you where you stand. {a("fsis", "Source: USDA FSIS")}.</li>
+        <li><strong>Keep the doors shut.</strong> FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours without power if the door stays closed, and a full freezer holds a safe temperature for about 48 hours (about 24 hours if half full). {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>When in doubt, throw it out.</strong> The FoodSafety.gov chart lists what to discard after more than 2 hours at 40 °F or above — meat, poultry, seafood, milk, soft cheeses, eggs, cooked leftovers, cut fruit — and what can usually be kept, such as hard cheeses, butter, and uncut produce. Never taste food to decide.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>Tempe does not run its own electric company. The City of Tempe’s Energy Resource Hub lists utility-assistance programs for both SRP and APS customers and links power-outage information for each utility, so check your electric bill to see which one serves your address. {a("tp_energy", "Source: City of Tempe, Energy Resource Hub")}.</p>
+      <ul>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows areas without power, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> its Contact Us page lists an outage hotline of 602-371-3680 or 855-688-2437. {a("aps_contact", "Source: APS, Contact Us")}. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+      <p>If only the refrigerator is dark, check that it is plugged in and that its breaker has not tripped.</p>
+
+      <h2>3. Renting in Tempe? Call the landlord first</h2>
+      <p>If the refrigerator came with your apartment or rental house, tell your landlord or property manager before you book a shop. Arizona’s landlord-tenant law says a landlord must maintain in good and safe working order the appliances the landlord supplied or is required to supply. {a("ars1324", "Source: A.R.S. 33-1324")}. Check your lease for how to report a repair, and get approval in writing if you are told to hire someone yourself. Several shops below say they work with landlords and property managers, including Beyer and Kaelric; Valley Services says it goes to homes, condos, and rentals all over Tempe.</p>
+
+      <h2>4. Slow dispenser or small ice? Check the water filter first</h2>
+      <p>The City of Tempe’s 2025 Consumer Confidence and Water Quality Report lists hardness averaging 211 ppm, or 12.3 grains per gallon, with a range of 177–557 ppm (10.4–32.6 grains per gallon). {a("tp_ccr", "Source: City of Tempe 2025 Water Quality Report")}. The city’s water FAQ says the Verde River supply is higher in hardness and that the blend changes seasonally; to get grains per gallon for a softener or dishwasher setting, divide the mg/L value by 17.1. {a("tp_wq_faq", "Source: City of Tempe water FAQ")}. Hometech says on its Tempe page that scale buildup in ice makers and refrigerator water lines is behind many of the repairs it makes.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed, and says that depending on your usage and water quality it may need to be changed more often. {a("wp_filter2", "Source: Whirlpool, Replace Filter")}. A clogged or badly installed filter can cause thin or hollow ice, low or no ice production, odd-tasting ice or water, and slow dispensing. To test it, note the water flow, remove the filter, and dispense again: if the flow noticeably increases, the filter is clogged or installed wrong. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. That is a cheap thing to rule out before paying for an <a href="{e(phx_ice)}">ice maker repair</a> visit.</p>
+
+      <h2>5. Garage or patio refrigerator in a Tempe summer</h2>
+      <p>Whirlpool says its full-size refrigerators are designed for indoor household use in a location between 55 °F and 110 °F, and that operating outside that range may cause improper temperatures. {a("wp_loc", "Source: Whirlpool, proper location")}. NOAA’s 1991–2020 climate normals for Phoenix Sky Harbor — the official normals station we use across our Phoenix pages, a few miles west of Tempe — put the average daily high at 104.2 °F in June, 106.5 °F in July, and 105.1 °F in August, with about 111 days a year at 100 °F or hotter. {a("noaa", "Source: NOAA NCEI monthly normals, Phoenix Sky Harbor (USW00023183)")}. A closed garage is not the same as outdoor air, but if a garage refrigerator struggles only on the hottest afternoons, the location may be the problem rather than a part. Your owner’s manual says whether your model is rated for a garage or covered patio; check that before paying for a repair.</p>
+
+      <h2>6. Quick checks from Whirlpool’s “Not Cooling” page</h2>
+      <p>Your model may differ, so check your owner’s manual. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Controls:</strong> if you change them, wait at least 24 hours before adjusting again.</li>
+        <li><strong>Just installed or just moved?</strong> Allow 24 hours for the freezer to reach temperature, and check that the doors seal and no packaging is in the way.</li>
+        <li><strong>Air vents:</strong> do not block the vents inside with food packages.</li>
+        <li><strong>Condenser coils:</strong> in a dusty home or one with pets, the coils may need cleaning as often as every other month. Unplug the refrigerator first, remove the base grille, vacuum with a soft brush, and replace the grille.</li>
+        <li><strong>Big grocery run or lots of door openings?</strong> It can take several hours for the temperature to settle after adding a lot of warm food.</li>
+      </ol>
+
+      <h2>7. Shops that list refrigerator repair and name Tempe ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Tempe on its own website, and lists refrigerator repair. We re-checked each shop’s own website on December 11, 2026; fees and hours are copied from those pages and can change, so confirm by phone. Tempe-based shops are listed first. Not ranked. Built-in refrigerator? Hillside’s Tempe page says it repairs built-in and premium appliances, and Frost and True Home name Sub-Zero; see our <a href="{e(sz)}">Sub-Zero page</a> and ask about your exact model.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators and Tempe</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>8. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your address.</strong> Shops above that publish a number include Valley Services ($129 diagnostic, waived with repair), Appliance Care &amp; Repair ($125 dispatch fee, waived with repair), Arizona Freeze and AZ Major ($100 service call), A-Quality and Valley Wide ($85), Robby’s ($75, waived with repair), and ProMaster ($55–125 diagnostic, credited to the repair). Several others say the fee is waived or applied to the repair without giving an amount. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Get the quote before work starts.</strong> Several shops above say they quote the repair after the diagnosis and before any work. Ask for it in writing, with parts and labor and the warranty terms.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}. Ask whether the shop does sealed-system work before you book.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. If the manufacturer’s authorized technician cannot come for days, ask the manufacturer what it allows in the meantime before paying an independent shop.</li>
+        <li><strong>Searching “refrigerator repair Tempe AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(tempe)}">Tempe directory page</a> (washers, dryers, dishwashers, and more), <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scottsdale_fridge)}">refrigerator repair in Scottsdale</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p class="note">Run a Tempe-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("fsis", "USDA FSIS — Refrigeration &amp; Food Safety")} (accessed {acc("fsis")})</li>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {acc("outage")})</li>
+          <li>{a("tp_energy", "City of Tempe — Energy Resource Hub (SRP and APS programs and outage links)")} (accessed {acc("tp_energy")}); {a("srp_out", "SRP — Power outages and storm safety")} and {a("aps_contact", "APS — Contact Us")} (accessed {acc("srp_out")})</li>
+          <li>{a("ars1324", "Arizona Revised Statutes 33-1324 — Landlord to maintain fit premises")} (accessed {acc("ars1324")})</li>
+          <li>{a("tp_ccr", "City of Tempe — 2025 Consumer Confidence and Water Quality Report")} and {a("tp_wq_faq", "City of Tempe — Water FAQ")} (accessed {acc("tp_ccr")})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} and {a("wp_filter2", "Replace Filter")} (accessed {acc("wp_filter")})</li>
+          <li>{a("wp_loc", "Whirlpool Product Help — Proper location and environment for a refrigerator")} (accessed {acc("wp_loc")})</li>
+          <li>{a("noaa", "NOAA NCEI — 1991–2020 monthly normals, Phoenix Sky Harbor (USW00023183), PDF")} (accessed {acc("noaa")})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {acc("wp_cool")})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} and {a("epasales", "Refrigerant Sales Restriction")} (accessed {acc("epa608")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, Tempe service area, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Tempe, AZ? Food-safety steps, SRP/APS outage check, renter tips, hard-water ice maker fixes, and {len(shops)} local shops with published fees.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Tempe, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How long is food safe if my refrigerator stops cooling?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The USDA says food held above 40 °F for more than 2 hours should not be eaten. FoodSafety.gov says a closed refrigerator keeps food safe for up to 4 hours without power, and a full freezer about 48 hours (24 if half full). Use an appliance thermometer and keep the doors shut."}},
+            {"@type": "Question", "name": "Is Tempe on SRP or APS power?",
+             "acceptedAnswer": {"@type": "Answer", "text": "It depends on your address. The City of Tempe's Energy Resource Hub lists programs and outage information for both SRP and APS customers. Check your electric bill. SRP's outage line is (602) 236-8888; APS lists an outage hotline of 602-371-3680 or 855-688-2437."}},
+            {"@type": "Question", "name": "My rental's refrigerator broke in Tempe. Who pays for the repair?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Tell your landlord or property manager first. Arizona law (A.R.S. 33-1324) says a landlord must maintain in good and safe working order the appliances the landlord supplied or is required to supply. Check your lease and get approval in writing before hiring a shop yourself."}},
+            {"@type": "Question", "name": "What does a refrigerator service call cost in Tempe?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 11, 2026, Valley Services listed a $129 diagnostic waived with repair, Appliance Care & Repair a $125 dispatch fee waived with repair, Arizona Freeze and AZ Major a $100 service call, A-Quality and Valley Wide $85, Robby's $75 waived with repair, and ProMaster a $55–125 diagnostic credited to the repair. Other shops did not publish an amount on the pages we opened. Confirm by phone."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/tempe/", "Tempe"), (TEMPE_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Tempe, AZ: Local Shops & Fees",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 
@@ -6266,6 +6603,7 @@ def main() -> None:
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
+    page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
