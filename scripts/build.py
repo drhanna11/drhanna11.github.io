@@ -1627,11 +1627,27 @@ DIY_APPLIANCE_GUIDE = {
 }
 
 
+DIY_APPLIANCE_EXTRA = {
+    "dryer": [("/diy/dryer-drum-not-turning/", "dryer drum not turning or squealing")],
+    "oven-range": [("/diy/oven-bake-igniter-replacement/", "gas oven bake igniter replacement"),
+                   ("/diy/electric-oven-not-heating/", "electric oven not heating")],
+}
+
+
 def diy_link_html(page_file: str, app_slug: str = "") -> str:
-    guide = DIY_APPLIANCE_GUIDE.get(app_slug)
+    guides = []
+    g = DIY_APPLIANCE_GUIDE.get(app_slug)
+    if g:
+        guides.append(g)
+    guides += DIY_APPLIANCE_EXTRA.get(app_slug, [])
     extra = ""
-    if guide:
-        extra = f' Start with our guide to <a href="{e(href(page_file, guide[0]))}">{e(guide[1])}</a>.'
+    if guides:
+        links = [f'<a href="{e(href(page_file, gp))}">{e(gl)}</a>' for gp, gl in guides]
+        if len(links) == 1:
+            joined = links[0]
+        else:
+            joined = ", ".join(links[:-1]) + " or " + links[-1]
+        extra = f' Start with our guide to {joined}.'
     return (f'<p class="note">Need a DIY fix? Our <a href="{e(href(page_file, "/diy/"))}">DIY repair guides</a> '
             f'walk through simple repairs and say when to stop and call a technician.{extra}</p>')
 
@@ -5865,7 +5881,7 @@ def page_diy_hub() -> None:
       <p>Browse independent, locally owned shops in the <a href="{e(phx)}">Phoenix, AZ directory</a> or the <a href="{e(rc)}">Riverside County, CA directory</a>. If a repair site looks local but you cannot find a street address, read how to <a href="{e(href(page, LEADMILL_PATH))}">spot a lead-generation site</a>.</p>
     </article>
     """
-    desc = fit_seo("DIY appliance repair guides with safety steps, parts lists and clear 'when to call a pro' advice: dryer, dishwasher, washer, ice maker and refrigerator.", 155)
+    desc = fit_seo("DIY appliance repair guides with safety steps, parts lists and clear 'when to call a pro' advice: dryer, dishwasher, washer, ice maker, refrigerator, gas and electric oven.", 155)
     schema = ld_json({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -6050,6 +6066,11 @@ DIY_DISHWASHER_PATH = "/diy/dishwasher-not-draining/"
 DIY_WASHER_PATH = "/diy/washer-not-draining/"
 DIY_ICEMAKER_PATH = "/diy/ice-maker-not-working/"
 DIY_FRIDGE_PATH = "/diy/refrigerator-not-cooling/"
+DIY_BAKEIGNITER_PATH = "/diy/oven-bake-igniter-replacement/"
+DIY_DRYERDRUM_PATH = "/diy/dryer-drum-not-turning/"
+DIY_BAKEELEMENT_PATH = "/diy/electric-oven-not-heating/"
+DIY_NEW2_UPDATED = "2026-12-13"
+DIY_NEW2_LABEL = "December 13, 2026"
 DIY_NEW_UPDATED = "2026-12-06"
 DIY_NEW_UPDATED_LABEL = "December 6, 2026"
 
@@ -6074,6 +6095,18 @@ DIY_GUIDES = [
      "h1": "Refrigerator not cooling: coils, airflow, fan, and where DIY stops",
      "blurb": "Warm food and a cold freezer, or a fridge that just will not keep up. Check the settings, vents, door seal and coils, then the evaporator fan, and stop at the sealed system.",
      "meta": "Household refrigerators · Easy to medium · about 30 minutes to 2 hours"},
+    {"slug": "oven-bake-igniter-replacement", "path": DIY_BAKEIGNITER_PATH, "title": "Gas oven bake igniter replacement",
+     "h1": "Gas oven not heating: test and replace the bake igniter",
+     "blurb": "The oven clicks or glows but never lights, or takes forever to heat. Watch the glow, test the igniter with the power off, and swap it with the gas and power shut off.",
+     "meta": "Gas ovens and ranges · Easy to medium · about 30 to 60 minutes"},
+    {"slug": "dryer-drum-not-turning", "path": DIY_DRYERDRUM_PATH, "title": "Dryer drum not turning or squealing",
+     "h1": "Dryer drum not turning or squealing: replace the belt, idler pulley or rollers",
+     "blurb": "The motor runs but the drum will not turn, or the dryer squeals and thumps. Check the belt, idler pulley and rollers, and replace what is worn.",
+     "meta": "Electric and gas dryers · Easy to medium · about 1 to 2 hours"},
+    {"slug": "electric-oven-not-heating", "path": DIY_BAKEELEMENT_PATH, "title": "Electric oven not heating",
+     "h1": "Electric oven not heating: test and replace the bake element",
+     "blurb": "The oven is on but stays cool. Check the range's power, inspect and test the bake element with the power off, and replace it if it has failed.",
+     "meta": "Electric ovens and ranges · Easy · about 15 to 60 minutes"},
 ]
 DIY_GUIDE_BY_SLUG = {g["slug"]: g for g in DIY_GUIDES}
 
@@ -6104,7 +6137,8 @@ def diy_hire_html(page: str, app_slug: str, app_label: str) -> str:
     )
 
 
-def diy_write_guide(page, path, seo_title, h1, desc, body, steps, tools, supplies, faqs, howto_name, total_time):
+def diy_write_guide(page, path, seo_title, h1, desc, body, steps, tools, supplies, faqs, howto_name, total_time, updated=None):
+    updated = updated or DIY_NEW_UPDATED
     howto = ld_json({
         "@context": "https://schema.org",
         "@type": "HowTo",
@@ -6120,8 +6154,8 @@ def diy_write_guide(page, path, seo_title, h1, desc, body, steps, tools, supplie
         "@type": "Article",
         "headline": h1,
         "description": desc,
-        "datePublished": DIY_NEW_UPDATED,
-        "dateModified": DIY_NEW_UPDATED,
+        "datePublished": updated,
+        "dateModified": updated,
         "mainEntityOfPage": absolute_url(path),
         "author": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
         "publisher": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
@@ -6789,6 +6823,461 @@ def remember(page_file: str) -> None:
         SITEMAP_PATHS.append("/" + str(Path(page_file).parent).replace("\\", "/") + "/")
 
 
+
+def page_diy_bake_igniter() -> None:
+    page = "diy/oven-bake-igniter-replacement/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "rc": "https://diy.repairclinic.com/determine-why-your-gas-oven-isnt-heating-up/",
+        "ps": "https://www.partselect.com/blog/fix-igniter-problems-in-a-gas-oven/",
+        "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-gas-range-oven-igniter",
+        "part": "https://www.partselect.com/PS11747217-Whirlpool-WP9758079-Range-Bake-Igniter.htm",
+        "roch": "https://www.rochesterappliance.com/blog/most-replaced-appliance-parts",
+        "scg": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "swg": "https://www.swgas.com/en/safety",
+        "app": "https://www.appliancepartspros.com/b/how-to-replace-a-dryer-belt-when-your-drum-won-t-spin/",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    elec = href(page, DIY_BAKEELEMENT_PATH)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Gas ovens and ranges</p>
+      <h1>Gas oven not heating: test and replace the bake igniter</h1>
+      <p class="lede">Your gas oven clicks or glows but never lights, or it takes many minutes to get hot. In most gas ovens the culprit is the bake igniter (often called the glow bar): it still glows, but it has weakened and no longer draws enough current to open the gas safety valve. This guide shows how to confirm that, and how to swap the part safely. It is written for glow-bar style igniters, and it is model specific, so match the part to your range. If you have an electric oven, read the <a href="{e(elec)}">electric oven not heating guide</a> instead.</p>
+      <p class="meta">Gas ovens and ranges with a hot-surface (glow-bar) bake igniter · Easy to medium · about 30 to 60 minutes · Last updated {DIY_NEW2_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>If you smell gas, do not touch switches or try to fix anything.</strong> Get everyone outside and call from a safe place. SoCalGas (Riverside County) says to leave the area and call 1-800-427-2200, and to call 911 if there is damage or a leak that may endanger people ({x("scg", "SoCalGas")}). Southwest Gas (Phoenix area) says to call 911 and 877-860-6020 ({x("swg", "Southwest Gas")}).</li>
+        <li><strong>Cut both the electricity and the gas before you open the oven.</strong> Sears PartsDirect says to shut off the oven's breaker (or unplug a freestanding range) and turn the gas shut-off valve to the off position. PartSelect says the valve is usually behind or beneath the oven.</li>
+        <li><strong>This guide replaces the igniter only.</strong> Do not repair or remove the gas safety valve, burner, or gas line. Those are gas-system parts for a technician. Rochester Appliance, a repair shop that sells these parts, recommends a technician for igniter and gas valve work, so use your own judgment about whether this job is right for you.</li>
+        <li><strong>Do not test voltage on a live oven.</strong> Some guides include a live voltage test with the oven powered. We leave that to a technician and stick to the tests that are done with the power off.</li>
+        <li>Let the oven cool completely. Wear work gloves, because the sheet metal inside is sharp.</li>
+        <li>Do not touch the new igniter's electrode with your fingers. Sears PartsDirect warns the oil from your skin can cause it to fail early.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Watch it light.</strong> Remove any cover or shield over the igniter and burner tube, turn the oven on to bake, and watch. RepairClinic says that if the igniter glows but the burner has not lit after 90 seconds, there is a high probability the igniter has weakened and should be replaced. If it does not glow at all, test it.</li>
+        <li><strong>Check the symptoms.</strong> PartSelect lists no glow, a delay between turning the oven on and a flame, uneven cooking, and clicking or popping during ignition as signs of a failing igniter. Visible cracks or heavy burnt-on buildup are also signs.</li>
+        <li><strong>Check that gas is reaching the range.</strong> If the cooktop burners light normally, gas is getting to the range. If nothing in the kitchen lights, call your gas utility.</li>
+        <li><strong>Does the broiler work?</strong> Many gas ranges have separate bake and broil igniters (RepairClinic refers to the bake or broil igniter). If the broiler lights but the oven will not bake, the bake igniter is the likely one.</li>
+        <li><strong>Find your full model number</strong> (usually on a label inside the oven frame, a door frame or the back). Igniters differ by model in shape, bracket and plug, and a wrong part is the most common reason a repair fails.</li>
+        <li><strong>Gather tools:</strong> a nut driver, work gloves, a flashlight, a phone to photograph the wiring, and a multimeter if you want to test the old igniter.</li>
+      </ol>
+      <p>For perspective, Rochester Appliance sorted 3,030 range failures from its 2014 to September 2026 service calls and found the igniter was the failed part in 33% of them, the most common of any range part. It describes the typical symptom as the oven glowing orange and then never lighting, or taking several minutes to start. That is one shop's data in one region, but it matches what the repair-parts sites describe ({x("roch", "Rochester Appliance")}).</p>
+
+      <h2>Tools and supplies</h2>
+      <p>Most of this is already in a toolbox. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves")}</li>
+        <li>{amazon_product_html("nut-driver", "Sears PartsDirect lists a 1/4-inch nut driver for this job. Some models use a different size, so check yours.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the oven floor while both hands are busy.")}</li>
+        <li>{amazon_product_html("multimeter", "Optional. Tests the old igniter for a complete circuit, with the power off.")}</li>
+        <li class="diy-plain">A replacement bake igniter matched to your model</li>
+        <li class="diy-plain">A phone to photograph the wires before you disconnect them</li>
+        <li class="diy-plain">Ceramic wire nuts, only if your new igniter's plug does not fit and you decide to splice (see Step 6)</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Cut the power and the gas</h3>
+      <p>Switch off the oven's breaker, or unplug a freestanding range at the wall. Turn the gas shut-off valve for the range to the off position. Wear work gloves (Sears PartsDirect).</p>
+
+      <h3 id="step-2">Step 2. Open the oven and reach the igniter</h3>
+      <p>Take out the oven racks. Remove the screws at the back of the bottom oven panel, lift the back slightly and push it back to free it from its retaining lip, tip a front corner down, and work the panel out (Sears PartsDirect). If the door is in your way, your owner's manual shows how to remove it, and you may need a helper. Some models have a burner cover or flame spreader that has to come off first, so go by your manual. Photograph how the igniter, its wires and its bracket sit before you touch anything.</p>
+
+      <h3 id="step-3">Step 3. Clean it and inspect it</h3>
+      <p>PartSelect says to brush off food and grease gently with a soft brush or compressed air, and never to use water or liquid cleaner on the igniter. Clean the small hole beside it with a wooden toothpick. If the igniter is cracked or the buildup will not come off, replace it. If cleaning is all it needed, it should glow red-hot when you test it in Step 7.</p>
+
+      <h3 id="step-4">Step 4. Test the old igniter (power off)</h3>
+      <p>Disconnect the igniter's plug from the wire harness by pressing the locking tabs. Set a multimeter to its lowest ohms setting and touch one probe to each igniter terminal or wire. RepairClinic says a working igniter reads about 80 to 180 ohms. A reading that barely changes means a burned-out igniter. PartSelect says to compare the reading with your oven manual's specification if it has one.</p>
+      <p class="note">A normal reading does not clear the igniter. A weak igniter can still show resistance and glow while drawing too little current to open the safety valve, which is why the 90-second watch test in the checklist matters. If it glows but never lights the burner, replacing it is the usual next step (RepairClinic). If a brand-new igniter behaves the same way, stop and call a technician.</p>
+
+      <h3 id="step-5">Step 5. Remove the old igniter</h3>
+      <p>Note how the igniter's electrode overlaps the holes in the burner. Remove the screws that hold the bracket to the burner (Sears PartsDirect says two hex-head screws, with a 1/4-inch nut driver, on its example). Pull the igniter out. On wall ovens and drop-in ovens, Sears PartsDirect says you may have to pull the oven out of the cabinet to reach the plug, and that you should have a helper. If that is your oven, consider hiring a pro.</p>
+
+      <h3 id="step-6">Step 6. Install the new igniter</h3>
+      <p>Hold the new igniter by its base and do not touch the electrode. Plug it into the harness, and line up its holes with the bracket so the electrode overlaps the burner holes the way the old one did. Tighten the screws firmly and push the wires down and away from the burner (Sears PartsDirect). The plug should match. Sears PartsDirect notes that if it does not, you can cut off both plugs and join the wires with ceramic wire nuts, because plastic ones cannot take the heat. We would rather you return the part and order one that fits your model. Photos from Step 2 show where each wire goes.</p>
+
+      <h3 id="step-7">Step 7. Reassemble, restore, and test</h3>
+      <p>Put the bottom panel and racks back. Open the gas shut-off valve and switch the breaker back on or plug the range in. Set the oven to bake and watch. PartSelect says the new igniter should begin to glow red-hot, and the burner should then light. If the burner has not lit after 90 seconds, or you smell gas at any point, turn the oven off, shut the gas valve, leave the area if you smell gas, and call a pro.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number on the seller's lookup. Igniters that look alike use different plugs and brackets. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Range bake igniter (Whirlpool, Maytag, Kenmore, Amana)</td><td>WP9758079 (replaces AP6013984, 9758079, WP9758079VP)</td><td>$48.45 on PartSelect, listed in stock on December 13, 2026. PartSelect rates the repair really easy at 30 to 60 minutes. This is one example, not a typical price for every range. {x("part", "PartSelect listing")}</td></tr>
+          <tr><td>Other brands (GE, Frigidaire, Samsung, LG)</td><td>Varies by model</td><td>Look up with your model number. Some use a flat-style igniter kit rather than a bar.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. This one was seen on December 13, 2026 and is not a quote or a promise of the lowest price.</p>
+
+      <h2>Keep it from happening again</h2>
+      <ul>
+        <li>Wipe up spills and keep grease and baked-on food off the bottom of the oven, away from the igniter and burner holes.</li>
+        <li>Use only a soft brush or compressed air on the igniter, never water or cleaner (PartSelect).</li>
+        <li>Do not touch the igniter's electrode when you clean or replace it (Sears PartsDirect).</li>
+      </ul>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>You smell gas, or you are not comfortable shutting off and restoring the gas valve yourself.</li>
+        <li>The new igniter glows but the burner still does not light. That points to the gas safety valve, a control or another part, which are technician jobs (RepairClinic).</li>
+        <li>The igniter does not glow and a new one does not either, so the power to it is the problem (RepairClinic lists the thermal fuse, temperature sensor, thermostat or control board).</li>
+        <li>The flame is yellow or flickering. AppliancePartsPros says that is a sign of incomplete combustion that should be fixed, not ignored ({x("app", "AppliancePartsPros")}).</li>
+        <li>It is a wall or drop-in oven that has to be pulled out of the cabinet.</li>
+        <li>The plug on the new igniter does not match, or any wire looks scorched or melted.</li>
+        <li>The range is under warranty or you rent. A landlord should arrange the repair.</li>
+      </ul>
+      {diy_hire_html(page, "oven-range", "oven and range")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>My gas oven glows but will not light. Is it the igniter?</h3>
+      <p>Very often, yes. RepairClinic says an igniter that glows but has not lit the burner after 90 seconds has probably weakened, because it no longer draws enough current to open the safety valve. Rochester Appliance says the same pattern, and calls the igniter the most common failed part on gas ranges in its records.</p>
+      <h3>Why does my oven take so long to heat?</h3>
+      <p>PartSelect lists a delay between turning the oven on and a flame as a sign of a struggling igniter. Rochester Appliance describes igniters that take several minutes to start. A weak igniter is one cause, so also check the oven's temperature sensor and control if a new igniter does not fix it.</p>
+      <h3>Can I replace a gas oven igniter myself?</h3>
+      <p>Repair sites such as Sears PartsDirect and PartSelect publish this as a do-it-yourself repair taking under an hour, and the part is held on by two screws and a plug. It does involve a gas appliance, so shut off the gas and power first, leave the gas valve and gas line alone, and call a pro if you are unsure. Rochester Appliance recommends a technician for igniter work.</p>
+      <h3>Are igniters universal?</h3>
+      <p>No. Shape, bracket, plug and rating vary by model. Use your full model number, and buy an OEM or model-matched part.</p>
+
+      {diy_related_html(page, "oven-bake-igniter-replacement", ["electric-oven-not-heating", "dryer-not-heating"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("rc", "RepairClinic: Why Is My Gas Oven Not Heating Up?")}: how the igniter and safety valve work, the 90-second glow test, the 80 to 180 ohm continuity range</li>
+        <li>{x("ps", "PartSelect: How to Fix Igniter Problems in Your Gas Oven")}: signs of a bad igniter, cleaning, testing and replacing, gas and power shutoff</li>
+        <li>{x("sears", "Sears PartsDirect: How to replace a gas range oven igniter")}: tools, step-by-step, electrode warning, wall-oven note</li>
+        <li>{x("part", "PartSelect: Whirlpool WP9758079 range bake igniter")}: example part number, cross-references and price (December 13, 2026)</li>
+        <li>{x("roch", "Rochester Appliance: the parts we replace most")}: igniter share of range failures and symptoms</li>
+        <li>{x("scg", "SoCalGas: Natural Gas Leaks")} and {x("swg", "Southwest Gas: Home and Business Safety")}: what to do and who to call if you smell gas</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and gas, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Gas oven glows or clicks but won't light, or heats slowly? Test and replace the bake igniter (glow bar). Safety steps, tools, part cost example and when to call a pro.", 155)
+    steps = [
+        ("Cut the power and the gas", "Switch off the oven breaker or unplug the range, and turn the gas shut-off valve off."),
+        ("Open the oven and reach the igniter", "Remove the racks and bottom panel, and photograph the igniter, wires and bracket."),
+        ("Clean it and inspect it", "Brush off debris gently with a soft brush or compressed air. Never use water or cleaner on the igniter."),
+        ("Test the old igniter with the power off", "Check the igniter's resistance with a multimeter and compare it with your manual or the 80 to 180 ohm range one repair site gives."),
+        ("Remove the old igniter", "Unplug it from the wire harness and remove the bracket screws."),
+        ("Install the new igniter", "Match the part to your model, do not touch the electrode, and line it up over the burner holes."),
+        ("Reassemble, restore, and test", "Restore gas and power, set the oven to bake, and watch for a glow and a lit burner within about 90 seconds."),
+    ]
+    faqs = [
+        ("My gas oven glows but will not light. Is it the igniter?", "Very often. An igniter that glows but has not lit the burner after 90 seconds has probably weakened, because it no longer draws enough current to open the gas safety valve."),
+        ("Why does my oven take so long to heat?", "A delay between turning the oven on and a flame is a sign of a struggling igniter. If a new igniter does not fix it, the temperature sensor or control may be at fault."),
+        ("Can I replace a gas oven igniter myself?", "Repair-parts sites publish it as a do-it-yourself job taking under an hour, but it involves a gas appliance. Shut off the gas and power first, leave the gas valve and line alone, and call a pro if you are unsure."),
+        ("Are igniters universal?", "No. Shape, bracket, plug and rating vary by model, so use your full model number."),
+    ]
+    diy_write_guide(page, DIY_BAKEIGNITER_PATH, "Gas Oven Not Heating? DIY Fix: Replace the Bake Igniter", "Gas oven not heating: test and replace the bake igniter", desc, body, steps,
+                    ["Work gloves", "Nut driver", "Headlamp", "Digital multimeter"],
+                    ["Replacement bake igniter (for example WP9758079, model-matched)"], faqs,
+                    "How to replace a gas oven bake igniter", "PT1H", updated=DIY_NEW2_UPDATED)
+
+
+def page_diy_dryer_drum() -> None:
+    page = "diy/dryer-drum-not-turning/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "belt": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-dryer-drive-belt",
+        "idler": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-dryer-idler-pulley",
+        "app": "https://www.appliancepartspros.com/b/how-to-replace-a-dryer-belt-when-your-drum-won-t-spin/",
+        "roch": "https://www.rochesterappliance.com/blog/most-replaced-appliance-parts",
+        "pbelt": "https://www.partselect.com/Whirlpool-Dryer-Belts.htm",
+        "pidler": "https://www.partselect.com/PS11743765-Whirlpool-WP691366-Dryer-Idler-Pulley-Assembly.htm",
+        "proller": "https://www.partselect.com/PS11749648-Whirlpool-WPW10177428-Dryer-Drum-Support-Roller-w-Axle.htm",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    heat = href(page, DIY_DRYER_PATH)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Dryers</p>
+      <h1>Dryer drum not turning or squealing: replace the belt, idler pulley or rollers</h1>
+      <p class="lede">The motor hums but the drum will not turn, or the dryer squeals, thumps or rumbles while it tumbles. These are wear parts: the drive belt, the spring-loaded idler pulley that keeps it tight, and the rollers the drum rides on. They are cheap, they come out in the same session, and the job is a good first dryer repair. If your dryer spins but does not get hot, see the <a href="{e(heat)}">dryer not heating guide</a> instead.</p>
+      <p class="meta">Electric and gas dryers (belt-driven) · Easy to medium · about 1 to 2 hours · Last updated {DIY_NEW2_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the dryer before you remove any panel.</strong> Sears PartsDirect also says to shut off the gas on a gas dryer.</li>
+        <li><strong>Gas dryers: replacing a belt does not involve the gas parts, so leave them alone.</strong> Do not pull or kink the flexible gas line when you move the dryer. If you smell gas at any point, leave the home and call your gas utility or 911 from outside (AppliancePartsPros gives the same advice).</li>
+        <li>Wear work gloves. The metal edges inside a dryer cabinet are sharp.</li>
+        <li>The front panel is heavier than it looks. AppliancePartsPros says to support it as you take out the last screw.</li>
+        <li>Never lubricate a noisy idler pulley. Sears PartsDirect says machine oil collects dust and makes it worse. Replace it.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Match the symptom.</strong> AppliancePartsPros lists these signs of a failed belt: the motor runs but the drum will not turn, loud thumping or squealing before the drum stops, a drum that spins freely by hand, rubber fragments inside the cabinet, and a dryer that shuts off right after starting (some models have a belt switch that cuts power when the belt breaks).</li>
+        <li><strong>Squealing or rumbling, but the drum still turns?</strong> That points to the idler pulley (squeals or squeaks, per Sears PartsDirect) or worn drum rollers. Rochester Appliance says to replace the pulley and rollers as a set.</li>
+        <li><strong>Confirm the belt by looking.</strong> Sears PartsDirect says you can check for a broken belt by lifting the top and looking.</li>
+        <li><strong>Find your full model number and check the access.</strong> Many dryers open at the top and front. AppliancePartsPros says some Samsung and LG dryers open from the rear instead. Belts are not universal: length, width and ribs vary by model.</li>
+        <li><strong>Plan to clean it out.</strong> Both Sears PartsDirect and AppliancePartsPros say to vacuum the lint while the dryer is open, and AppliancePartsPros says to clean the vent connection while you are behind it. Our <a href="{e(heat)}">dryer not heating guide</a> covers vent cleaning.</li>
+      </ol>
+      <p>For context, Rochester Appliance sorted 5,585 dryer failures from its 2014 to September 2026 service calls. The drive belt was the failed part in 19%, the idler pulley in 12%, the drum rollers in 11% and the thermal fuse in 10%. That is one shop's data in one region, but it shows these wear parts are among the most common dryer repairs ({x("roch", "Rochester Appliance")}).</p>
+
+      <h2>Tools and supplies</h2>
+      <p>Most are common household tools. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves")}</li>
+        <li>{amazon_product_html("nut-driver", "Repair guides for these dryers list 1/4 in. and 5/16 in. nut drivers.")}</li>
+        <li>{amazon_product_html("putty-knife", "Releases the top panel clips on dryers that have them.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the cabinet while both hands are busy.")}</li>
+        <li class="diy-plain">A Phillips screwdriver and a slot screwdriver</li>
+        <li class="diy-plain">A vacuum or shop vac</li>
+        <li class="diy-plain">A phone to photograph the belt path before you remove it</li>
+        <li class="diy-plain">The replacement belt, plus an idler pulley and drum rollers if they are worn (model-matched)</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Unplug the dryer</h3>
+      <p>Unplug the dryer, and shut off the gas on a gas dryer. Pull it out far enough to work comfortably, without stretching the cord or the gas line, and disconnect the vent duct from the back if you can reach it (AppliancePartsPros).</p>
+
+      <h3 id="step-2">Step 2. Open the cabinet</h3>
+      <p>On a typical top-lint-screen dryer, Sears PartsDirect says to pull out the lint screen, remove the two screws that hold the lint screen housing to the top, push a putty knife under the front corners to release the clips, and lift the top and prop it against the wall. Next, unplug the door switch's wire harness (release its locking tab with a slot screwdriver), remove the front panel's mounting screws, and lift the panel off its bottom hangers. Your model may differ, so use its manual or a model-specific video.</p>
+
+      <h3 id="step-3">Step 3. Look at the belt, the idler pulley and the rollers</h3>
+      <p>Take a photo of how the belt wraps around the motor pulley and idler pulley. Sears PartsDirect says to take that photo before you release anything. Check the belt for a break or heavy wear. Check the idler pulley for a rough or wobbling wheel, and spin each drum support roller by hand. AppliancePartsPros says rollers that are worn flat or do not spin freely should be replaced, because worn rollers put extra stress on a new belt.</p>
+
+      <h3 id="step-4">Step 4. Remove the old parts</h3>
+      <p>If the belt is intact, push the idler pulley toward the motor to release tension and slip the belt off. Lift the drum slightly and pull the belt out, along with any pieces of a broken one (AppliancePartsPros). To replace the idler pulley, push it aside to release the belt, then pull it out of its bracket (Sears PartsDirect). For the rollers, follow your model's guide, as the mounting differs by brand.</p>
+
+      <h3 id="step-5">Step 5. Install the new belt, idler pulley and rollers</h3>
+      <p>Seat any new rollers and the idler pulley first. Lay the new belt around the drum in the same orientation as the old one, sitting in the track the old belt wore, and set the drum back on its rollers. Lift the front of the drum, thread the belt through the idler pulley, push the pulley toward the motor to loosen it, and loop the belt over the motor pulley (Sears PartsDirect). Turn the drum by hand one full turn. The belt should track smoothly without riding off to one side (AppliancePartsPros). If it slips off or the routing differs from your photo, stop and check before you close it up.</p>
+
+      <h3 id="step-6">Step 6. Vacuum and reassemble</h3>
+      <p>Vacuum the lint out of the cabinet. Hang the front panel on its bottom hangers, replace its screws, plug the door switch harness back in until its tab locks, lower the top panel until it snaps, and replace the lint screen housing screws and the lint screen (Sears PartsDirect). Reconnect the vent and slide the dryer back without crushing the duct.</p>
+
+      <h3 id="step-7">Step 7. Test</h3>
+      <p>Restore the power (and the gas on a gas dryer). AppliancePartsPros suggests running a timed no-heat cycle for a couple of minutes and listening for a smooth motor and a steady drum with no squealing, thumping or rubbing. Then run a heated cycle with a few towels for about ten minutes and check that they are warm and tumbling. If the drum turns but the dryer does not heat, that is a separate problem.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number on the seller's lookup. Belts, pulleys and rollers are not interchangeable between models. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Drive belt (Whirlpool multi-rib, 92-1/4 in.)</td><td>Varies by model</td><td>$15.00 on PartSelect's Whirlpool dryer belt page, listed in stock on December 13, 2026. That page lists "drum not spinning" and "noisy" as what the belt fixes. One example belt, not every dryer. {x("pbelt", "PartSelect listing")}</td></tr>
+          <tr><td>Idler pulley assembly (Kenmore, Whirlpool, KitchenAid, Roper)</td><td>WP691366</td><td>$16.07 on PartSelect, listed in stock on December 13, 2026. PartSelect says to consider replacing the belt at the same time. {x("pidler", "PartSelect listing")}</td></tr>
+          <tr><td>Drum support roller with axle (Amana, Maytag, Samsung, Whirlpool)</td><td>WPW10177428 (replaces AP6016361, 35001136, DC97-07523A, W10177428)</td><td>$61.55 each, sold individually, on PartSelect, listed in stock on December 13, 2026. {x("proller", "PartSelect listing")}</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. These were seen on December 13, 2026 and are not quotes or a promise of the lowest price.</p>
+
+      <h2>Keep it from happening again</h2>
+      <ul>
+        <li>Vacuum the lint out of the cabinet while it is open, and clean the vent connection while you are behind the dryer (Sears PartsDirect, AppliancePartsPros).</li>
+        <li>Replace a worn idler pulley and worn rollers at the same time as the belt (Rochester Appliance, AppliancePartsPros).</li>
+      </ul>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>The drum still will not turn with a new belt, or the new belt slips or breaks again soon.</li>
+        <li>You smell burning, see scorched wiring, or the motor hums but nothing moves even with the belt on correctly.</li>
+        <li>Your dryer cabinet will not open the way the guides describe, or you cannot lift the drum safely. It is a heavy job for one person.</li>
+        <li>It is a stacked washer-dryer or laundry center, where the guides differ and the unit is heavy.</li>
+        <li>You smell gas, or the dryer is a gas dryer and you are not comfortable moving it without disturbing the gas line.</li>
+        <li>It is under warranty or owned by your landlord.</li>
+      </ul>
+      {diy_hire_html(page, "dryer", "dryer")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why does my dryer run but the drum will not turn?</h3>
+      <p>A broken drive belt is the usual cause. The motor turns, but with no belt the drum has nothing driving it. Sears PartsDirect says you can confirm it by lifting the top and looking. Some models also shut off right away when the belt breaks.</p>
+      <h3>Why is my dryer squealing or thumping?</h3>
+      <p>Sears PartsDirect says a worn idler pulley squeals or squeaks while the dryer runs. AppliancePartsPros lists thumping or squealing as a sign of a failing belt, and worn drum rollers also make noise. Rochester Appliance says to replace pulleys and rollers as a set.</p>
+      <h3>How long does a dryer belt last?</h3>
+      <p>AppliancePartsPros says most dryer belts last somewhere between 5 and 12 years, depending on how heavily the dryer is used and how hot it runs.</p>
+      <h3>Is it worth repairing an old dryer?</h3>
+      <p>A $15 belt and a $16 pulley are cheap compared with a new dryer. If the repair needs several parts or the dryer is very old, compare the cost with a replacement. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
+
+      {diy_related_html(page, "dryer-drum-not-turning", ["dryer-not-heating", "washer-not-draining"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("belt", "Sears PartsDirect: How to replace a dryer drive belt")}: tools, step-by-step, how to check the belt</li>
+        <li>{x("idler", "Sears PartsDirect: How to replace a dryer idler pulley")}: idler pulley symptoms, step-by-step, do not lubricate</li>
+        <li>{x("app", "AppliancePartsPros: How to Replace a Dryer Belt When Your Drum Won't Spin")}: symptoms, rollers, belt life, test cycle, safety notes</li>
+        <li>{x("roch", "Rochester Appliance: the parts we replace most")}: share of dryer failures by part</li>
+        <li>{x("pbelt", "PartSelect: Whirlpool dryer belts")}, {x("pidler", "PartSelect: WP691366 idler pulley")} and {x("proller", "PartSelect: WPW10177428 drum support roller")}: example parts and prices (December 13, 2026)</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity and sometimes gas, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Dryer drum not turning, squealing or thumping? Replace the drive belt, idler pulley or drum rollers. Safety steps, tools, example part prices and when to call a pro.", 155)
+    steps = [
+        ("Unplug the dryer", "Unplug the dryer, shut off the gas on a gas dryer, and pull it out far enough to work."),
+        ("Open the cabinet", "Release the top panel clips, unplug the door switch harness and lift off the front panel (rear panel on some models)."),
+        ("Look at the belt, idler pulley and rollers", "Photograph the belt path, then check the belt for breaks, the idler pulley for roughness, and the rollers for flat spots."),
+        ("Remove the old parts", "Release belt tension at the idler pulley and remove the belt, and any worn pulley or rollers."),
+        ("Install the new belt, idler pulley and rollers", "Seat the new parts, loop the belt over the motor pulley and idler pulley, and turn the drum by hand."),
+        ("Vacuum and reassemble", "Vacuum the lint, then replace the front panel, door switch harness, top panel and lint screen."),
+        ("Test", "Run a no-heat cycle, then a heated cycle with towels, and listen for smooth tumbling."),
+    ]
+    faqs = [
+        ("Why does my dryer run but the drum will not turn?", "A broken drive belt is the usual cause. The motor turns, but nothing drives the drum. Lifting the top and looking confirms it."),
+        ("Why is my dryer squealing or thumping?", "A worn idler pulley squeals or squeaks, a failing belt can thump or squeal, and worn drum rollers also make noise. Repair shops advise replacing pulleys and rollers as a set."),
+        ("How long does a dryer belt last?", "One parts seller says most dryer belts last somewhere between 5 and 12 years, depending on use and how hot the dryer runs."),
+        ("Is it worth repairing an old dryer?", "A belt and idler pulley cost roughly $15 and $16 in the examples we saw, which is cheap next to a new dryer. If several parts are needed or the dryer is very old, compare the cost with replacement."),
+    ]
+    diy_write_guide(page, DIY_DRYERDRUM_PATH, "Dryer Drum Not Turning? DIY Fix: Belt, Idler Pulley, Rollers", "Dryer drum not turning or squealing: replace the belt, idler pulley or rollers", desc, body, steps,
+                    ["Work gloves", "Nut driver set", "Putty knife", "Headlamp", "Phillips and slot screwdrivers", "Vacuum"],
+                    ["Dryer drive belt (model-matched)", "Idler pulley assembly (if worn, for example WP691366)", "Drum support rollers (if worn, for example WPW10177428)"], faqs,
+                    "How to replace a dryer belt, idler pulley and drum rollers", "PT2H", updated=DIY_NEW2_UPDATED)
+
+
+def page_diy_bake_element() -> None:
+    page = "diy/electric-oven-not-heating/index.html"
+    hub = href(page, DIY_PATH)
+    src = {
+        "ps": "https://www.partselect.com/blog/troubleshooting-oven-heating-issues/",
+        "rc": "https://diy.repairclinic.com/can-i-replace-the-heating-element-in-my-oven/",
+        "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-range-exposed-bake-element",
+        "part": "https://www.partselect.com/PS438018-Frigidaire-316075103-Oven-Bake-Element.htm",
+        "roch": "https://www.rochesterappliance.com/blog/most-replaced-appliance-parts",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    gas = href(page, DIY_BAKEIGNITER_PATH)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Electric ovens and ranges</p>
+      <h1>Electric oven not heating: test and replace the bake element</h1>
+      <p class="lede">Your electric oven is on, the display works, but the oven stays cool or barely warms up. The bake element, the heating coil on the bottom of the oven, is the usual suspect. It is also one of the more approachable appliance repairs: it is held in by a couple of screws and two wires. This guide shows how to check it and replace it safely. If your oven is gas, read the <a href="{e(gas)}">gas oven bake igniter guide</a> instead.</p>
+      <p class="meta">Electric ovens and ranges · Easy · about 15 to 60 minutes · Last updated {DIY_NEW2_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Cut the power before you touch the element or its wires.</strong> Sears PartsDirect says to unplug the range or shut off its circuit breakers. Electric ranges are on two breakers that are often linked together. If they are not linked, turn both off, because a breaker left on can send power to the element even when the display is dead. Check that the display is dead before you start.</li>
+        <li><strong>Do not test the element's voltage with the power on.</strong> We cover only the tests done with the power off. Voltage testing on a live range is for a trained technician.</li>
+        <li>Let the oven cool completely before you reach in.</li>
+        <li>Wear work gloves. The sheet metal inside the oven and behind the panels is sharp.</li>
+        <li>If you pull a range out, put cardboard under it to protect the floor, and when you push it back make sure the rear leveling foot engages the anti-tip bracket so the range cannot tip forward (Sears PartsDirect).</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Make sure the range has power.</strong> PartSelect says the easiest check is to turn the surface burners to high. If they heat, the range is getting power. If they do not, check the breakers or fuses before you blame the oven.</li>
+        <li><strong>Check each element.</strong> PartSelect says to set the oven to broil and feel for heat from the top element, then set it to bake and check the bottom element. A hidden bake element takes longer, but you should still feel heat from the oven floor.</li>
+        <li><strong>Look at the element.</strong> RepairClinic says a visible break or blister means replacement. Sears PartsDirect adds that an element can look fine and still not heat.</li>
+        <li><strong>Find the full model number</strong> and note whether your bake element is exposed or hidden under a panel on the oven floor. Parts and access differ.</li>
+        <li><strong>Know the other causes.</strong> RepairClinic says a damaged element receptacle, a loose or burnt wire connection, or a defective element switch can also stop an element from heating. PartSelect adds the oven temperature sensor and the thermostat control.</li>
+      </ol>
+      <p>For context, Rochester Appliance says in its 3,030 range failures from 2014 to September 2026, the bake element was the failed part in 5%. It lists the element among the reasonable do-it-yourself repairs, along with belts, pulleys, rollers and thermal fuses, and says control boards, gas parts and sealed systems are jobs for a technician. That is one shop's data in one region ({x("roch", "Rochester Appliance")}).</p>
+
+      <h2>Tools and supplies</h2>
+      <p>Most are common household tools. The links below go to specific products we picked, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves")}</li>
+        <li>{amazon_product_html("nut-driver", "PartSelect says the element's mounting screws take a quarter-inch nut driver or a Phillips screwdriver.")}</li>
+        <li>{amazon_product_html("multimeter", "Tells you whether the element has a complete circuit, with the power off.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights up the back of the oven while both hands are busy.")}</li>
+        <li class="diy-plain">Pliers, for pulling a stubborn wire terminal off</li>
+        <li class="diy-plain">A phone to photograph the wires before you disconnect them</li>
+        <li class="diy-plain">The replacement bake element, matched to your model</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Cut the power and let the oven cool</h3>
+      <p>Unplug the range or switch off its breakers, and confirm the display is dead (Sears PartsDirect). Open the door and take out the racks.</p>
+
+      <h3 id="step-2">Step 2. Inspect the element</h3>
+      <p>Look for cracks, blisters or a melted spot. If you see one, replace the element. If it looks fine, test it in Step 4.</p>
+
+      <h3 id="step-3">Step 3. Take out the element</h3>
+      <p>On an exposed element, remove its mounting screws, pull it forward and disconnect the two wires. Do not let the wires slip back through the holes in the oven wall. If they do, you will have to pull the oven out and take off the back panel to retrieve them (Sears PartsDirect). On a hidden element, RepairClinic says to unscrew the bottom panel, lift it from the rear, then unscrew and pull the element forward. On some models the element comes out from the rear instead, which means removing rear access panels and moving the range. Photograph the wiring first.</p>
+
+      <h3 id="step-4">Step 4. Test the element for continuity</h3>
+      <p>With the element out and the power still off, set a multimeter to its lowest ohms setting and touch one probe to each terminal. RepairClinic says a reading between 0 and 50 ohms means it has continuity and should work, while a meter that does not change means a defective element. PartSelect describes a typical reading on a broil element as about 15 to 50 ohms. Your model's own specification, if you can find it, is the best guide. An element that passes this test is not your problem, so look at the wires, receptacle, switch or sensor instead.</p>
+
+      <h3 id="step-5">Step 5. Install the new element</h3>
+      <p>Connect the wires to the new element's terminals, then push the element ends through the holes in the back of the oven and replace the mounting screws (Sears PartsDirect). Put back any bottom panel you removed, aligning its front edge first (RepairClinic), and replace the racks.</p>
+
+      <h3 id="step-6">Step 6. Restore power and test</h3>
+      <p>Plug the range back in or switch the breakers on. Set the oven to bake and check for heat. PartSelect suggests the same final check. Let it run to temperature with an oven thermometer inside if you have one. If it still will not heat, leave it for a technician.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number on the seller's lookup. Bake elements vary in shape, wattage and terminals. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Oven bake element (Frigidaire, Tappan, Kenmore, Crosley electric ranges)</td><td>316075103 (replaces 316075100, 316075102, 316075104, AP2125026 and others)</td><td>$37.35 on PartSelect, listed in stock on December 13, 2026. Rated 240 V, 2600 W. PartSelect rates the repair really easy at 15 to 30 minutes. This is one example, not a typical price for every range. {x("part", "PartSelect listing")}</td></tr>
+          <tr><td>Other brands (GE, Whirlpool, Samsung, LG)</td><td>Varies by model</td><td>Look up with your model number. Hidden elements are a different part from exposed ones.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices change. This one was seen on December 13, 2026 and is not a quote or a promise of the lowest price.</p>
+
+      <h2>Keep it from happening again</h2>
+      <ul>
+        <li>Do not keep using a damaged element. A visible break or blister means replace it (RepairClinic).</li>
+        <li>If a new element fails quickly or the oven still will not heat, the cause is probably elsewhere: the receptacle, wiring, switch, sensor or control (RepairClinic, PartSelect).</li>
+      </ul>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>The element passes the continuity test but the oven still will not heat. The cause may be the temperature sensor, the thermostat control or the control board.</li>
+        <li>You see scorched, melted or burnt wiring or a damaged receptacle, or a breaker keeps tripping.</li>
+        <li>The surface burners do not heat either, which points to the range's power supply.</li>
+        <li>The element's wires have slipped behind the oven wall and you cannot retrieve them.</li>
+        <li>The element needs access from the rear, and the range is heavy or built in.</li>
+        <li>You are not sure the power is off, or you would need to test voltage on a live range.</li>
+        <li>The range is under warranty or you rent. A landlord should arrange the repair.</li>
+      </ul>
+      {diy_hire_html(page, "oven-range", "oven and range")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my electric oven not heating?</h3>
+      <p>The most common culprit is a burned-out bake or broil element, according to RepairClinic. Other causes include a damaged element receptacle, a loose or burnt wire, a defective element switch, the temperature sensor, the thermostat, or the control.</p>
+      <h3>How do I know if the bake element is bad?</h3>
+      <p>Look for a visible break or blister, then test it with the power off. No continuity on the multimeter means a defective element (RepairClinic). Sears PartsDirect warns that an element can look fine and still not heat.</p>
+      <h3>Can I replace an oven element myself?</h3>
+      <p>Sears PartsDirect rates an exposed bake element replacement at 15 minutes or less and lists a nut driver set, pliers and work gloves. The key is to switch off all the range's breakers (or unplug it) and confirm it is dead first.</p>
+      <h3>The broiler works but the oven will not bake. What now?</h3>
+      <p>That points toward the bake element or its wiring. Run the continuity test above, and if the element is good, check the connection and the oven's temperature sensor.</p>
+
+      {diy_related_html(page, "electric-oven-not-heating", ["oven-bake-igniter-replacement", "dryer-drum-not-turning"])}
+
+      <h2>Sources</h2>
+      <ul>
+        <li>{x("ps", "PartSelect: How to Troubleshoot Oven Heating Issues")}: checking power, testing the bake and broil elements, other components</li>
+        <li>{x("rc", "RepairClinic: Why Isn't Your Electric Oven Heating?")}: the continuity test, replacing the element, other causes</li>
+        <li>{x("sears", "Sears PartsDirect: How to replace a range exposed bake element")}: tools, breakers, step-by-step, anti-tip note</li>
+        <li>{x("part", "PartSelect: Frigidaire 316075103 oven bake element")}: example part number, rating and price (December 13, 2026)</li>
+        <li>{x("roch", "Rochester Appliance: the parts we replace most")}: share of range failures and which repairs are DIY-friendly</li>
+      </ul>
+      <p class="note">General information, not a diagnosis or professional advice. We wrote this from the sources above and have not had it reviewed by a licensed technician. Appliance work involves electricity, so if you are unsure, stop and call a pro. Back to <a href="{e(hub)}">all DIY guides</a>.</p>
+    </article>
+    """
+    desc = fit_seo("Electric oven not heating? Check the range's power, inspect and test the bake element with a multimeter, then replace it. Safety steps, tools, example part cost, when to call a pro.", 155)
+    steps = [
+        ("Cut the power and let the oven cool", "Unplug the range or switch off both breakers, confirm the display is dead, and remove the racks."),
+        ("Inspect the element", "Look for cracks, blisters or a melted spot."),
+        ("Take out the element", "Remove the mounting screws, pull it forward and disconnect the two wires without letting them slip behind the wall."),
+        ("Test the element for continuity", "With the power off, check the element's resistance with a multimeter. A meter that does not change means a defective element."),
+        ("Install the new element", "Connect the wires, push the element through the holes and replace the screws."),
+        ("Restore power and test", "Restore power, set the oven to bake and check that it heats."),
+    ]
+    faqs = [
+        ("Why is my electric oven not heating?", "The most common culprit is a burned-out bake or broil element. Other causes include a damaged receptacle, a loose or burnt wire, a defective element switch, the temperature sensor, the thermostat or the control."),
+        ("How do I know if the bake element is bad?", "Look for a visible break or blister, then test it with the power off. No continuity on a multimeter means a defective element, though an element can look fine and still not heat."),
+        ("Can I replace an oven element myself?", "An exposed bake element is a short repair with a nut driver and pliers. Switch off all the range's breakers or unplug it, and confirm it is dead first."),
+        ("The broiler works but the oven will not bake. What now?", "That points toward the bake element or its wiring. Test the element for continuity with the power off, and if it is good, check the connection and the oven's temperature sensor."),
+    ]
+    diy_write_guide(page, DIY_BAKEELEMENT_PATH, "Electric Oven Not Heating? DIY Fix: Replace the Bake Element", "Electric oven not heating: test and replace the bake element", desc, body, steps,
+                    ["Work gloves", "Nut driver", "Pliers", "Digital multimeter", "Headlamp"],
+                    ["Oven bake element (for example 316075103, model-matched)"], faqs,
+                    "How to test and replace an electric oven bake element", "PT1H", updated=DIY_NEW2_UPDATED)
+
+
 def write_robots_and_sitemap() -> None:
     origin = (site.get("canonicalOrigin") or "").rstrip("/")
     sitemap_ref = f"{origin}/sitemap.xml" if origin else "/sitemap.xml"
@@ -6867,6 +7356,9 @@ def main() -> None:
     page_diy_washer(); remember("diy/washer-not-draining/index.html")
     page_diy_icemaker(); remember("diy/ice-maker-not-working/index.html")
     page_diy_fridge(); remember("diy/refrigerator-not-cooling/index.html")
+    page_diy_bake_igniter(); remember("diy/oven-bake-igniter-replacement/index.html")
+    page_diy_dryer_drum(); remember("diy/dryer-drum-not-turning/index.html")
+    page_diy_bake_element(); remember("diy/electric-oven-not-heating/index.html")
     page_404()
     write_robots_and_sitemap()
     write_cname()
