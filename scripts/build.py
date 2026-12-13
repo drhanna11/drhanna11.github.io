@@ -5836,6 +5836,11 @@ def amazon_product_html(key: str, note: str = "") -> str:
     )
 
 
+def amazon_part_html(key: str, note: str, search_q: str, search_label: str) -> str:
+    """Model-specific part: one real example listing plus a tagged Amazon search link (DIY pages only)."""
+    return amazon_product_html(key, note + " " + amazon_search_link(search_q, search_label))
+
+
 def page_diy_hub() -> None:
     page = "diy/index.html"
     phx = href(page, "/phoenix/")
@@ -6831,7 +6836,7 @@ def page_diy_bake_igniter() -> None:
         "rc": "https://diy.repairclinic.com/determine-why-your-gas-oven-isnt-heating-up/",
         "ps": "https://www.partselect.com/blog/fix-igniter-problems-in-a-gas-oven/",
         "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-gas-range-oven-igniter",
-        "part": "https://www.partselect.com/PS11747217-Whirlpool-WP9758079-Range-Bake-Igniter.htm",
+        "part": "https://www.partselect.com/PS231280-GE-WB13K21-Flat-Style-Oven-Igniter-Kit.htm",
         "roch": "https://www.rochesterappliance.com/blog/most-replaced-appliance-parts",
         "scg": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
         "swg": "https://www.swgas.com/en/safety",
@@ -6877,9 +6882,9 @@ def page_diy_bake_igniter() -> None:
         <li>{amazon_product_html("nut-driver", "Sears PartsDirect lists a 1/4-inch nut driver for this job. Some models use a different size, so check yours.")}</li>
         <li>{amazon_product_html("headlamp", "Lights up the oven floor while both hands are busy.")}</li>
         <li>{amazon_product_html("multimeter", "Optional. Tests the old igniter for a complete circuit, with the power off.")}</li>
-        <li class="diy-plain">A replacement bake igniter matched to your model</li>
-        <li class="diy-plain">A phone to photograph the wires before you disconnect them</li>
-        <li class="diy-plain">Ceramic wire nuts, only if your new igniter's plug does not fit and you decide to splice (see Step 6)</li>
+        <li>{amazon_product_html("compressed-air", "PartSelect says to clear food and grease off the igniter with compressed air or a soft brush. Never use water or liquid cleaner on it.")}</li>
+        <li>{amazon_part_html("bake-igniter", "Example listing for the GE, Kenmore and Hotpoint flat-style igniter WB13K21. Igniters are model specific, so confirm the fit against your model number, or", "oven bake igniter gas range", "search Amazon for your model's bake igniter.")}</li>
+        <li>{amazon_product_html("ceramic-wire-nuts", "Only if your new igniter's plug does not fit and you decide to splice (see Step 6). Sears PartsDirect says plastic wire nuts cannot take the heat.")}</li>
       </ul>
 
       <h2>Step-by-step</h2>
@@ -6910,7 +6915,7 @@ def page_diy_bake_igniter() -> None:
       <table class="cost-table">
         <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
         <tbody>
-          <tr><td>Range bake igniter (Whirlpool, Maytag, Kenmore, Amana)</td><td>WP9758079 (replaces AP6013984, 9758079, WP9758079VP)</td><td>$48.45 on PartSelect, listed in stock on December 13, 2026. PartSelect rates the repair really easy at 30 to 60 minutes. This is one example, not a typical price for every range. {x("part", "PartSelect listing")}</td></tr>
+          <tr><td>Flat-style (glow bar) range bake igniter kit (General Electric, Kenmore, Hotpoint)</td><td>WB13K21 (replaces AP2020569, 2494)</td><td>$59.47 on PartSelect, listed in stock on December 13, 2026. PartSelect says the kit includes a mounting bracket and wire connector, and rates the repair easy at 30 to 60 minutes. This is one example, not a typical price for every range. {x("part", "PartSelect listing")}</td></tr>
           <tr><td>Other brands (GE, Frigidaire, Samsung, LG)</td><td>Varies by model</td><td>Look up with your model number. Some use a flat-style igniter kit rather than a bar.</td></tr>
         </tbody>
       </table>
@@ -6952,7 +6957,7 @@ def page_diy_bake_igniter() -> None:
         <li>{x("rc", "RepairClinic: Why Is My Gas Oven Not Heating Up?")}: how the igniter and safety valve work, the 90-second glow test, the 80 to 180 ohm continuity range</li>
         <li>{x("ps", "PartSelect: How to Fix Igniter Problems in Your Gas Oven")}: signs of a bad igniter, cleaning, testing and replacing, gas and power shutoff</li>
         <li>{x("sears", "Sears PartsDirect: How to replace a gas range oven igniter")}: tools, step-by-step, electrode warning, wall-oven note</li>
-        <li>{x("part", "PartSelect: Whirlpool WP9758079 range bake igniter")}: example part number, cross-references and price (December 13, 2026)</li>
+        <li>{x("part", "PartSelect: GE WB13K21 flat style oven igniter kit")}: example part number, what is in the kit, and price (December 13, 2026)</li>
         <li>{x("roch", "Rochester Appliance: the parts we replace most")}: igniter share of range failures and symptoms</li>
         <li>{x("scg", "SoCalGas: Natural Gas Leaks")} and {x("swg", "Southwest Gas: Home and Business Safety")}: what to do and who to call if you smell gas</li>
       </ul>
@@ -6977,7 +6982,7 @@ def page_diy_bake_igniter() -> None:
     ]
     diy_write_guide(page, DIY_BAKEIGNITER_PATH, "Gas Oven Not Heating? DIY Fix: Replace the Bake Igniter", "Gas oven not heating: test and replace the bake igniter", desc, body, steps,
                     ["Work gloves", "Nut driver", "Headlamp", "Digital multimeter"],
-                    ["Replacement bake igniter (for example WP9758079, model-matched)"], faqs,
+                    ["Replacement bake igniter (for example WB13K21, model-matched)"], faqs,
                     "How to replace a gas oven bake igniter", "PT1H", updated=DIY_NEW2_UPDATED)
 
 
@@ -7030,11 +7035,12 @@ def page_diy_dryer_drum() -> None:
         <li>{amazon_product_html("gloves")}</li>
         <li>{amazon_product_html("nut-driver", "Repair guides for these dryers list 1/4 in. and 5/16 in. nut drivers.")}</li>
         <li>{amazon_product_html("putty-knife", "Releases the top panel clips on dryers that have them.")}</li>
+        <li>{amazon_product_html("screwdriver-set", "Sears PartsDirect lists a Phillips screwdriver and a slot screwdriver for these dryers.")}</li>
         <li>{amazon_product_html("headlamp", "Lights up the cabinet while both hands are busy.")}</li>
-        <li class="diy-plain">A Phillips screwdriver and a slot screwdriver</li>
-        <li class="diy-plain">A vacuum or shop vac</li>
-        <li class="diy-plain">A phone to photograph the belt path before you remove it</li>
-        <li class="diy-plain">The replacement belt, plus an idler pulley and drum rollers if they are worn (model-matched)</li>
+        <li>{amazon_product_html("shop-vac", "Sears PartsDirect lists a vacuum or shop vac to clear the lint while the dryer is open.")}</li>
+        <li>{amazon_part_html("dryer-belt", "Example listing for the Whirlpool 341241 belt, which PartSelect lists as a 92-1/4 in. Whirlpool multi-rib belt. Belts are model specific, so confirm the fit against your model number, or", "dryer drive belt", "search Amazon for your model's drive belt.")}</li>
+        <li>{amazon_part_html("idler-pulley", "Example listing for the 691366 idler pulley (PartSelect's example is WP691366). Confirm the fit against your model number, or", "dryer idler pulley", "search Amazon for your model's idler pulley.")}</li>
+        <li>{amazon_part_html("drum-roller", "Example listing for the WPW10177428 drum support roller (sold individually on PartSelect). Only if yours are worn, and confirm the fit against your model number, or", "dryer drum support roller", "search Amazon for your model's drum rollers.")}</li>
       </ul>
 
       <h2>Step-by-step</h2>
@@ -7179,11 +7185,10 @@ def page_diy_bake_element() -> None:
       <ul class="diy-tools">
         <li>{amazon_product_html("gloves")}</li>
         <li>{amazon_product_html("nut-driver", "PartSelect says the element's mounting screws take a quarter-inch nut driver or a Phillips screwdriver.")}</li>
+        <li>{amazon_product_html("needle-pliers", "Sears PartsDirect lists pliers for pulling a stubborn wire terminal off the element.")}</li>
         <li>{amazon_product_html("multimeter", "Tells you whether the element has a complete circuit, with the power off.")}</li>
         <li>{amazon_product_html("headlamp", "Lights up the back of the oven while both hands are busy.")}</li>
-        <li class="diy-plain">Pliers, for pulling a stubborn wire terminal off</li>
-        <li class="diy-plain">A phone to photograph the wires before you disconnect them</li>
-        <li class="diy-plain">The replacement bake element, matched to your model</li>
+        <li>{amazon_part_html("bake-element", "Example listing for the Frigidaire 316075103 bake element. Elements are model specific, so confirm the fit against your model number, or", "oven bake element electric range", "search Amazon for your model's bake element.")}</li>
       </ul>
 
       <h2>Step-by-step</h2>
