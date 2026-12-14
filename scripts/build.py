@@ -6247,7 +6247,7 @@ def page_diy_hub() -> None:
         "hasPart": [{"@type": "Article", "name": g["h1"], "url": absolute_url(g["path"])} for g in DIY_GUIDES],
     })
     crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes")]
-    write_page(page, layout(page, "DIY Appliance Repair Guides: Safe Fixes and When to Call a Pro", desc, body, "diy", crumbs, extra_head=schema))
+    write_page(page, layout(page, "DIY Appliance Repair Guides: Safe Fixes, When to Call a Pro", desc, body, "diy", crumbs, extra_head=schema))
 
 
 def page_diy_dryer() -> None:
