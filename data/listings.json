@@ -25,7 +25,8 @@
       "Desert Hills",
       "Cave Creek",
       "Avondale",
-      "Tempe"
+      "Tempe",
+      "Gilbert"
     ],
     "appliances": [
       "refrigerator",
@@ -58,6 +59,11 @@
         "url": "https://www.robbysappliancerepair.com/",
         "accessed": "2026-12-11",
         "facts": "Tempe on its Areas We Serve list; $75 service fee waived with repair; hours re-checked"
+      },
+      {
+        "url": "https://www.robbysappliancerepair.com/",
+        "accessed": "2026-12-13",
+        "facts": "Gilbert, AZ on its Areas We Serve list; $75 service fee waived with repair; Mon–Fri 8–5, Sat–Sun 9–2"
       }
     ]
   },
@@ -149,7 +155,8 @@
       "Desert Ridge",
       "Encanto-Palmcroft",
       "Sunnyslope",
-      "Tempe"
+      "Tempe",
+      "Gilbert"
     ],
     "appliances": [
       "refrigerator",
@@ -188,6 +195,11 @@
         "url": "https://promasteraz.com/phoenix-appliance-repair/",
         "accessed": "2026-12-11",
         "facts": "says that near Phoenix it also covers Tempe; $55–125 diagnostic credited to repair; Mon–Sat 9–6; same-day by 4 p.m."
+      },
+      {
+        "url": "https://promasteraz.com/gilbert-appliance-repair/",
+        "accessed": "2026-12-13",
+        "facts": "Gilbert service page (six Gilbert ZIP codes: 85233, 85234, 85295, 85296, 85297, 85298); refrigerator & freezer repair; $55–125 diagnostic credited to repair; same-day if you call by 4 p.m.; Mon–Sat 9–6"
       }
     ]
   },
