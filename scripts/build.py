@@ -863,6 +863,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/riverside/refrigerator-repair/"))}">Refrigerator repair in Riverside</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/refrigerator-repair/"))}">Refrigerator repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/menifee/refrigerator-repair/"))}">Refrigerator repair in Menifee</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/riverside/washer-dryer-repair/"))}">Washer &amp; dryer repair in Riverside</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
@@ -1370,6 +1371,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Menifee</h3>
           <p>Food safety first, an SCE outage check, what EMWD's 2025 report says about Menifee's water and your fridge filter, and 10 shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/riverside/washer-dryer-repair/"))}">
+          <h3>Washer &amp; dryer repair in Riverside</h3>
+          <p>Gas-smell and dryer-vent safety, the RPU outage line, washer-hose checks, RPU rebates if you replace, and 7 shops with their published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1681,6 +1686,9 @@ for _key in ("murrieta", "refrigerator"):
 for _key in ("menifee", "refrigerator"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/menifee/refrigerator-repair/", "Refrigerator repair in Menifee: SCE outage check, EMWD water hardness and filter tips, local shops"))
+for _key in ("riverside", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/riverside/washer-dryer-repair/", "Washer and dryer repair in Riverside: gas and dryer-vent safety, RPU outage line, hose checks, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -3754,7 +3762,7 @@ def page_riverside_fridge() -> None:
         <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
         <li><strong>Searching “refrigerator repair Riverside”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call: a business name, a street address or base city, and a registration number.</li>
       </ul>
-      <p>More options: the full <a href="{e(rsd)}">Riverside directory page</a> (washers, dryers, ovens, and more), <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(rsd)}">Riverside directory page</a> (washers, dryers, ovens, and more), <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(href(page, RIVERSIDE_LAUNDRY_PATH))}">washer and dryer repair in Riverside</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Riverside-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -4779,6 +4787,231 @@ def page_menifee_fridge() -> None:
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/menifee/", "Menifee"), (MENIFEE_FRIDGE_PATH, "Refrigerator repair")]
     write_page(page, layout(page, "Refrigerator Repair in Menifee, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
+RIVERSIDE_LAUNDRY_PATH = "/riverside-county/riverside/washer-dryer-repair/"
+
+
+def page_riverside_laundry() -> None:
+    """Riverside County city + appliance page: washer and dryer repair in the City of Riverside (shops re-checked on `accessed`)."""
+    page = "riverside-county/riverside/washer-dryer-repair/index.html"
+    accessed = "2026-12-14"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "rpu_out": "https://www.riversideca.gov/utilities/power-outage-information",
+        "rpu_types": "https://riversideca.gov/utilities/outage-types",
+        "rpu_wmp": "https://riversideca.gov/utilities/sites/riversideca.gov.utilities/files/pdf/2025%20Wildfire%20Mitigation%20Plan.pdf",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "rpu_es": "https://riversideca.gov/utilities/residents/rebates/energy-rebates/energy-star",
+        "rpu_water": "https://riversideca.gov/utilities/residents/rebates/water-rebates/water-rebates",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    # RPU outage pages and the 2025 Wildfire Mitigation Plan were read for the Riverside refrigerator page on 2026-12-07;
+    # BHGS consumer guide on 2026-12-03; SCE outage page on 2026-12-05. The USFA publication page and the Whirlpool
+    # manual page (ManualsLib) were read through the fetch tool / search index tonight because curl gets 403.
+    src_accessed = {"rpu_out": "2026-12-07", "rpu_types": "2026-12-07", "rpu_wmp": "2026-12-07",
+                    "sce_out": "2026-12-05", "bhgs": "2026-12-03"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked tonight on their own sites, and only where a page we opened names Riverside
+    # and lists washer and dryer repair. Each value: what the site says, the fee it publishes, hours, source URL.
+    checked = {
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside (owner Michael), locally owned since 2013, no walk-in storefront. Repairs front-load and top-load washers (won’t drain, won’t spin, leaking, shaking) and gas and electric dryers, including stacked units (no heat, no tumble, long dry times). Riverside is on its service-area list.",
+            "Service-call fee waived with a completed repair; amount not published — it asks you to call or text your city and ZIP for the rate. Says every completed repair has a warranty.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/services/dryer-repair",
+        ),
+        "brand-appliance-repair": (
+            "Family-owned and operated, located in Corona. Its Washer and Dryer Repair page covers leaking washers and dryers that lose heat, and recommends an annual dryer vent cleaning of the whole vent path. The ZIP list it serves includes Riverside ZIPs 92501–92508.",
+            "No fee published; the site says to call for a quote.",
+            "Not published on the pages we opened",
+            "https://www.brandappliancerepair.com/washer-and-dryer-repair",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated company (appliance repair plus heating, air conditioning, and refrigeration). Its city list includes Riverside, CA, and its Appliance Repair page lists washers and dryers among the appliance types it works on.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/services/appliance-repair/",
+        ),
+        "av-appliance-repair": (
+            "Based in Corona, 18+ years in business per its homepage; repairs washers that won’t spin, drain, or start and dryers with no heat, noise, or a drum that won’t turn. Riverside is on its service-area list. Site shows State license #A45173.",
+            "$65 washer service call and $65 dryer service call, waived when you go ahead with the repair.",
+            "Mon–Fri 9 a.m.–5 p.m.; weekends closed",
+            "https://avappliancerepair.com/appliance-service-call-pricing/",
+        ),
+        "mg-service": (
+            "Owner-operated (George), based in Anaheim Hills. Lists front-load and top-load washers and gas and electric dryers, all brands; Riverside is on its Riverside County area list. Says same-day service if you call before 4 p.m.",
+            "Service call (diagnostic fee) waived when you book the repair; amount not published.",
+            "Mon–Fri 8 a.m.–8 p.m.; Sat 9 a.m.–4 p.m.; Sun closed",
+            "https://mgserviceappliance.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Family-owned; its homepage advertises same-day repair in French Valley, Temecula, Murrieta, Riverside, and surrounding areas. Services page lists front-load, top-load, and HE washers (leaking, won’t spin or drain, door won’t lock) and gas and electric dryers (not heating, overheating or burning smell, drum not turning).",
+            "“Free service call with repair” and a 6-month warranty, per its services page; no fee amount published.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sun emergency only",
+            "https://adessaappliance.com/services",
+        ),
+        "family-appliance-repair": (
+            "Says it has served the Inland Empire for over 20 years and repairs “laundry units” (washers and dryers). Riverside is on the list of cities on its homepage, alongside San Bernardino County cities.",
+            "No fee published on the homepage we opened.",
+            "Mon–Sun 8 a.m.–6 p.m.",
+            "https://www.familyappliancerepairservices.com/",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} & set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Riverside"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    riv = href(page, "/riverside-county/riverside/")
+    riv_fridge = href(page, RIVERSIDE_FRIDGE_PATH)
+    rc_washer = href(page, "/riverside-county/washer-repair/")
+    rc_dryer = href(page, "/riverside-county/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Riverside · Inland Empire, California</p>
+      <h1>Washer and dryer repair in Riverside, CA</h1>
+      <p class="lede">A washer that won’t drain or a dryer that takes three cycles to dry is a problem you want fixed this week — but a few of the causes are free to check, and one of them is a fire risk. This page covers the safety steps first, how to tell a power problem from a broken machine in Riverside Public Utilities territory, the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, the rebates Riverside Public Utilities lists if you decide to replace instead, and the {len(shops)} shops in our directory whose own sites list washer and dryer repair and name Riverside — {len(based)} of them based in the city — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 14, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas dryer?</strong> SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled in the dryer or a basket if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power? In Riverside, call RPU — not Edison</h2>
+      <p>Riverside Public Utilities is the city’s own electric utility, and its 2025 Wildfire Mitigation Plan says it serves the entire City of Riverside. {a("rpu_wmp", "Source: RPU 2025 Wildfire Mitigation Plan (PDF)")}. If the washer or dryer is dead and other things in the house are too:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> RPU says that if your outage is not on its outage map, check your circuit breaker; if that does not restore power, report it. {a("rpu_types", "Source: RPU, Outage Types")}.</li>
+        <li><strong>Report or check an outage:</strong> call RPU at (951) 782-0330 (24-hour line for power and water emergencies) or use its live outage map. {a("rpu_out", "Source: RPU, Power Outage Information")}.</li>
+        <li><strong>Outside city limits?</strong> If your electric bill comes from Southern California Edison, use {a("sce_out", "SCE’s outage status page")} instead.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers. It says clothes that are still damp after a normal cycle, or drying that takes longer than normal, may be a sign that the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, the usual suspects are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking or not draining? Start with the hoses and the drain</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and to replace them sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide, p. 13 (via ManualsLib)")}.</li>
+        <li><strong>Leaving for a trip?</strong> The same guide says to turn off the water supply to the washer and unplug it while you are away, to avoid flooding from a pressure surge.</li>
+        <li><strong>Odor or residue in an HE washer?</strong> Whirlpool says to use HE detergent and never more than the recommended amount, leave the lid open between loads, and run its cleaning cycle at least once a month or every 30 loads.</li>
+        <li><strong>Water left in the drum?</strong> A clogged pump filter or kinked drain hose is common and often fixable at home; see our guide to <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check RPU’s rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. Riverside Public Utilities’ Energy Star rebate page lists $75 for an Energy Star high-efficiency clothes washer and $200 for an Energy Star electric heat pump dryer, with the application due within 90 days of purchase. {a("rpu_es", "Source: RPU, Energy Star rebates")}. Separately, RPU’s water rebate page says high-efficiency clothes washer rebates through SoCal Water$mart start at $285 for qualified washers. {a("rpu_water", "Source: RPU, Water Rebates")}. Rebates change and have program rules; read the current terms before you buy.</p>
+
+      <h2>6. Shops that list washer and dryer repair and name Riverside ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Riverside on its own website, and lists washer and dryer repair. We re-checked each site on December 14, 2026; fees and hours are copied from those pages and can change, so confirm when you call. The Riverside-based shop is listed first. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about washers and dryers</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Riverside address.</strong> Only AV Appliance Repair publishes a number: $65 for a washer or dryer service call, waived if you go ahead with the repair. MMO, MG Service, and Adessa say the service call is waived or free with a repair but do not publish the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Riverside”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(riv)}">Riverside directory page</a>, <a href="{e(riv_fridge)}">refrigerator repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p class="note">Run a Riverside-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("rpu_wmp", "Riverside Public Utilities — 2025 Wildfire Mitigation Plan (PDF)")} (accessed {acc("rpu_wmp")})</li>
+          <li>{a("rpu_types", "RPU — Outage Types")} and {a("rpu_out", "Power Outage Information")} (accessed {acc("rpu_out")})</li>
+          <li>{a("sce_out", "SCE outage status")} (accessed {acc("sce_out")})</li>
+          <li>{a("rpu_es", "RPU — Energy Star rebates")} (accessed {acc("rpu_es")})</li>
+          <li>{a("rpu_water", "RPU — Water Rebates (SoCal Water$mart)")} (accessed {acc("rpu_water")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Riverside, CA? Dryer-vent and gas safety, RPU outage line, hose checks, rebates, and {len(shops)} local shops with fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Riverside, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Why does my dryer take so long to dry?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The U.S. Consumer Product Safety Commission says damp clothes after a normal cycle, or longer-than-normal drying, may mean the lint screen or exhaust duct is blocked. Clean the lint screen, check that air is coming out of the outside vent while the dryer runs, and replace plastic or foil duct with metal duct. Lint buildup can also cause a fire."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Riverside?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 14, 2026, AV Appliance Repair listed a $65 washer or dryer service call, waived if you go ahead with the repair. Several other shops say the service call is waived or free with a repair but do not publish an amount. Confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/riverside/", "Riverside"), (RIVERSIDE_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Riverside, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
@@ -7695,6 +7928,7 @@ def main() -> None:
     page_riverside_fridge(); remember("riverside-county/riverside/refrigerator-repair/index.html")
     page_murrieta_fridge(); remember("riverside-county/murrieta/refrigerator-repair/index.html")
     page_menifee_fridge(); remember("riverside-county/menifee/refrigerator-repair/index.html")
+    page_riverside_laundry(); remember("riverside-county/riverside/washer-dryer-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
