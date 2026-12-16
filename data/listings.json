@@ -88,7 +88,8 @@
       "Mesa",
       "Chandler",
       "Gilbert",
-      "Scottsdale"
+      "Scottsdale",
+      "Glendale"
     ],
     "appliances": [
       "refrigerator",
@@ -127,6 +128,11 @@
         "url": "https://azfreeze.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, email, owner-operator claim, service areas, appliances, brands, EPA 608 and insured claim, same-day policy, 12-month warranty, $100 service call"
+      },
+      {
+        "url": "https://azfreeze.com/",
+        "accessed": "2026-12-15",
+        "facts": "service-area data on the homepage names Glendale; $100 service call waived if you proceed with repairs; owner-operator; EPA 608 certified"
       }
     ]
   },
@@ -156,7 +162,8 @@
       "Encanto-Palmcroft",
       "Sunnyslope",
       "Tempe",
-      "Gilbert"
+      "Gilbert",
+      "Glendale"
     ],
     "appliances": [
       "refrigerator",
@@ -200,6 +207,11 @@
         "url": "https://promasteraz.com/gilbert-appliance-repair/",
         "accessed": "2026-12-13",
         "facts": "Gilbert service page (six Gilbert ZIP codes: 85233, 85234, 85295, 85296, 85297, 85298); refrigerator & freezer repair; $55–125 diagnostic credited to repair; same-day if you call by 4 p.m.; Mon–Sat 9–6"
+      },
+      {
+        "url": "https://promasteraz.com/phoenix-appliance-repair/",
+        "accessed": "2026-12-15",
+        "facts": "Phoenix page area list names Glendale; diagnostic visit $55–125 credited to the repair"
       }
     ]
   },
@@ -349,12 +361,12 @@
     "website": "https://www.redandwhiteappliance.com/",
     "email": null,
     "address": {
-      "street": null,
+      "street": "7635 W Michigan Ave",
       "city": "Glendale",
       "state": "AZ",
-      "zip": null
+      "zip": "85308"
     },
-    "addressNotes": "The company's own homepage did not publish a street address in the version we opened. Public business directories place the shop in Glendale; confirm the address when you call. We did not treat third-party directory addresses as verified.",
+    "addressNotes": "The street address above is from the business-location information embedded in the company's own website (checked 2026-12-15); the visible homepage text does not print a street address. Confirm the address when you call.",
     "serviceAreas": [
       "Valley of the Sun"
     ],
@@ -384,6 +396,11 @@
         "url": "https://www.redandwhiteappliance.com/",
         "accessed": "2026-11-18",
         "facts": "name, phone, family owned since 1995, Valley of the Sun, appliance types, 18-brand authorized claim without a named list, one-year parts and labor warranty"
+      },
+      {
+        "url": "https://www.redandwhiteappliance.com/",
+        "accessed": "2026-12-15",
+        "facts": "business location 7635 W Michigan Ave, Glendale, AZ 85308 (site business information); refrigerators, freezers, ice machines, wine coolers; Valley of the Sun; one-year parts and labor warranty; family owned since 1995"
       }
     ]
   },
@@ -412,7 +429,8 @@
       "Scottsdale",
       "Fountain Hills",
       "Sun City",
-      "Tempe"
+      "Tempe",
+      "Glendale"
     ],
     "appliances": [
       "refrigerator",
@@ -453,6 +471,11 @@
         "url": "https://applianceworksaz.com/tempe-appliance-repair/",
         "accessed": "2026-12-11",
         "facts": "Tempe service page; fridges among appliances it works on; ROC #323128"
+      },
+      {
+        "url": "https://applianceworksaz.com/glendale-appliance-repair/",
+        "accessed": "2026-12-15",
+        "facts": "Glendale page: refrigerator repair; technicians who live and work in Glendale; calls itself a family owned and operated Glendale appliance repair company"
       }
     ]
   },
@@ -850,7 +873,8 @@
       "Youngtown",
       "Waddell",
       "Sun City",
-      "Sun City West"
+      "Sun City West",
+      "Glendale"
     ],
     "appliances": [
       "refrigerator",
@@ -882,6 +906,11 @@
         "url": "https://www.kappliancesolutions.com/service-areas",
         "accessed": "2026-11-18",
         "facts": "city and ZIP coverage list, cities currently outside the area"
+      },
+      {
+        "url": "https://www.kappliancesolutions.com/service-areas",
+        "accessed": "2026-12-15",
+        "facts": "West Valley list names Glendale with ZIP codes 85301–85308 and 85310"
       }
     ]
   },
