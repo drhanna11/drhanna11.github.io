@@ -864,6 +864,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/refrigerator-repair/"))}">Refrigerator repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/menifee/refrigerator-repair/"))}">Refrigerator repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/riverside/washer-dryer-repair/"))}">Washer &amp; dryer repair in Riverside</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
@@ -1376,6 +1377,10 @@ def page_home() -> None:
           <h3>Washer &amp; dryer repair in Riverside</h3>
           <p>Gas-smell and dryer-vent safety, the RPU outage line, washer-hose checks, RPU rebates if you replace, and 7 shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/corona/washer-dryer-repair/"))}">
+          <h3>Washer &amp; dryer repair in Corona</h3>
+          <p>Gas-smell and dryer-vent safety, Corona Utilities vs. SCE outage numbers, washer-hose checks, city and Water$mart rebates, and 7 shops with their published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1694,6 +1699,9 @@ for _key in ("menifee", "refrigerator"):
 for _key in ("riverside", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/riverside/washer-dryer-repair/", "Washer and dryer repair in Riverside: gas and dryer-vent safety, RPU outage line, hose checks, local shops"))
+for _key in ("corona", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/corona/washer-dryer-repair/", "Washer and dryer repair in Corona: dryer-vent safety, Corona Utilities vs. SCE outages, rebates, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -3536,7 +3544,7 @@ def page_corona_fridge() -> None:
         <li><strong>If a tech says it needs refrigerant,</strong> that is sealed-system work. EPA rules require technicians who add or remove refrigerant from a household refrigerator to hold Section 608 certification (Type I or Universal), and that refrigerant can only be sold to certified technicians or their employers. {a("epa608", "EPA: Section 608 certification")}; {a("epasales", "EPA: refrigerant sales restriction")}.</li>
         <li><strong>Searching “refrigerator repair Corona”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call: a business name, a street address or base city, and a registration number.</li>
       </ul>
-      <p>More options: the full <a href="{e(cor)}">Corona directory page</a> (washers, dryers, ovens, and more), <a href="{e(rsd)}">Riverside</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(cor)}">Corona directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, CORONA_LAUNDRY_PATH))}">washer and dryer repair in Corona</a>, <a href="{e(rsd)}">Riverside</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Corona-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -4969,7 +4977,7 @@ def page_riverside_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Riverside”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(riv)}">Riverside directory page</a>, <a href="{e(riv_fridge)}">refrigerator repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>More options: the full <a href="{e(riv)}">Riverside directory page</a>, <a href="{e(riv_fridge)}">refrigerator repair in Riverside</a>, <a href="{e(href(page, CORONA_LAUNDRY_PATH))}">washer and dryer repair in Corona</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Riverside-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5020,6 +5028,244 @@ def page_riverside_laundry() -> None:
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/riverside/", "Riverside"), (RIVERSIDE_LAUNDRY_PATH, "Washer and dryer repair")]
     write_page(page, layout(page, "Washer & Dryer Repair in Riverside, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
+CORONA_LAUNDRY_PATH = "/riverside-county/corona/washer-dryer-repair/"
+
+
+def page_corona_laundry() -> None:
+    """Riverside County city + appliance page: washer and dryer repair in Corona (shops re-checked on `accessed`)."""
+    page = "riverside-county/corona/washer-dryer-repair/index.html"
+    accessed = "2026-12-16"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "cor_elec": "https://www.coronaca.gov/departments/utilities/customer-care/services/electric-service",
+        "cor_issue": "https://www.coronaca.gov/departments/utilities/customer-care/report-an-issue",
+        "cor_map": "https://www.coronaca.gov/departments/corona-power-outage-map",
+        "cor_terms": "https://cdn.prod.website-files.com/65799af8ef225180fdf1ba2e/687831837dbfb163749e35f0_Electric%20Rebates%20Terms%20and%20Conditions_20250220.pdf",
+        "cor_water": "https://www.coronaca.gov/departments/utilities/residents/residential-programs-rebates",
+        "sce_area": "https://newsroom.edison.com/internal_redirect/cms.ipressroom.com.s3.amazonaws.com/166/files/20193/SCE%20Service%20Area%20Fact%20Sheet_Ver2_04252019.pdf",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    # Re-read tonight (2026-12-16): SoCalGas gas-leak page, CPSC 5022, City of Corona electric-service (rebate table),
+    # report-an-issue, outage map, and residential water rebates pages. USFA and the Whirlpool manual (ManualsLib)
+    # were read for the Riverside washer/dryer page on 2026-12-14 (curl gets 403); SCE pages 2026-12-05; BHGS 2026-12-03.
+    src_accessed = {"usfa": "2026-12-14", "wp_hose": "2026-12-14", "sce_area": "2026-12-05",
+                    "sce_out": "2026-12-05", "bhgs": "2026-12-03", "cor_terms": "2026-12-16"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    # Only shops re-checked tonight on their own sites, and only where a page we opened names Corona (or Corona ZIPs)
+    # and lists washer and dryer repair. Each value: what the site says, the fee it publishes, hours, source URL.
+    # Left off: Sam's Services (Corona) — its site names washers and dryers only inside customer testimonials, not in
+    # its own service list; Appliance Solutions (Corona) — no washer/dryer repair in our sourced profile.
+    checked = {
+        "av-appliance-repair": (
+            "Based in Corona and local since 2008, per its homepage. Lists washer repair (won’t spin, drain, or start) and dryer repair (no heat, noise, won’t turn), and notes that a clogged dryer vent can cause slow drying and overheating. Site shows State license #A45173.",
+            "$65 washer service call and $65 dryer service call, waived when you go ahead with the repair; parts and labor under warranty.",
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://avappliancerepair.com/appliance-service-call-pricing/",
+        ),
+        "brand-appliance-repair": (
+            "Family-owned and operated, located in Corona; serves Corona ZIPs 92879–92883 plus nearby Riverside County ZIPs. Its Washer and Dryer Repair page covers leaking washers and dryers that lose heat, and recommends an annual professional dryer vent cleaning of the whole vent path, including inside the dryer.",
+            "No fee published; the site says to call for a quote.",
+            "Not published on the pages we opened",
+            "https://www.brandappliancerepair.com/washer-and-dryer-repair",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance, heating, and air conditioning company. Its Corona page gives 290 Sabina Peak Cir, Corona 92881, and lists the Corona ZIPs it serves; its Appliance Repair page lists washers and dryers among the appliance types it works on.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/corona-ca/",
+        ),
+        "tru-way-appliance": (
+            "Family-owned parts store and repair service in Corona since 1976 (1141 Pomona Rd #F). Its repairs page lists washers and dryers, and it offers free do-it-yourself advice by phone. Site shows State Contractor’s License #635254.",
+            "No fee published on the pages we opened.",
+            "Winter: Mon–Fri 8 a.m.–5 p.m.; summer adds Sat 9 a.m.–1 p.m.",
+            "https://www.tru-wayappliance.com/appliance-repairs",
+        ),
+        "mg-service": (
+            "Owner-operated (George), based in Anaheim Hills; Corona, Norco, Eastvale, Jurupa Valley, Temescal Valley, and Riverside are on its Riverside County list. Lists front-load and top-load washers and gas and electric dryers, all brands. Says to call before 4 p.m. for same-day service.",
+            "Service call (diagnostic fee) waived when you book the repair; amount not published. Promises a quote before work begins.",
+            "Mon–Fri 8 a.m.–8 p.m.; Sat 9 a.m.–4 p.m.; Sun closed; emergency calls by phone",
+            "https://mgserviceappliance.com/",
+        ),
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside (owner Michael), locally owned since 2013; Corona is on its service-area list. Repairs front-load and top-load washers and stacked laundry centers (draining, spinning, filling, leaking, error codes) and gas and electric dryers.",
+            "Service-call fee waived with a completed repair; amount not published — call or text your city and ZIP for the rate. Warranty on every completed repair.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/services/washer-repair",
+        ),
+        "nash-appliance-group": (
+            "Lists washer and dryer repair among its services and names Corona among the cities it serves (with Temecula, Murrieta, Menifee, Perris, Wildomar, and Lake Elsinore). No street address on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} <= set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Corona"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    cor = href(page, "/riverside-county/corona/")
+    cor_fridge = href(page, CORONA_FRIDGE_PATH)
+    riv_laundry = href(page, RIVERSIDE_LAUNDRY_PATH)
+    rc_washer = href(page, "/riverside-county/washer-repair/")
+    rc_dryer = href(page, "/riverside-county/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Corona · Inland Empire, California</p>
+      <h1>Washer and dryer repair in Corona, CA</h1>
+      <p class="lede">A washer that won’t drain or a dryer that needs two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to tell a power problem from a broken machine when Corona has two electric providers, the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, the City of Corona and Water$mart rebates if you decide to replace, and the {len(shops)} shops in our directory whose own sites list washer and dryer repair and name Corona — {len(based)} of them based in the city — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 16, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas dryer?</strong> SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power? Corona has two electric providers</h2>
+      <p>Most Corona homes get power from Southern California Edison, which lists Corona in its service area. {a("sce_area", "Source: SCE service-area fact sheet (PDF)")}. The City of Corona also runs its own electric utility, created in 2001; it serves the city’s electric service area, and new developments there become city customers when capacity is available. The city says its electric customers are the ones who do not get an electric bill from Edison. {a("cor_elec", "Source: City of Corona, Electric Service")}.</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> If only the laundry room is dead, look for a tripped breaker before you book a repair.</li>
+        <li><strong>You get an Edison bill:</strong> check your address on {a("sce_out", "SCE’s outage status page")}.</li>
+        <li><strong>You get your electric bill from the City of Corona:</strong> call the Utilities Department at (951) 736-2234 (Monday–Thursday, 7 a.m.–6 p.m.); on weekends and after hours, call the same number and press 4. {a("cor_issue", "Source: City of Corona, Report an Issue")}. The city’s {a("cor_map", "power outage page")} also links to Edison’s Public Safety Power Shutoff information.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>Two Corona shops below say the same on their own sites: Brand Appliance Repair recommends an annual professional cleaning of the whole vent path, and AV Appliance Repair notes that a clogged vent can cause slow drying and overheating. If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking or not draining? Start with the hoses and the drain</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide, p. 13 (via ManualsLib)")}.</li>
+        <li><strong>Leaving for a trip?</strong> The same guide says to turn off the water supply to the washer and unplug it while you are away, to avoid flooding from a pressure surge.</li>
+        <li><strong>Odor or residue in an HE washer?</strong> Whirlpool says to use HE detergent and never more than the recommended amount, leave the lid open between loads, and run its cleaning cycle at least once a month or every 30 loads.</li>
+        <li><strong>Water left in the drum?</strong> A clogged pump filter or kinked drain hose is common and often fixable at home; see our guide to <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+        <li><strong>Prefer to fix it yourself?</strong> Tru-Way Appliance, a Corona parts store listed below, says on its site that it gives free do-it-yourself advice by phone.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check Corona’s rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. Before you buy:</p>
+      <ul>
+        <li><strong>City of Corona electric customers</strong> (no Edison bill): the city’s residential rebate table lists up to $100 for a clothes washer and up to $100 for an electric clothes dryer, one each per 5 years, and the product must be listed on energystar.gov. You apply online with your receipt and a photo of the item installed, and the credit can take up to two billing cycles to appear. {a("cor_elec", "Source: City of Corona, Electric Service — Residential Rebates")}; the city’s {a("cor_terms", "rebate terms and conditions (PDF)")} say to submit within 180 days of purchase with a dated sales receipt.</li>
+        <li><strong>Edison customers:</strong> the city’s page points you to SCE for its own rebate offers; the city rebate above does not apply.</li>
+        <li><strong>Water rebate (any Corona Utilities water customer):</strong> the city’s residential rebate page lists up to $200 for a high-efficiency clothes washer with a water factor of 4.0 or less, one per property, applied for at SoCalWaterSmart.com while funding lasts; the city and Western Municipal Water District add to the Metropolitan Water District rebate automatically. {a("cor_water", "Source: City of Corona, Residential Programs &amp; Rebates")}.</li>
+      </ul>
+      <p>Rebates change and have program rules; read the current terms before you buy.</p>
+
+      <h2>6. Shops that list washer and dryer repair and name Corona ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Corona (or Corona ZIP codes) on its own website, and lists washer and dryer repair. We re-checked each site on December 16, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Corona-based shops are listed first. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about washers and dryers</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Corona address.</strong> Two shops publish a number: AV Appliance Repair lists a $65 washer or dryer service call and NaSh Appliance Group a $79 diagnostic fee, both waived if you go ahead with the repair. MMO and MG Service say the service call is waived with a repair but do not publish the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Corona”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p class="note">Run a Corona-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("sce_area", "SCE service-area fact sheet (PDF)")} and {a("sce_out", "SCE outage status")} (accessed {acc("sce_out")})</li>
+          <li>{a("cor_elec", "City of Corona — Electric Service and Residential Rebates")} (accessed {acc("cor_elec")})</li>
+          <li>{a("cor_terms", "City of Corona — Electric Rebates Terms and Conditions (PDF)")} (linked from the Electric Service page, accessed {acc("cor_terms")})</li>
+          <li>{a("cor_issue", "City of Corona — Report an Issue (outage numbers)")} and {a("cor_map", "Power Outage Map")} (accessed {acc("cor_issue")})</li>
+          <li>{a("cor_water", "City of Corona — Residential Programs &amp; Rebates (SoCal Water$mart)")} (accessed {acc("cor_water")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Corona, CA? Gas and dryer-vent safety, Corona Utilities vs. SCE outages, rebates, and {len(shops)} local shops with fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Corona, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Who do I call about a power outage in Corona?",
+             "acceptedAnswer": {"@type": "Answer", "text": "It depends on who bills you for electricity. Most Corona homes are Southern California Edison customers and should check SCE's outage status page. If you get your electric bill from the City of Corona instead, call the Utilities Department at (951) 736-2234; after hours and on weekends, call the same number and press 4."}},
+            {"@type": "Question", "name": "Are there rebates for a new washer or dryer in Corona?",
+             "acceptedAnswer": {"@type": "Answer", "text": "On December 16, 2026, the City of Corona listed up to $100 for an Energy Star clothes washer and up to $100 for an Energy Star electric dryer for its own electric customers (not Edison customers), and up to $200 for a high-efficiency clothes washer with a water factor of 4.0 or less through SoCal Water$mart for its water customers. Check the current terms before you buy."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Corona?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 16, 2026, AV Appliance Repair listed a $65 washer or dryer service call and NaSh Appliance Group a $79 diagnostic fee, both waived if you go ahead with the repair. Other shops say the service call is waived with a repair or ask you to call for a quote. Confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/corona/", "Corona"), (CORONA_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Corona, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
@@ -8238,6 +8484,7 @@ def main() -> None:
     page_murrieta_fridge(); remember("riverside-county/murrieta/refrigerator-repair/index.html")
     page_menifee_fridge(); remember("riverside-county/menifee/refrigerator-repair/index.html")
     page_riverside_laundry(); remember("riverside-county/riverside/washer-dryer-repair/index.html")
+    page_corona_laundry(); remember("riverside-county/corona/washer-dryer-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
