@@ -3864,7 +3864,7 @@
     "license": null,
     "facts": [
       "The homepage says the company has served the greater Valley of the Sun for over 30 years and calls itself “a local company.”",
-      "The homepage and About page publish an $85 service call and say the service call is free if you choose the company to do the repair (accessed 2026-11-28; confirm the current fee when you call).",
+      "The homepage publishes a $95 service call and says the service call is free if you choose the company to do the repair (re-checked 2026-12-17; the homepage previously showed $85 when accessed 2026-11-28; confirm the current fee when you call).",
       "The homepage describes a “no surprises billing policy”: a written quote in person before work starts.",
       "Appliances named: washers (including front-load and stackable), dryers, refrigerators, ovens and wall ovens, gas ranges, stoves and cooktops, dishwashers, microwave ovens, and garbage disposals.",
       "Published service areas run from Apache Junction and San Tan Valley across Mesa, Gilbert, Chandler, Tempe, Scottsdale, and Phoenix to the West Valley (Glendale, Peoria, Surprise, Goodyear, Avondale, and others)."
@@ -3873,12 +3873,12 @@
       {
         "url": "https://www.valleywideappliancerepair.com/",
         "accessed": "2026-11-28",
-        "facts": "name, phone, email, years serving the Valley, local-company claim, $85 service call free with repair, written quote policy, appliances, service areas, hours"
+        "facts": "name, phone, email, years serving the Valley, local-company claim, $85 service call free with repair (now $95, re-checked 2026-12-17), written quote policy, appliances, service areas, hours"
       },
       {
         "url": "https://www.valleywideappliancerepair.com/about",
         "accessed": "2026-11-28",
-        "facts": "about text, $85 service call, free with repair"
+        "facts": "about text, $85 service call (now $95 on the homepage, re-checked 2026-12-17), free with repair"
       }
     ]
   },
