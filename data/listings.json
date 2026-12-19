@@ -2502,7 +2502,7 @@
       "microwave",
       "ice-maker"
     ],
-    "hours": "Monday–Thursday 8:00 a.m.–6:00 p.m.; Friday 8:00 a.m.–5:00 p.m.; Sunday emergency only. Saturday hours are not listed on the homepage we opened.",
+    "hours": "Monday–Friday 8:00 a.m.–5:30 p.m.; Saturday 9:00 a.m.–4:00 p.m.; Sunday emergency only (accessed 2026-12-18).",
     "flags": [
       "family-owned",
       "locally-owned"
@@ -2510,14 +2510,14 @@
     "facts": [
       "The company describes itself as family-owned and advertises same-day appliance repair in French Valley, Temecula, Murrieta, Riverside, and surrounding areas.",
       "Customer comments published on the company's own homepage refer to the technician as Igor (or Yigor) and describe the business as a locally owned small business.",
-      "The website says the company has 10+ years of experience, is fully insured, and offers a six-month warranty (accessed 2026-11-18; confirm current terms when you call).",
+      "The website publishes a $99 inspection fee applied toward the repair, upfront flat-rate pricing, and a 3-month warranty on every repair (accessed 2026-12-18; confirm current terms when you call).",
       "Appliances listed are refrigerators, washers, dryers, dishwashers, ovens and ranges, microwaves, and ice makers."
     ],
     "sources": [
       {
         "url": "https://adessaappliance.com/",
-        "accessed": "2026-11-18",
-        "facts": "name, phone, email, hours, family-owned claim, French Valley/Temecula/Murrieta/Riverside service, appliances, insured and six-month warranty claims"
+        "accessed": "2026-12-18",
+        "facts": "name, phone, email, hours (Mon–Fri 8 a.m.–5:30 p.m., Sat 9 a.m.–4 p.m., Sun emergency only), $99 inspection fee applied to repair, 3-month warranty, family-owned claim, service areas, appliances"
       }
     ],
     "citySlug": "riverside-county",

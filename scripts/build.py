@@ -865,6 +865,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/menifee/refrigerator-repair/"))}">Refrigerator repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/riverside/washer-dryer-repair/"))}">Washer &amp; dryer repair in Riverside</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
@@ -1382,6 +1383,10 @@ def page_home() -> None:
           <h3>Washer &amp; dryer repair in Corona</h3>
           <p>Gas-smell and dryer-vent safety, Corona Utilities vs. SCE outage numbers, washer-hose checks, city and Water$mart rebates, and 7 shops with their published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/temecula/washer-dryer-repair/"))}">
+          <h3>Washer &amp; dryer repair in Temecula</h3>
+          <p>Gas-smell and dryer-vent safety, SCE outage check, washer-hose checks, Water$mart washer rebates, and 10 shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1707,6 +1712,9 @@ for _key in ("riverside", "washer", "dryer"):
 for _key in ("corona", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/corona/washer-dryer-repair/", "Washer and dryer repair in Corona: dryer-vent safety, Corona Utilities vs. SCE outages, rebates, local shops"))
+for _key in ("temecula", "murrieta", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/temecula/washer-dryer-repair/", "Washer and dryer repair in Temecula: gas and dryer-vent safety, SCE outage check, rebates, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -3323,7 +3331,7 @@ def page_temecula_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. Action Appliance in Temecula is a store with its own service department.</li>
         <li><strong>Searching “appliance repair Temecula”?</strong> Not every result is a local shop. One Temecula-named domain we opened tonight said it is a parked domain for sale that connects callers to unnamed “independent local providers.” Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(tem)}">Temecula directory page</a> (washers, dryers, ovens, and more), <a href="{e(mur)}">Murrieta</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(tem)}">Temecula directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, TEMECULA_LAUNDRY_PATH))}">washer and dryer repair in Temecula</a>, <a href="{e(mur)}">Murrieta</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Temecula-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5221,7 +5229,7 @@ def page_corona_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Corona”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, <a href="{e(href(page, TEMECULA_LAUNDRY_PATH))}">washer and dryer repair in Temecula</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Corona-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5274,6 +5282,255 @@ def page_corona_laundry() -> None:
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/corona/", "Corona"), (CORONA_LAUNDRY_PATH, "Washer and dryer repair")]
     write_page(page, layout(page, "Washer & Dryer Repair in Corona, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
+
+TEMECULA_LAUNDRY_PATH = "/riverside-county/temecula/washer-dryer-repair/"
+
+
+def page_temecula_laundry() -> None:
+    """Riverside County city + appliance page: washer and dryer repair in Temecula (shops re-checked on `accessed`)."""
+    page = "riverside-county/temecula/washer-dryer-repair/index.html"
+    accessed = "2026-12-18"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "sce_area": "https://newsroom.edison.com/internal_redirect/cms.ipressroom.com.s3.amazonaws.com/166/files/20193/SCE%20Service%20Area%20Fact%20Sheet_Ver2_04252019.pdf",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "rcwd_reb": "https://www.ranchowater.com/rebates",
+        "watersmart": "https://socalwatersmart.com/en/residential/",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    src_accessed = {
+        "socalgas": "2026-12-16", "cpsc": "2026-12-16", "usfa": "2026-12-14",
+        "wp_hose": "2026-12-14", "sce_area": "2026-12-05", "sce_out": "2026-12-05",
+        "bhgs": "2026-12-03",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    checked = {
+        "assured-appliance-repair": (
+            "Family-owned and operated by Temecula Valley natives, servicing the valley for over 15 years with 35+ years of industry experience. Lists washers and dryers among the household appliances it repairs and stocks common parts on its trucks.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Family-owned service covering French Valley, Temecula, Murrieta, and nearby cities; lists washer repair and dryer repair with same-day service in most cases.",
+            "$99 inspection fee applied toward your repair; quotes an upfront flat rate before work starts. 3-month warranty on every repair.",
+            "Mon–Fri 8 a.m.–5:30 p.m.; Sat 9 a.m.–4 p.m.; Sun emergency only",
+            "https://adessaappliance.com/",
+        ),
+        "socal-appliance-co": (
+            "Based in Temecula and serves Temecula, Murrieta, Menifee, Lake Elsinore, Wildomar, French Valley, Winchester, and Canyon Lake. Lists washers and dryers among the residential and commercial appliances it repairs.",
+            "No fee published on the homepage we opened.",
+            "Advertises 24/7 availability, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "action-appliance-temecula": (
+            "Local appliance store at 26810 Ynez Court in Temecula with its own factory-trained service and parts department; repairs washing machines and dryers and helps source hard-to-find replacement parts.",
+            "No amount published. The service-request page says staff will tell you the cost of the initial visit and diagnosis when they call to confirm.",
+            "Service generally Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–5 p.m.; Sun closed, no service",
+            "https://www.actionmaytag.com/service-request",
+        ),
+        "inland-valley-appliance-service": (
+            "Murrieta family business (State license #A43064) serving Temecula, Murrieta, Menifee, Wildomar, Canyon Lake, South Winchester, and parts of Lake Elsinore. Lists major household appliances including washers and dryers.",
+            "No fee published on the homepage we opened.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Based in Murrieta; its service-area page names Temecula, Murrieta, Menifee, Wildomar, Lake Elsinore, French Valley, Winchester, and Canyon Lake, and lists washers and dryers across major brands including Whirlpool and Frigidaire.",
+            "No fee published on the pages we opened.",
+            "Service Mon–Fri 8 a.m.–7 p.m.; Sat depending on availability; Sun closed (office Mon–Fri 9 a.m.–4:30 p.m.)",
+            "https://donsappliancessocal.com/murrieta/",
+        ),
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside (owner Michael), locally owned since 2013; Temecula is on its service-area list. Repairs front-load and top-load washers, stacked laundry centers, and gas and electric dryers.",
+            "Service-call fee waived with a completed repair; amount not published — call or text your city and ZIP for the rate. Warranty on every completed repair.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/services/washer-repair",
+        ),
+        "nash-appliance-group": (
+            "Lists washer and dryer repair among its services and names Temecula among the cities it serves (with Murrieta, Menifee, Perris, Wildomar, Lake Elsinore, and Corona). No street address on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance and HVAC company based in Corona; names Temecula in its service area and lists washers and dryers on its Appliance Repair page.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/appliance-repair/",
+        ),
+        "appliance-showroom-hemet": (
+            "Hemet-based sales, parts, and repair shop servicing washers and gas or electric dryers (in-warranty and out-of-warranty); stocks common parts and ships parts by phone.",
+            "$129.00 service-call rate for Temecula, Murrieta, Wildomar, and Lake Elsinore; basic total labor listed as initial visit + $99.",
+            "Store hours Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed (confirm service scheduling by phone)",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} <= set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Temecula"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    tem = href(page, "/riverside-county/temecula/")
+    tem_fridge = href(page, TEMECULA_FRIDGE_PATH)
+    mur = href(page, "/riverside-county/murrieta/")
+    cor_laundry = href(page, CORONA_LAUNDRY_PATH)
+    riv_laundry = href(page, RIVERSIDE_LAUNDRY_PATH)
+    rc_washer = href(page, "/riverside-county/washer-repair/")
+    rc_dryer = href(page, "/riverside-county/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Temecula · Southwest Riverside County, California</p>
+      <h1>Washer and dryer repair in Temecula, CA</h1>
+      <p class="lede">A washer that won’t drain or a dryer that needs two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to rule out a power outage, the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, local water rebates if you decide to replace, and the {len(shops)} shops in our directory whose own sites list washer and dryer repair and name Temecula — {len(based)} of them based right in the city — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 18, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas dryer?</strong> SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>Temecula is in Southern California Edison’s service area. {a("sce_area", "Source: SCE service-area fact sheet (PDF)")}. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>Check for an outage:</strong> if other rooms or neighbors are out too, check your address on {a("sce_out", "SCE’s outage status page")}.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking or not draining? Start with the hoses and the drain</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide, p. 13 (via ManualsLib)")}.</li>
+        <li><strong>Leaving for a trip?</strong> The same guide says to turn off the water supply to the washer and unplug it while you are away, to avoid flooding from a pressure surge.</li>
+        <li><strong>Odor or residue in an HE washer?</strong> Whirlpool says to use HE detergent and never more than the recommended amount, leave the lid open between loads, and run its cleaning cycle at least once a month or every 30 loads.</li>
+        <li><strong>Water left in the drum?</strong> A clogged pump filter or kinked drain hose is common and often fixable at home; see our guide to <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+        <li><strong>Looking for a replacement part locally?</strong> Action Appliance on Ynez Court in Temecula has a parts department that helps identify hard-to-find parts, and Appliance Showroom in Hemet stocks common parts and ships by phone.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check water rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. Before you buy a new washer:</p>
+      <ul>
+        <li><strong>Rancho California Water District &amp; SoCal Water$mart:</strong> Rancho Water’s rebates page lists residential clothes washer rebates administered through the Metropolitan Water District’s SoCal Water$mart program. {a("rcwd_reb", "Source: Rancho California Water District, Rebates &amp; Programs")}.</li>
+        <li><strong>Qualifying models and amounts:</strong> SoCal Water$mart lists residential High-Efficiency Clothes Washer rebates starting at $85 for models that meet or exceed the CEE Tier 1 standard. Exact amounts vary by water agency and depend on available funding, so check your address and current terms online before you buy. {a("watersmart", "Source: SoCal Water$mart, Residential Rebates")}.</li>
+      </ul>
+
+      <h2>6. Shops that list washer and dryer repair and name Temecula ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Temecula on its own website, and lists washer and dryer repair. We re-checked each site on December 18, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Temecula-based shops are listed first, followed by Murrieta and nearby regional shops. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Temecula address.</strong> Three shops publish a number: NaSh Appliance Group lists a $79 diagnostic fee (waived with repair), Adessa Appliance Repair lists a $99 inspection fee (applied toward your repair), and Appliance Showroom lists a $129.00 service-call rate for Temecula. MMO says its service call is waived with a completed repair without publishing the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Temecula”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(mur)}">Murrieta</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p class="note">Run a Temecula-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("sce_area", "SCE service-area fact sheet (PDF; lists Temecula)")} and {a("sce_out", "SCE outage status")} (accessed {acc("sce_out")})</li>
+          <li>{a("rcwd_reb", "Rancho California Water District — Rebates &amp; Programs")} (accessed {accessed})</li>
+          <li>{a("watersmart", "SoCal Water$mart — Residential Rebates (High-Efficiency Clothes Washers)")} (accessed {accessed})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Temecula, CA? Gas and dryer-vent safety, SCE outage check, Water$mart rebates, and {len(shops)} local shops with fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Temecula, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to leave the area immediately and call it at 1-800-427-2200 from a safe location, and to call 9-1-1 if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Why is my electric dryer tumbling with no heat?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric dryers use a double-pole 240-volt circuit; if one side of the breaker trips, the drum can still turn without heating. Check the breaker first, check SCE's outage status if other power is out, and inspect the lint screen and exhaust vent before paying for a part."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Temecula?",
+             "acceptedAnswer": {"@type": "Answer", "text": "On December 18, 2026, Rancho California Water District listed residential clothes washer rebates through the Metropolitan Water District's SoCal Water$mart program, which starts at $85 for models meeting or exceeding the CEE Tier 1 standard. Rebates vary by water agency and funding availability; verify eligibility before buying."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Temecula?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 18, 2026, NaSh Appliance Group listed a $79 diagnostic fee (waived with repair), Adessa Appliance Repair listed a $99 inspection fee (applied toward the repair), and Appliance Showroom listed a $129.00 service-call rate for Temecula. Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/temecula/", "Temecula"), (TEMECULA_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Temecula, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
@@ -8761,6 +9018,7 @@ def main() -> None:
     page_menifee_fridge(); remember("riverside-county/menifee/refrigerator-repair/index.html")
     page_riverside_laundry(); remember("riverside-county/riverside/washer-dryer-repair/index.html")
     page_corona_laundry(); remember("riverside-county/corona/washer-dryer-repair/index.html")
+    page_temecula_laundry(); remember("riverside-county/temecula/washer-dryer-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
