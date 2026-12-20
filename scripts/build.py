@@ -868,6 +868,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
@@ -1395,6 +1396,10 @@ def page_home() -> None:
           <h3>Refrigerator repair in Scottsdale, AZ</h3>
           <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in brand questions to ask, and 11 shops with published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/phoenix/scottsdale/washer-dryer-repair/"))}">
+          <h3>Washer &amp; dryer repair in Scottsdale, AZ</h3>
+          <p>Gas and dryer-vent safety, an SRP / APS outage check, washer hose checks, hard water and rebates, and local shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Chandler, AZ</h3>
           <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in refrigerator questions, and 21 shops with published fees and hours.</p>
@@ -1718,6 +1723,9 @@ for _key in ("temecula", "murrieta", "washer", "dryer"):
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
+for _key in ("scottsdale", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/scottsdale/washer-dryer-repair/", "Washer and dryer repair in Scottsdale, AZ: gas and dryer-vent safety, SRP/APS outage check, hard water, local shops"))
 for _key in ("scottsdale", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/scottsdale/refrigerator-repair/", "Refrigerator repair in Scottsdale, AZ: SRP/APS outage check, hard-water ice tips, built-in brands, local shops"))
@@ -5534,6 +5542,341 @@ def page_temecula_laundry() -> None:
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
+SCOTTSDALE_LAUNDRY_PATH = "/phoenix/scottsdale/washer-dryer-repair/"
+
+
+def page_scottsdale_laundry() -> None:
+    """Phoenix city + appliance page: washer and dryer repair in Scottsdale, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/scottsdale/washer-dryer-repair/index.html"
+    accessed = "2026-12-19"
+    src = {
+        "swgas": "https://www.swgas.com/en/safety",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "elec_map": "https://ww2.scottsdaleaz.gov/Assets/ScottsdaleAZ/General+Plan/maps/ElectricalReferenceMap.pdf",
+        "aps_contact": "https://www.aps.com/en/Utility/Contact-Us",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "sc_ccr": "https://www.scottsdaleaz.gov/docs/default-source/scottsdaleaz/water/water-quality/annual-reports/2025-water-quality-report.pdf",
+        "sc_reb": "https://www.scottsdaleaz.gov/water/water-conservation/rebates",
+    }
+    src_accessed = {"cpsc": "2026-12-16", "usfa": "2026-12-14", "wp_hose": "2026-12-14"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HRS = "Not published on the pages we opened"
+    # Only shops re-checked on `accessed` on their own sites. Each value: what the site says about
+    # washers/dryers and Scottsdale, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "high-desert-appliance-repair": (
+            "Locally owned and operated at 16427 N Scottsdale Rd, Scottsdale 85254; lists washers and dryers among the appliances it services and serves Scottsdale, North Phoenix, Cave Creek, Carefree, Paradise Valley, and Fountain Hills.",
+            "$89.00 diagnosis fee, waived when you choose to repair with them; discounts listed for military, first responders, educators, and seniors (mention them before you pay).",
+            "Office hours Mon–Fri 8 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.",
+            "https://highdesertappliancerepair.com/pricing-discounts/",
+        ),
+        "hillside-appliance-services": (
+            "Based at 10975 E Mary Katherine Dr, Scottsdale 85259; family-owned business that says it specializes in home refrigeration, kitchen, and laundry appliances. Lists washers and dryers.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/",
+        ),
+        "scottsdale-refrigeration": (
+            "Scottsdale-based company; its homepage lists laundry appliance repair for washers and dryers, including gas and electric dryers.",
+            "No fee quoted here for laundry repair; confirm by phone.",
+            "Mon–Sun 8 a.m.–8 p.m.",
+            "https://scottsdalerefrigeration.com/",
+        ),
+        "anderson-appliance": (
+            "Scottsdale residential appliance company; says its technicians work on everything from refrigerators, ovens, microwaves, and dishwashers to washers and dryers.",
+            NP_FEE,
+            NP_HRS,
+            "https://andersonappliancellc.com/",
+        ),
+        "all-city-appliance-repair": (
+            "Has a Scottsdale page that says it repairs most models and brands of appliances in the Scottsdale, Tempe, Chandler, Gilbert, Mesa, and Phoenix area and that most service calls receive same-day service. The page does not name washers or dryers; our directory listing records washer and dryer repair for this shop.",
+            "Says its service call is always free with the repair (amount not published).",
+            NP_HRS,
+            "https://www.allcityappliancerepairservice.com/appliance-repair/scottsdale.html",
+        ),
+        "valley-services": (
+            "Mesa-based family business; has a Scottsdale page titled “Fridge, Washer, Dryer and Oven Repair in Scottsdale.”",
+            "Says the diagnostic fee is waived if you go ahead with the repair (amount not published on the pages used here).",
+            "Appliance repair 7 days a week, 6 a.m.–9 p.m.",
+            "https://www.azvalleyservices.com/appliance-repair-scottsdale-az/",
+        ),
+        "tiger-appliance-repair": (
+            "Family owned and operated; has a Scottsdale page and a Scottsdale office at 3430 N Scottsdale Rd Ste 104-13. Its Scottsdale page lists washer repair and dryer repair.",
+            "Service charge starting at $139.95 depending on the brand and type of appliance; non-refundable and applied toward the repair if you go ahead. Written estimate for parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://tigermechanical.net/scottsdale-az/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists washers, dryers, and dryer vents among its services. Names Scottsdale among the areas it serves.",
+            NP_FEE,
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "appliance-works": (
+            "Arizona family-owned company; lists Washer Repair and Dryer Repair and has a Scottsdale appliance repair page.",
+            NP_FEE,
+            NP_HRS,
+            "https://applianceworksaz.com/",
+        ),
+        "lux-appliance-care": (
+            "Phoenix-based, family-owned company; lists washer repair and dryer repair and names Scottsdale among its service areas.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you proceed.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "robbys-appliance-repair": (
+            "Owner-operated Phoenix business; lists washer repair and dryer repair (electric and gas) and names Scottsdale among the cities it serves.",
+            "$75 service fee, waived if repairs are done.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat–Sun 9 a.m.–2 p.m.",
+            "https://www.robbysappliancerepair.com/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); lists washer repair, dryer repair, and dryer vent cleaning, and says it repairs top-load, front-load, and commercial washers. Names Scottsdale among the cities it serves.",
+            "$100 service call, waived if you proceed with repairs.",
+            NP_HRS,
+            "https://azfreeze.com/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Phoenix-area company that lists washers and dryers and names Scottsdale among its service areas. Note: its list of work it does not take on includes washer transmissions or bearings, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, the service call fee applies.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned and operated; lists washer repair and dryer repair and says it dispatches to Phoenix and Scottsdale.",
+            "$125 dispatch (service) fee, applied toward the total cost of service if you move forward.",
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.",
+            "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+        ),
+        "a-and-d-appliance-repair": (
+            "Family-owned and operated, with 30+ years of experience; lists washers and dryers and names Scottsdale in its East Valley service area.",
+            NP_FEE,
+            NP_HRS,
+            "https://ad-appliance.com/",
+        ),
+        "beyer-appliance-service": (
+            "Tempe-based since 1992; lists washers and dryers and names Scottsdale among the areas it serves. Also runs a parts counter.",
+            NP_FEE,
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "e-and-j-appliance": (
+            "Tempe-based, family-owned East Valley company serving homeowners since 1982; lists washer and dryer repair and names Scottsdale among its service areas.",
+            "Says its service call and diagnosis fee is waived with repair (amount not published).",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/",
+        ),
+        "true-home-maintenance": (
+            "Mesa-based HVAC and appliance company, family owned since 2012; lists washers and dryers and names Scottsdale among its service areas.",
+            NP_FEE,
+            NP_HRS,
+            "https://truehomeac.com/appliances/",
+        ),
+        "united-appliances-and-air": (
+            "Phoenix appliance repair and HVAC/refrigeration contractor (ROC #348336); lists washing machines and dryers and names Scottsdale among its service areas.",
+            NP_FEE,
+            NP_HRS,
+            "https://unitedapplianceandair.com/",
+        ),
+        "az-major-appliance": (
+            "Gilbert-based, family-owned company; calls itself washer, dryer, refrigerator, and range repair specialists and names Scottsdale among its service areas.",
+            "$100 service call, applied toward the cost of necessary repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "hometech-appliance-repair": (
+            "Small, owner-operated Chandler company; lists washers and dryers and names Scottsdale among its service areas.",
+            NP_FEE,
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/about/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run Chandler business; lists washer and dryer repair and names Scottsdale in its service area.",
+            "Says a service charge applies for travel and diagnosis and is waived if you go ahead with the complete repair (amount not published); offers free advice over the phone.",
+            NP_HRS,
+            "https://jazzappliancerepair.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Valley company for over 30 years; lists washer repair, dryer repair, front-loading washers, and stackable washers and dryers, and names Scottsdale and South Scottsdale in its service area.",
+            "$95 service call; free if you choose the company to do the repair. Written quote in person before work starts.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "elite-appliance-repair": (
+            "Family-owned company; lists washers and dryers and names Scottsdale among the areas it serves.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–5 p.m.; Sat–Sun closed",
+            "https://www.eliteappliancesrepair.com/",
+        ),
+        "menmax-appliance-repair": (
+            "Peoria-based; lists washer repair and electric and gas dryers and names Scottsdale among its service areas.",
+            NP_FEE,
+            "Office Mon–Fri 7 a.m.–7 p.m., Sat–Sun 8 a.m.–6 p.m.; appointments daily 8 a.m.–6 p.m.",
+            "https://menmaxrepair.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} <= set(by_slug[s].get("appliances", []))
+             and s != "a-quality-refrigeration"]
+    shops.sort(key=lambda l: 0 if ((l.get("address") or {}).get("city") == "Scottsdale") else 1)
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Scottsdale"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    scottsdale = href(page, "/phoenix/scottsdale/")
+    scot_fridge = href(page, SCOTTSDALE_FRIDGE_PATH)
+    phx_washer = href(page, "/phoenix/washer-repair/")
+    phx_dryer = href(page, "/phoenix/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Scottsdale · Phoenix metro, Arizona</p>
+      <h1>Washer and dryer repair in Scottsdale, AZ</h1>
+      <p class="lede">A washer that won’t drain or a dryer that needs two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to tell whether it is the machine or the power (Scottsdale is split between two electric companies), the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, Scottsdale’s hard water and rebates, and the {len(shops)} shops in our directory whose listings include washer and dryer repair and that name Scottsdale — {len(based)} of them based in Scottsdale — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 19, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "phoenix")}{registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell rotten eggs near a gas dryer?</strong> Southwest Gas adds an odor like sulfur or rotten eggs to natural gas. If you smell it, leave the area, then from a safe place call 911 and Southwest Gas at 877-860-6020. Do not smoke or use matches or lighters. {a("swgas", "Source: Southwest Gas, Safety")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>Scottsdale has no city electric company; two utilities split the city. The City of Scottsdale’s General Plan electrical map shades the areas served by SRP and the areas served by APS, and the dividing line does not follow a single street. {a("elec_map", "Source: City of Scottsdale, Electrical Reference Map (PDF)")}. Your electric bill, or the address lookup on either utility’s site, tells you which one is yours. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows areas without power, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> its Contact Us page lists an outage hotline of 602-371-3680 or 855-688-2437. {a("aps_contact", "Source: APS, Contact Us")}. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking or not draining? Start with the hoses and the drain</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide, p. 13 (via ManualsLib)")}.</li>
+        <li><strong>Leaving for a trip?</strong> The same guide says to turn off the water supply to the washer and unplug it while you are away, to avoid flooding from a pressure surge.</li>
+        <li><strong>Odor or residue in an HE washer?</strong> Whirlpool says to use HE detergent and never more than the recommended amount, leave the lid open between loads, and run its cleaning cycle at least once a month or every 30 loads.</li>
+        <li><strong>Water left in the drum?</strong> A clogged pump filter or kinked drain hose is common and often fixable at home; see our guide to <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+        <li><strong>Hard water:</strong> Scottsdale Water’s 2025 Water Quality Report lists approximate hardness of 13–15 grains per gallon south of Indian School Road, and 13–17 grains per gallon from Indian School Road north (about 215–290 mg/L). {a("sc_ccr", "Source: Scottsdale Water 2025 Water Quality Report (PDF)")}. If your home is not on Scottsdale Water, check your own provider’s report.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. The Scottsdale Water residential rebates page lists rebates such as smart irrigation controllers, toilets, and pool removal, but it does not list a clothes-washer rebate. {a("sc_reb", "Source: Scottsdale Water, Rebates")} (checked December 19, 2026). If you get water from another provider, check that provider’s own rebate page.</p>
+
+      <h2>6. Shops that list washer and dryer repair and name Scottsdale ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Scottsdale, and has washer and dryer repair in its directory listing. We re-checked the shops’ own sites on December 19, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Scottsdale-based shops are listed first, followed by shops based elsewhere in the Valley. Not ranked. A-Quality Refrigeration is left off because it serves only South Scottsdale.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Scottsdale address.</strong> Seven shops above publish a number: High Desert Appliance Repair lists an $89 diagnosis fee (waived with repair), Robby’s Appliance Repair a $75 service fee (waived with repair), Arizona Freeze a $100 service call (waived with repair), Valley Wide Appliance Repair a $95 service call (free with repair), Appliance Care &amp; Repair a $125 dispatch fee (applied toward the repair), AZ Major Appliance Repair a $100 service call (applied toward the repair), and Tiger Appliance Repair a service charge starting at $139.95 (applied toward the repair). Lux, E&amp;J, Jazz, Kaelric, and All City mention a fee or waiver without giving an amount. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Scottsdale”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(scottsdale)}">Scottsdale directory page</a>, <a href="{e(scot_fridge)}">refrigerator repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p class="note">Run a Scottsdale-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("swgas", "Southwest Gas — Safety")} (accessed {accessed})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("elec_map", "City of Scottsdale — General Plan, Electrical Reference Map (PDF)")}, {a("srp_out", "SRP — Power outages and storm safety")}, and {a("aps_contact", "APS — Contact Us")} (accessed {accessed})</li>
+          <li>{a("sc_ccr", "Scottsdale Water — 2025 Water Quality Report (PDF)")} (accessed {accessed})</li>
+          <li>{a("sc_reb", "Scottsdale Water — Rebates")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Scottsdale, AZ? Gas and dryer-vent safety, SRP/APS outage check, hard water, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Scottsdale, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer in Scottsdale?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Southwest Gas says natural gas has an odor like rotten eggs. If you smell it, leave the area, then from a safe place call 911 and Southwest Gas at 877-860-6020. Do not smoke or use matches or lighters."}},
+            {"@type": "Question", "name": "Is Scottsdale on SRP or APS power?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Both. The City of Scottsdale's General Plan electrical map shows areas served by SRP and areas served by APS, and the line does not follow one street. Check your electric bill. SRP's outage line is (602) 236-8888; APS lists an outage hotline of 602-371-3680 or 855-688-2437."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Scottsdale?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The Scottsdale Water residential rebates page, checked on December 19, 2026, does not list a clothes-washer rebate. If another provider supplies your water, check that provider's rebate page."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Scottsdale?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 19, 2026, High Desert Appliance Repair listed an $89 diagnosis fee waived with repair, Robby's Appliance Repair a $75 service fee waived with repair, Arizona Freeze a $100 service call waived with repair, Valley Wide Appliance Repair a $95 service call free with repair, Appliance Care & Repair a $125 dispatch fee applied toward the repair, AZ Major Appliance Repair a $100 service call applied toward the repair, and Tiger Appliance Repair a service charge starting at $139.95 applied toward the repair. Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/scottsdale/", "Scottsdale"), (SCOTTSDALE_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Scottsdale, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
+
 CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
 
 
@@ -9021,6 +9364,7 @@ def main() -> None:
     page_temecula_laundry(); remember("riverside-county/temecula/washer-dryer-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
+    page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
     page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_gilbert_fridge(); remember("phoenix/gilbert/refrigerator-repair/index.html")
