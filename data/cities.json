@@ -240,6 +240,49 @@
           }
         ],
         "splitBased": true
+      },
+      {
+        "slug": "surprise",
+        "name": "Surprise",
+        "match": [
+          "Surprise"
+        ],
+        "blurb": "Surprise is a fast-growing West Valley city northwest of Peoria and Glendale, running from the older core near Bell Road and Grand Avenue out to Sun City Grand, Surprise Farms, and the newer Asante and Prasada areas. No shop in this directory publishes a Surprise street address; the shops below are central Phoenix, Scottsdale, Mesa, Peoria, or Sun City shops that name Surprise in their service area on a source we opened. Always confirm your ZIP when you call, because far-west Surprise addresses can sit at the edge of a shop's route.",
+        "tips": [
+          "Not sure who your water provider is? Surprise homes are served by more than one water system, and the City of Surprise links to the 2025 report for the Circle City system and to Arizona Corporation Commission reports for other providers. Check the report for your own provider before you blame an appliance; mineral scale is a common factor in dishwasher, ice maker, and refrigerator water-line problems, so mention white buildup or slow water flow when you call.",
+          "Garage refrigerator acting up in summer? Whirlpool says its full-size refrigerators are meant for a location between 55 °F and 110 °F, and that the best range for performance and electricity use is 60–90 °F. A second fridge or freezer in a hot West Valley garage may be working outside that range. Tell the shop where the unit lives.",
+          "If you rent, call your landlord or property manager first. Arizona's landlord-tenant law (A.R.S. 33-1324) says a landlord must keep appliances the landlord supplied in good and safe working order. Report the problem in writing and check your lease before you hire a shop yourself. This is general information, not legal advice.",
+          "Ask about the service-call or diagnosis fee up front, and ask whether it is applied to or waived with the repair. Our Phoenix service-call fees page lists the fees shops have published, with the date we read them.",
+          "Check the license claim. Arizona contractors are licensed by the Registrar of Contractors (ROC). If a shop prints an ROC number on its site, you can look it up in the ROC's public contractor search before you book.",
+          "Watch for look-alike sites. Some websites built around a city name and the words \"appliance repair\" are lead-generation pages that pass your call to whoever is available. Before you call, make sure the website names the business, its owner or address, and a local phone number that matches other listings."
+        ],
+        "tipSources": [
+          {
+            "label": "City of Surprise: Drinking Water Quality Reports",
+            "url": "https://surpriseaz.gov/drinking-water-quality-reports"
+          },
+          {
+            "label": "Whirlpool: proper location and environment for a refrigerator",
+            "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator"
+          },
+          {
+            "label": "Arizona Revised Statutes 33-1324 (landlord to maintain fit premises)",
+            "url": "https://www.azleg.gov/ars/33/01324.htm"
+          },
+          {
+            "label": "Arizona Registrar of Contractors: contractor search",
+            "url": "https://azroc.my.site.com/AZRoc/s/contractor-search"
+          },
+          {
+            "label": "Phoenix service-call fees (this site)",
+            "url": "https://indieappliancerepair.com/phoenix/service-call-fees/"
+          },
+          {
+            "label": "How to spot a lead-generation repair site (this site)",
+            "url": "https://indieappliancerepair.com/guides/spot-a-lead-mill-repair-site/"
+          }
+        ],
+        "splitBased": true
       }
     ],
     "licenseSearchUrl": "https://azroc.my.site.com/AZRoc/s/contractor-search",
