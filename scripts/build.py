@@ -867,6 +867,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
@@ -1393,6 +1394,10 @@ def page_home() -> None:
           <h3>Washer &amp; dryer repair in Murrieta</h3>
           <p>Gas-smell and dryer-vent safety, SCE outage check, washer-hose checks, water-district washer rebates, and 9 shops with published fees and hours.</p>
         </a>
+        <a class="card cat-card" href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">
+          <h3>Oven &amp; range repair in Murrieta</h3>
+          <p>Gas-leak and cooking-fire safety, SCE outage and 240V breaker checks, self-clean tips, and 9 local shops with published fees and hours.</p>
+        </a>
         <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
           <h3>Refrigerator repair in Mesa, AZ</h3>
           <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
@@ -1728,6 +1733,9 @@ for _key in ("temecula", "murrieta", "washer", "dryer"):
 for _key in ("murrieta", "menifee", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/murrieta/washer-dryer-repair/", "Washer and dryer repair in Murrieta: gas and dryer-vent safety, SCE outage check, water-district rebates, local shops"))
+for _key in ("murrieta", "temecula", "menifee", "oven-range"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/murrieta/oven-range-repair/", "Oven and range repair in Murrieta: gas-leak safety, SCE outage and 240V breaker checks, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -4542,7 +4550,7 @@ def page_murrieta_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a> (washers, dryers, ovens, and more), <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">refrigerator repair in Menifee</a>, <a href="{e(MURRIETA_LAUNDRY_PATH)}">washer and dryer repair in Murrieta</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a> (washers, dryers, ovens, and more), <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">refrigerator repair in Menifee</a>, <a href="{e(MURRIETA_LAUNDRY_PATH)}">washer and dryer repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Murrieta-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5745,7 +5753,7 @@ def page_murrieta_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Murrieta-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5800,6 +5808,227 @@ def page_murrieta_laundry() -> None:
     })
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/murrieta/", "Murrieta"), (MURRIETA_LAUNDRY_PATH, "Washer and dryer repair")]
     write_page(page, layout(page, "Washer & Dryer Repair in Murrieta, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
+MURRIETA_OVEN_PATH = "/riverside-county/murrieta/oven-range-repair/"
+
+
+def page_murrieta_oven_range() -> None:
+    """Riverside County city + appliance page: oven and range repair in Murrieta (shops re-checked on `accessed`)."""
+    page = "riverside-county/murrieta/oven-range-repair/index.html"
+    accessed = "2026-12-22"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cdc_co": "https://www.cdc.gov/natural-disasters/psa-toolkit/dont-heat-your-home-with-a-gas-oven.html",
+        "nfpa": "https://www.nfpa.org/en/education-and-research/home-fire-safety/cooking",
+        "mur_util": "https://www.murrietaca.gov/DocumentCenter/View/16623/Utility-and-School-District-Contact-Information-PDF",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "ge_power": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17866",
+        "ge_noheat": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16242",
+        "ge_selfclean": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=19655",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    src_accessed = {"mur_util": "2026-12-20", "sce_out": "2026-12-20", "bhgs": "2026-12-03"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    # Only shops re-checked on `accessed` on their own sites. Each value: what the site says about
+    # ovens/ranges and Murrieta, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "inland-valley-appliance-service": (
+            "Murrieta local family business (State license #A43064) serving southern Riverside County including Murrieta. Lists Oven & Range Repair for electrical faults, gas connection issues, and worn components.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Murrieta office of a family-owned business; its Murrieta page lists ovens among the appliances it services and names Murrieta, Temecula, Menifee, and nearby cities.",
+            NP_FEE,
+            "Service Mon–Fri 8 a.m.–7 p.m.; Sat depending on availability; Sun closed (office Mon–Fri 9 a.m.–4:30 p.m.)",
+            "https://donsappliancessocal.com/murrieta/",
+        ),
+        "assured-appliance-repair": (
+            "Family-owned Temecula Valley service; lists ovens on its homepage, names Murrieta in its service area, and says it stocks common parts on its trucks to aim for one-trip repairs.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Family-owned service based in French Valley covering Murrieta, Temecula, Menifee, and nearby cities; lists Oven & Range Repair with same-day service in most cases.",
+            "$99 inspection fee applied toward your repair; quotes a flat rate before work starts. 3-month warranty on every repair.",
+            "Mon–Fri 8 a.m.–5:30 p.m.; Sat 9 a.m.–4 p.m.; Sun emergency only",
+            "https://adessaappliance.com/",
+        ),
+        "socal-appliance-co": (
+            "Based in Temecula; names Murrieta in its service area and lists oven ranges and stoves among the residential and emergency appliances it services.",
+            "No fee published on the homepage we opened.",
+            "Advertises 24/7 availability, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside since 2013; Murrieta is on its service-area list. Lists Oven & Stove Repair for bake or broil elements out, burners not lighting, and temperature issues.",
+            "Service-call fee waived with a completed repair; amount not published — call or text to confirm. Warranty on every completed repair.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/",
+        ),
+        "nash-appliance-group": (
+            "Lists oven and stove repair among its services and names Murrieta among the cities it serves (with Temecula, Menifee, Perris, Corona, Wildomar, and Lake Elsinore). No street address on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance and HVAC company based in Corona; its city list includes Murrieta, and its Appliance Repair page lists ovens, ranges, cooktops, and range hoods.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/appliance-repair/",
+        ),
+        "appliance-showroom-hemet": (
+            "Hemet-based sales, parts, and repair shop servicing ovens, ranges, and cooktops; stocks most common parts in its parts department and can order others by phone.",
+            "$129.00 service-call rate for Temecula, Murrieta, Wildomar, and Lake Elsinore; basic total labor listed as initial visit + $99.",
+            "Store hours Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed (confirm service scheduling by phone)",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and "oven-range" in set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Murrieta"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    mur = href(page, "/riverside-county/murrieta/")
+    mur_fridge = href(page, MURRIETA_FRIDGE_PATH)
+    mur_laundry = href(page, MURRIETA_LAUNDRY_PATH)
+    tem = href(page, "/riverside-county/temecula/")
+    rc_oven = href(page, "/riverside-county/oven-range-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Murrieta · Southwest Riverside County, California</p>
+      <h1>Oven and range repair in Murrieta, CA</h1>
+      <p class="lede">An oven that stops heating right before a big meal or holiday dinner is stressful — and a gas smell or electrical fault needs the right first step. This page covers gas-leak and cooking safety first, how to check for a Southern California Edison outage or a half-tripped 240-volt breaker, simple control and self-clean checks before you book, and the {len(shops)} shops in our directory whose own sites list oven and range repair and name Murrieta — {len(based)} of them based right in the city — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 22, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas range or oven?</strong> SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Never use a gas oven to heat your home.</strong> The CDC warns that using a gas oven to heat your home puts you and your family at risk for carbon monoxide poisoning. {a("cdc_co", "Source: CDC, Don’t Heat Your Home with a Gas Oven")}.</li>
+        <li><strong>Cooking fire precautions, especially during holiday cooking.</strong> The NFPA reports that ranges or cooktops account for over half (51%) of home cooking fire incidents, with Thanksgiving, Christmas Day, and Christmas Eve as peak days. Stay in the kitchen while frying, grilling, boiling, or broiling; check baking or roasting food regularly with a timer; and keep oven mitts, towels, packaging, and wooden utensils away from the stovetop. {a("nfpa", "Source: NFPA, Safety with Cooking Equipment")}.</li>
+      </ul>
+
+      <h2>2. Is it the range or the power?</h2>
+      <p>The City of Murrieta’s utility contact sheet (revised June 2026) lists Southern California Edison as the city’s electric utility. {a("mur_util", "Source: City of Murrieta utility contact sheet (PDF)")}. Before paying for a service call on an electric range or wall oven:</p>
+      <ul>
+        <li><strong>Check for partial 240-volt power.</strong> GE Appliances notes that electric ranges require 240/208 volts and that with partial voltage, the clock may still work while the burners or oven will not heat properly. Test a surface burner on high to see if it glows red, and check the range’s double-pole circuit breaker by flipping it fully OFF and back ON. {a("ge_power", "Source: GE Appliances, Electric Range — Check Power Supply")}.</li>
+        <li><strong>Rule out a local outage:</strong> if other rooms or neighbors lost power too, check your address on {a("sce_out", "SCE’s outage status page")}, or call SCE at 1-800-611-1911.</li>
+      </ul>
+
+      <h2>3. Quick checks before you book a technician</h2>
+      <ul>
+        <li><strong>Burners heat, but the oven stays cold?</strong> GE Appliances recommends verifying that the oven controls are set properly for Bake or Broil, checking that any mechanical self-clean door latch is fully unlocked, and making sure temperature and function knobs are seated in the right position. {a("ge_noheat", "Source: GE Appliances, Oven Doesn’t Heat But Burners Do Heat")}.</li>
+        <li><strong>Running a self-clean cycle before guests arrive?</strong> GE Appliances says to remove all pans, probes, aluminum foil, silicone mats, and oven racks (unless labeled “Self-Clean” or “Never-Scrub”) before starting self-clean, and notes that on double ovens you cannot self-clean both cavities at once or bake in one while self-cleaning the other. {a("ge_selfclean", "Source: GE Appliances, Tips for Self Clean")}.</li>
+        <li><strong>Common failed parts on older ovens:</strong> on gas ovens, a weak bake igniter that glows without opening the gas valve is a frequent cause of no heat; on electric ovens, a burned-out bake element is common. See our guides to <a href="{e(href(page, DIY_BAKEIGNITER_PATH))}">replacing a gas oven bake igniter</a> and <a href="{e(href(page, DIY_BAKEELEMENT_PATH))}">troubleshooting an electric oven that won’t heat</a>. Leave gas-line, gas-valve, and high-voltage wiring repairs to a qualified technician.</li>
+      </ul>
+
+      <h2>4. Shops that list oven and range repair and name Murrieta ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Murrieta on its own website, and lists oven, range, or stove repair. We re-checked each site on December 22, 2026; fees and hours are copied from those pages and can change (especially around holidays), so confirm when you call. Murrieta-based shops are listed first, followed by Temecula and nearby regional shops. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      <p class="note">Left off this list: Tim’s Fridge Repair (Menifee), which lists refrigerators and freezers, not ovens or ranges; and Appliance Solutions (Corona), whose directory listing does not name ovens or ranges.</p>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>5. Before you book</h2>
+      <ul>
+        <li><strong>Confirm the visit fee for Murrieta.</strong> Three shops publish a dollar figure: NaSh Appliance Group lists a $79 diagnostic fee (waived with repair), Adessa Appliance Repair lists a $99 inspection fee (applied toward your repair), and Appliance Showroom lists a $129.00 service-call rate for Murrieta. MMO says its service call is waived with a completed repair without publishing the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Share fuel type and model number up front.</strong> Tell the shop whether the unit is gas, electric, or dual-fuel, whether it is a freestanding range or built-in wall oven, and read the model tag (often on the oven frame behind the door or storage drawer). If you need a common part locally, Appliance Showroom in Hemet says its parts department stocks most common parts.</li>
+        <li><strong>Ask about holiday or weekend scheduling.</strong> Adessa lists Sunday emergency-only service, SoCal Appliance Co advertises 24/7 availability including weekends and holidays, and MMO lists Mon–Sat 6 a.m.–10 p.m. Always confirm actual availability by phone.</li>
+        <li><strong>Get a written estimate and check BHGS registration.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Comparing quotes against a new range?</strong> See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide, and check our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</li>
+      </ul>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, the <a href="{e(tem)}">Temecula directory page</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p class="note">Run a Murrieta-area shop that repairs ovens and ranges and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cdc_co", "CDC — Don’t Heat Your Home with a Gas Oven")} (accessed {acc("cdc_co")})</li>
+          <li>{a("nfpa", "NFPA — Safety with Cooking Equipment")} (accessed {acc("nfpa")})</li>
+          <li>{a("mur_util", "City of Murrieta — Utility and School District Contact Information (PDF, revised 06/2026)")} (accessed {acc("mur_util")})</li>
+          <li>{a("sce_out", "SCE — Check Outage Status")} (accessed {acc("sce_out")})</li>
+          <li>{a("ge_power", "GE Appliances — Electric Range: Check Power Supply")} (accessed {acc("ge_power")})</li>
+          <li>{a("ge_noheat", "GE Appliances — Electric Range: Oven Doesn’t Heat But Burners Do Heat")} (accessed {acc("ge_noheat")})</li>
+          <li>{a("ge_selfclean", "GE Appliances — Range &amp; Wall Oven: Tips for Self Clean")} (accessed {acc("ge_selfclean")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — oven and range services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Oven or range not heating in Murrieta, CA? Gas-leak safety, SCE outage and 240V breaker checks, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Oven and range repair shops that serve Murrieta, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas oven or range?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Why does my electric range clock work when the oven will not heat?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric ranges need 240/208 volts. GE Appliances notes that with partial voltage, the clock can still work while burners or heating elements do not heat properly. Check the double-pole circuit breaker by flipping it fully off and back on, and check SCE outage status if other power is out."}},
+            {"@type": "Question", "name": "What does an oven or range service call cost in Murrieta?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 22, 2026, NaSh Appliance Group listed a $79 diagnostic fee (waived with repair), Adessa Appliance Repair listed a $99 inspection fee (applied toward the repair), and Appliance Showroom listed a $129.00 service-call rate for Murrieta. Other shops do not publish a fee amount; confirm when you call."}},
+            {"@type": "Question", "name": "How can I verify a Murrieta oven repair shop before booking?",
+             "acceptedAnswer": {"@type": "Answer", "text": "California appliance repair dealers must register with the Bureau of Household Goods and Services (BHGS) and give a written estimate before repairs. Ask for the shop’s BHGS registration number and check it on the California DCA license search."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/murrieta/", "Murrieta"), (MURRIETA_OVEN_PATH, "Oven and range repair")]
+    write_page(page, layout(page, "Oven & Range Repair in Murrieta, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
@@ -9624,6 +9853,7 @@ def main() -> None:
     page_corona_laundry(); remember("riverside-county/corona/washer-dryer-repair/index.html")
     page_temecula_laundry(); remember("riverside-county/temecula/washer-dryer-repair/index.html")
     page_murrieta_laundry(); remember("riverside-county/murrieta/washer-dryer-repair/index.html")
+    page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
