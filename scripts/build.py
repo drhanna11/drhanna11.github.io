@@ -662,7 +662,7 @@ def page_for_shops() -> None:
       </ol>
       <p>PNG: <a href="{e(href(page, '/assets/badges/find-us.png'))}">{e(png_url)}</a>. SVG: <a href="{e(href(page, '/assets/badges/find-us.svg'))}">{e(svg_url)}</a>.</p>
       <h2>Generic snippet</h2>
-      <p>Replace <code>YOUR-LISTING-URL</code> with the address of your listing page (it looks like <code>https://indieappliancerepair.com/phoenix/techs/your-shop-slug/</code>).</p>
+      <p>Replace <code>YOUR-LISTING-URL</code> with the address of your listing page (it looks like <code>https://indieappliancerepair.com/phoenix/techs/frost-appliance/</code>).</p>
       <div class="snippet-block">
         <div class="badge-preview"><img src="{e(href(page, '/assets/badges/find-us.svg'))}" alt="Find us on Indie Appliance Repair" width="240" height="64"></div>
         <pre id="badge-generic">{e(generic)}</pre>
