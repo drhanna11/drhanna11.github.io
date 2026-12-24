@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from datetime import date
 from html import escape
@@ -1141,8 +1142,77 @@ def listing_url(listing: dict) -> str:
     return f"/{metro}/techs/{listing['slug']}/"
 
 
+METRO_MEDIA = {
+    "phoenix": ("/assets/media/phoenix-valley.webp", "Camelback Mountain and desert landscape in the Phoenix Valley, Arizona", False),
+    "riverside-county": ("/assets/media/riverside-county.webp", "Temecula Valley and hills overlooking Riverside County, California", False),
+}
+
+APPLIANCE_MEDIA = {
+    "refrigerator": ("/assets/media/refrigerator-unit.webp", "Stainless steel residential French-door refrigerator", True),
+    "freezer": ("/assets/media/refrigerator-unit.webp", "Residential refrigerator and freezer unit", True),
+    "ice-maker": ("/assets/media/refrigerator-unit.webp", "Residential refrigerator with built-in ice and water dispenser", True),
+    "washer": ("/assets/media/laundry-washer-dryer.webp", "Residential clothes washer and dryer in a home laundry room", False),
+    "dryer": ("/assets/media/laundry-washer-dryer.webp", "Residential clothes dryer and washing machine side by side", False),
+    "oven-range": ("/assets/media/oven-range.webp", "Blue flame on a residential gas stove range burner", False),
+    "dishwasher": ("/assets/media/dishwasher-kitchen.webp", "Homeowner loading a residential dishwasher in a bright kitchen", False),
+    "microwave": ("/assets/media/kitchen-refrigerator.webp", "Built-in residential wall ovens and kitchen appliances", False),
+}
+
+DIY_MEDIA = {
+    "dryer-not-heating": ("/assets/media/laundry-washer-dryer.webp", "Residential clothes dryer and washer in a laundry room", False),
+    "dryer-drum-not-turning": ("/assets/media/laundry-washer-dryer.webp", "Open residential clothes dryer drum", False),
+    "washer-not-draining": ("/assets/media/laundry-washer-dryer.webp", "Residential washer and dryer laundry setup", False),
+    "dishwasher-not-draining": ("/assets/media/dishwasher-kitchen.webp", "Residential kitchen dishwasher", False),
+    "refrigerator-not-cooling": ("/assets/media/refrigerator-unit.webp", "Residential stainless steel refrigerator", True),
+    "ice-maker-not-working": ("/assets/media/refrigerator-unit.webp", "Residential refrigerator with door ice dispenser", True),
+    "oven-bake-igniter-replacement": ("/assets/media/oven-range.webp", "Residential gas stove range burner flame", False),
+    "electric-oven-not-heating": ("/assets/media/kitchen-refrigerator.webp", "Built-in residential kitchen wall ovens", False),
+}
+
+
+def media_figure_html(page_file: str, path: str, alt: str, eager: bool = False, contain: bool = False, cls: str = "dir-hero-media", caption: str = "") -> str:
+    src_url = href(page_file, path)
+    extra_cls = f" {cls}--contain" if contain else ""
+    load_attr = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    cap = f"<figcaption>{e(caption)}</figcaption>" if caption else ""
+    return f'<figure class="{cls}{extra_cls}"><img src="{e(src_url)}" alt="{e(alt)}" {load_attr} decoding="async">{cap}</figure>'
+
+
+def extract_fee_badge(listing: dict) -> str:
+    for fact in listing.get("facts") or []:
+        m = re.search(r"\$\d{2,3}(?:\s*[–-]\s*\$?\d{2,3})?", fact)
+        if m and any(w in fact.lower() for w in ("fee", "diagnostic", "service call", "trip", "visit", "estimate")):
+            return m.group(0)
+    return ""
+
+
+def shop_toolbar_html(grid_id: str, count: int) -> str:
+    if count < 3:
+        return ""
+    return f"""<div class="shop-toolbar" data-shop-toolbar="{e(grid_id)}">
+      <div class="shop-toolbar-top">
+        <input type="search" data-sf-search aria-label="Filter shops by name, city, or brand" placeholder="Search by shop name, city, or brand (e.g. Sub-Zero, Mesa, Murrieta)...">
+        <select data-sf-sort aria-label="Sort shops">
+          <option value="default">Sort: Directory order</option>
+          <option value="az">Sort: A–Z</option>
+          <option value="apps">Sort: Most appliances listed</option>
+        </select>
+      </div>
+      <div class="shop-toolbar-bottom">
+        <div class="chip-group" role="group" aria-label="Quick shop filters">
+          <button type="button" class="filter-chip is-active" data-sf-chip="all" aria-pressed="true">All shops</button>
+          <button type="button" class="filter-chip" data-sf-chip="owner" aria-pressed="false">Owner / Family-owned</button>
+          <button type="button" class="filter-chip" data-sf-chip="fee" aria-pressed="false">Published fee</button>
+          <button type="button" class="filter-chip" data-sf-chip="license" aria-pressed="false">License listed</button>
+        </div>
+        <span class="shop-count" data-sf-count>Showing {count} of {count} shops</span>
+      </div>
+    </div>"""
+
+
 def listing_card(page_file: str, listing: dict) -> str:
-    apps = ", ".join(a["name"] for a in appliances_for(listing)) or "See profile"
+    app_objs = appliances_for(listing)
+    apps = ", ".join(a["name"] for a in app_objs) or "See profile"
     areas = ", ".join(listing.get("serviceAreas", [])[:6])
     if len(listing.get("serviceAreas", [])) > 6:
         areas += ", and more"
@@ -1151,16 +1221,37 @@ def listing_card(page_file: str, listing: dict) -> str:
     brand_line = ""
     named_brands = listing.get("brands") or []
     if named_brands:
-        brand_line = f'\n  <p class="meta">Brands named: {e(", ".join(named_brands))}</p>'
-    return f"""<article class="listing-card">
+        extra_b = (" +" + str(len(named_brands) - 8) + " more") if len(named_brands) > 8 else ""
+        brand_line = '\n  <p class="meta"><strong>Brands named:</strong> ' + e(", ".join(named_brands[:8]) + extra_b) + "</p>"
+    fee = extract_fee_badge(listing)
+    addr = listing.get("address") or {}
+    base_city = f'{addr["city"]}, {addr["state"]}' if addr.get("city") and addr.get("state") else ""
+    fact_chips = []
+    if base_city:
+        fact_chips.append(f'<span class="fact-chip">Based in {e(base_city)}</span>')
+    if fee:
+        fact_chips.append(f'<span class="fact-chip fact-chip--fee">Published visit fee: {e(fee)}</span>')
+    if listing.get("license"):
+        fact_chips.append('<span class="fact-chip">License listed</span>')
+    chips_html = ('\n  <div class="listing-facts">' + "".join(fact_chips) + "</div>") if fact_chips else ""
+    flags_str = " ".join(listing.get("flags") or [])
+    search_blob = " ".join([
+        listing.get("name") or "",
+        base_city,
+        " ".join(listing.get("serviceAreas") or []),
+        " ".join(named_brands),
+        apps,
+    ])
+    return f"""<article class="listing-card" data-name="{e(listing["name"])}" data-flags="{e(flags_str)}" data-has-fee="{"1" if fee else "0"}" data-has-license="{"1" if listing.get("license") else "0"}" data-apps-count="{len(app_objs)}" data-search="{e(search_blob)}">
   {flags_html(listing)}
-  <h3><a href="{e(more)}">{e(listing["name"])}</a></h3>
-  <p class="meta">{e(areas)}</p>
-  <p class="meta">Lists: {e(apps)}</p>{brand_line}
-  <a class="phone" href="{e(call)}">Call {e(listing["phoneDisplay"])}</a>
-  <p class="meta"><a href="{e(more)}">View profile and sources</a></p>
+  <h3><a href="{e(more)}">{e(listing["name"])}</a></h3>{chips_html}
+  <p class="meta"><strong>Serves:</strong> {e(areas)}</p>
+  <p class="meta"><strong>Appliances:</strong> {e(apps)}</p>{brand_line}
+  <div class="listing-card-actions">
+    <a class="phone" href="{e(call)}">Call {e(listing["phoneDisplay"])}</a>
+    <a class="listing-profile-link" href="{e(more)}">Profile &amp; sources &rarr;</a>
+  </div>
 </article>"""
-
 
 def address_line(listing: dict) -> str | None:
     a = listing.get("address") or {}
@@ -1242,218 +1333,285 @@ def appliance_intro(metro: dict, app: dict) -> str:
 def page_home() -> None:
     page = "index.html"
     live = live_metros()
+    total_shops = sum(len(listings_for_metro(m["slug"])) for m in live)
 
     metro_cta = []
     for m in live:
         n = len(listings_for_metro(m["slug"]))
         metro_cta.append(
-            f'<a class="btn {"btn-primary" if not metro_cta else "btn-ghost"}" href="{e(href(page, f"/{m["slug"]}/"))}">'
-            f'Browse {e(metro_nav_label(m))} techs ({n})</a>'
+            f'<a class="btn {"btn-primary" if not metro_cta else "btn-ghost"}" href="{e(href(page, f"/{m['slug']}/"))}">'
+            f'Browse {e(metro_nav_label(m))} ({n})</a>'
         )
 
-    appliance_sections = []
+    area_opts = []
     for m in live:
-        cards = []
-        for app in appliances:
-            n = len(listings_for_appliance(app["slug"], m["slug"]))
-            if not n:
-                continue
-            url = href(page, f"/{m['slug']}/{app['pathSegment']}/")
-            cards.append(
-                f"""<a class="card cat-card" href="{e(url)}">
-            <h3>{e(app["name"])} repair</h3>
-            <p>{e(app.get("blurb") and app["name"] + " repair in " + metro_nav_label(m) + "." or "")}</p>
-            <p class="meta">{n} {e(metro_nav_label(m))} listing{"s" if n != 1 else ""} so far</p>
-          </a>"""
-            )
-        if cards:
-            appliance_sections.append(
-                f'<h3 class="metro-cats">{e(metro_nav_label(m))}</h3><div class="grid grid-2">{"".join(cards)}</div>'
-            )
+        area_opts.append(f'<optgroup label="{e(metro_nav_label(m))}">')
+        area_opts.append(f'<option value="{e(m['slug'])}">All {e(metro_nav_label(m))}</option>')
+        for sub in m.get("cities") or []:
+            area_opts.append(f'<option value="{e(m['slug'])}/{e(sub['slug'])}">{e(sub['name'])}</option>')
+        area_opts.append("</optgroup>")
+    app_opts = ['<option value="">All appliances</option>'] + [
+        f'<option value="{e(a['pathSegment'])}">{e(a['name'])}</option>' for a in appliances
+    ]
 
-    city_cards = []
+    metro_cards = []
+    planned_names = []
     for c in cities:
         if c.get("status") == "live":
             n = len(listings_for_metro(c["slug"]))
-            city_cards.append(
-                f"""<a class="city-card" href="{e(href(page, f'/{c["slug"]}/'))}">
-          <h3>{e(c.get("metroName") or c["name"])}</h3>
+            img_path, img_alt, _ = METRO_MEDIA.get(c["slug"], ("/assets/media/phoenix-valley.webp", c["name"], False))
+            subs = c.get("cities") or []
+            pills = "".join(
+                f'<a class="city-pill" href="{e(href(page, f"/{c['slug']}/{sub['slug']}/"))}">{e(sub["name"])}</a>'
+                for sub in subs
+            )
+            metro_cards.append(
+                f"""<article class="metro-feature">
+        <div class="metro-feature-media">
+          <img src="{e(href(page, img_path))}" alt="{e(img_alt)}" loading="lazy" decoding="async">
+          <div class="metro-feature-overlay">
+            <p class="kicker">Live directory &middot; {n} shops</p>
+            <h3><a href="{e(href(page, f'/{c["slug"]}/'))}">{e(c.get("metroName") or c["name"])}</a></h3>
+          </div>
+        </div>
+        <div class="metro-feature-body">
           <p>{e(c.get("summary") or "")}</p>
-          <p class="meta">{n} listing{"s" if n != 1 else ""} · Live directory</p>
-        </a>"""
+          <div class="city-pills" aria-label="{e(metro_nav_label(c))} city directories">{pills}</div>
+          <div class="metro-feature-foot">
+            <a class="btn btn-primary" href="{e(href(page, f'/{c["slug"]}/'))}">Browse all {n} {e(metro_nav_label(c))} shops</a>
+            <a href="{e(href(page, fees_path_for(c)))}">Service-call fees &rarr;</a>
+          </div>
+        </div>
+      </article>"""
             )
         else:
-            city_cards.append(
-                f"""<div class="city-card planned">
-          <h3>{e(c.get("metroName") or c["name"])}</h3>
-          <p>{e(c.get("summary") or "Planned expansion.")}</p>
-          <p class="meta">Planned</p>
-        </div>"""
-            )
+            planned_names.append(c.get("metroName") or c["name"])
 
-    city_link_rows = []
-    for m in live:
-        subs = m.get("cities") or []
-        if not subs:
-            continue
-        links = ", ".join(
-            f'<a href="{e(href(page, f"/{m["slug"]}/{sub["slug"]}/"))}">{e(sub["name"])}</a>' for sub in subs
+    planned_strip = ""
+    if planned_names:
+        planned_strip = (
+            f'<div class="planned-strip"><strong>Planned expansion:</strong> '
+            f'<span>{e(" · ".join(planned_names))}</span>'
+            f'<span>&mdash; we go deep on one region at a time before opening the next.</span></div>'
         )
-        city_link_rows.append(f"<p><strong>{e(metro_nav_label(m))}:</strong> {links}</p>")
-    city_pages_html = "".join(city_link_rows)
+
+    bento_specs = [
+        ("refrigerator", "Refrigerators & Freezers", "Not cooling, leaking, noisy, or struggling in 110 °F desert heat.", "/assets/media/refrigerator-unit.webp", "Stainless steel French-door refrigerator", True, True),
+        ("washer", "Washers & Dryers", "Won't drain, spin, or heat, squealing drums, or gas dryer faults.", "/assets/media/laundry-washer-dryer.webp", "Residential washer and dryer", False, False),
+        ("oven-range", "Ovens & Ranges", "Gas burners that won't light, bake igniters, or electric elements.", "/assets/media/oven-range.webp", "Blue gas range burner flame", False, False),
+        ("dishwasher", "Dishwashers", "Standing water, door leaks, cloudy dishes, or failed drain pumps.", "/assets/media/dishwasher-kitchen.webp", "Loading a residential dishwasher in a bright kitchen", False, False),
+        ("microwave", "Built-in & Microwaves", "Built-in wall units, over-the-range microwaves, and specialty kitchen gear.", "/assets/media/kitchen-refrigerator.webp", "Built-in residential kitchen wall ovens", False, False),
+        ("ice-maker", "Ice Makers & Freezers", "Standalone ice machines, door dispensers, and hard-water buildup.", "/assets/media/technician-multimeter.webp", "Digital multimeter used for appliance diagnostics", False, True),
+    ]
+    bento_tiles = []
+    for app_slug, title, blurb, img_p, img_a, contain, wide in bento_specs:
+        app_obj = next((a for a in appliances if a["slug"] == app_slug), None)
+        if not app_obj:
+            continue
+        links = []
+        for m in live:
+            n = len(listings_for_appliance(app_slug, m["slug"]))
+            if n:
+                links.append(
+                    f'<a class="bento-link" href="{e(href(page, f"/{m['slug']}/{app_obj['pathSegment']}/"))}">'
+                    f'{e(metro_nav_label(m))} ({n})</a>'
+                )
+        if app_slug == "washer":
+            for m in live:
+                nd = len(listings_for_appliance("dryer", m["slug"]))
+                if nd:
+                    links.append(
+                        f'<a class="bento-link" href="{e(href(page, f"/{m['slug']}/dryer-repair/"))}">'
+                        f'{e(metro_nav_label(m))} Dryers ({nd})</a>'
+                    )
+        elif app_slug == "refrigerator":
+            for m in live:
+                nf = len(listings_for_appliance("freezer", m["slug"]))
+                if nf:
+                    links.append(
+                        f'<a class="bento-link" href="{e(href(page, f"/{m['slug']}/freezer-repair/"))}">'
+                        f'{e(metro_nav_label(m))} Freezers ({nf})</a>'
+                    )
+        wide_cls = " bento-tile--wide" if wide else ""
+        cont_cls = " bento-tile-media--contain" if contain else ""
+        bento_tiles.append(
+            f"""<article class="bento-tile{wide_cls}">
+        <div class="bento-tile-media{cont_cls}">
+          <img src="{e(href(page, img_p))}" alt="{e(img_a)}" loading="lazy" decoding="async">
+        </div>
+        <div class="bento-tile-body">
+          <h3>{e(title)}</h3>
+          <p>{e(blurb)}</p>
+          <div class="bento-links">{"".join(links)}</div>
+        </div>
+      </article>"""
+        )
+
+    hero_video = href(page, "/assets/media/hero-southwest.mp4")
+    hero_poster = href(page, "/assets/media/hero-southwest-poster.webp")
 
     body = f"""
-    <header class="hero">
-      <p class="kicker">Independent technician directory</p>
-      <h1>Find an independent technician. Skip the lead mill.</h1>
-      <p class="lede">A growing list of owner-operated and locally owned shops in Phoenix, Arizona, and Riverside County, California — the alternative to Angi, Sears, and Mr. Appliance. We list names, phones, service areas, and source URLs. We do not invent ratings or prices.</p>
-      <div class="hero-actions">
-        {"".join(metro_cta)}
+    <header class="hero-split">
+      <div class="hero-copy">
+        <p class="kicker">Independent technician directory &middot; No lead mills</p>
+        <h1>Find an independent technician. Skip the lead mill.</h1>
+        <p class="lede">A source-verified directory of owner-operated and locally owned appliance repair shops in Phoenix, Arizona, and Riverside County, California. Call shops directly &mdash; we do not sell leads, invent star ratings, or guess prices.</p>
+        <form class="quick-finder" data-quick-finder data-base="" aria-label="Quick directory finder">
+          <p class="quick-finder-label">Jump straight to local shops</p>
+          <div class="quick-finder-row">
+            <select data-qf-area aria-label="Choose metro or city">{"".join(area_opts)}</select>
+            <select data-qf-app aria-label="Choose appliance">{"".join(app_opts)}</select>
+            <button class="btn btn-rust" type="submit">Find shops</button>
+          </div>
+        </form>
+        <div class="hero-actions">
+          {"".join(metro_cta)}
+        </div>
+      </div>
+      <div class="hero-media-frame">
+        <span class="hero-media-caption">Phoenix Valley &amp; Riverside County</span>
+        <video data-ambient autoplay muted loop playsinline preload="metadata" poster="{e(hero_poster)}" aria-label="Southwest desert sunset time-lapse">
+          <source src="{e(hero_video)}" type="video/mp4">
+          <img src="{e(hero_poster)}" alt="Southwest desert landscape at sunset" fetchpriority="high">
+        </video>
+        <div class="hero-media-scrim"></div>
+        <div class="hero-media-stats">
+          <div class="hero-stat"><strong>{total_shops}</strong><span>Independent shops</span></div>
+          <div class="hero-stat"><strong>0</strong><span>Lead-mill fees</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>Source-cited facts</span></div>
+        </div>
       </div>
     </header>
+
     <section class="section">
-      <h2>Repair categories</h2>
-      <p class="lede">Each area has its own refrigerator, washer, dryer, and other category pages, built only from shops that mention that appliance on a source we opened.</p>
-      {"".join(appliance_sections)}
+      <div class="section-head">
+        <h2>Explore by region</h2>
+        <p class="lede">Two deep Southwest directories &mdash; pick a metro or jump directly to your city.</p>
+      </div>
+      <div class="metro-showcase">{"".join(metro_cards)}</div>
+      {planned_strip}
     </section>
+
     <section class="section">
-      <h2>Areas we cover</h2>
-      <p class="lede">We go deep on one area at a time, then expand. Phoenix and Riverside County are live; other metros are planned.</p>
-      <div class="grid grid-2">{"".join(city_cards)}</div>
-      <h3>City pages</h3>
-      {city_pages_html}
+      <div class="section-head">
+        <h2>Browse by appliance</h2>
+        <p class="lede">Built only from shops that explicitly list that appliance on a source we opened.</p>
+      </div>
+      <div class="bento-cats">{"".join(bento_tiles)}</div>
     </section>
-    <section class="section">
-      <h2>Guides and comparisons</h2>
-      <div class="grid grid-2">
-        <a class="card cat-card" href="{e(href(page, "/guides/repair-vs-replace/"))}">
-          <h3>Repair vs. replace</h3>
-          <p>Get a diagnosis first, then compare the quoted repair with the cost and remaining life of a new machine.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/guides/check-california-bhgs-registration/"))}">
-          <h3>Check a California BHGS registration</h3>
-          <p>Step-by-step lookup of an appliance repair dealer in the state license search, what the results mean, and how to file a complaint.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/guides/check-arizona-roc-license/"))}">
-          <h3>Check an Arizona ROC license</h3>
-          <p>When a Valley appliance repair needs a contractor license (gas hookups, $1,000+ jobs), how to look up an ROC number, and where to complain.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/service-call-fees/"))}">
-          <h3>Riverside County service-call fees</h3>
-          <p>What local shops publish for a service call or diagnostic visit, what “waived with repair” means, and California’s rules on trip charges.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/service-call-fees/"))}">
-          <h3>Phoenix service-call fees</h3>
-          <p>What Valley shops publish for a service call or diagnostic visit, “waived” vs. “applied toward the repair,” and what to ask before you book.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">
-          <h3>Spot a lead-generation repair site</h3>
-          <p>A Riverside County checklist: business name and address, BHGS registration, “24/7” and “factory authorized” claims, fees, and reviews.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/guides/refrigerator-not-cooling-coachella-valley/"))}">
-          <h3>Fridge not cooling in the Coachella Valley?</h3>
-          <p>Food-safety steps from the USDA, quick checks from the manufacturers, why 110 °F matters, and local shops with their published hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/hemet/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Hemet</h3>
-          <p>Food safety first, an SCE outage check, why a garage fridge can struggle on cold Hemet nights, and local shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/temecula/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Temecula</h3>
-          <p>Food safety first, an SCE outage check, what hard water does to ice makers and dispensers, and 9 shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/corona/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Corona</h3>
-          <p>Food safety first, Corona Utilities vs. SCE outage numbers, hard-water ice maker tips, and 8 shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/riverside/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Riverside</h3>
-          <p>Food safety first, the Riverside Public Utilities outage line, hard-water ice maker tips, garage-fridge heat limits, and local shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/murrieta/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Murrieta</h3>
-          <p>Food safety first, an SCE outage check, which of four water districts serves you, garage-fridge heat limits, and local shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Menifee</h3>
-          <p>Food safety first, an SCE outage check, what EMWD's 2025 report says about Menifee's water and your fridge filter, and 10 shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/riverside/washer-dryer-repair/"))}">
-          <h3>Washer &amp; dryer repair in Riverside</h3>
-          <p>Gas-smell and dryer-vent safety, the RPU outage line, washer-hose checks, RPU rebates if you replace, and 7 shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/corona/washer-dryer-repair/"))}">
-          <h3>Washer &amp; dryer repair in Corona</h3>
-          <p>Gas-smell and dryer-vent safety, Corona Utilities vs. SCE outage numbers, washer-hose checks, city and Water$mart rebates, and 7 shops with their published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/temecula/washer-dryer-repair/"))}">
-          <h3>Washer &amp; dryer repair in Temecula</h3>
-          <p>Gas-smell and dryer-vent safety, SCE outage check, washer-hose checks, Water$mart washer rebates, and 10 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/murrieta/washer-dryer-repair/"))}">
-          <h3>Washer &amp; dryer repair in Murrieta</h3>
-          <p>Gas-smell and dryer-vent safety, SCE outage check, washer-hose checks, water-district washer rebates, and 9 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">
-          <h3>Oven &amp; range repair in Murrieta</h3>
-          <p>Gas-leak and cooking-fire safety, SCE outage and 240V breaker checks, self-clean tips, and 9 local shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Mesa, AZ</h3>
-          <p>Food safety first, a Mesa electric / SRP outage check, hard-water ice maker tips, garage-fridge heat limits, and 14 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/scottsdale/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Scottsdale, AZ</h3>
-          <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in brand questions to ask, and 11 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/scottsdale/washer-dryer-repair/"))}">
-          <h3>Washer &amp; dryer repair in Scottsdale, AZ</h3>
-          <p>Gas and dryer-vent safety, an SRP / APS outage check, washer hose checks, hard water and rebates, and local shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Chandler, AZ</h3>
-          <p>Food safety first, an SRP / APS outage check, hard-water ice maker tips, built-in refrigerator questions, and 21 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Tempe, AZ</h3>
-          <p>Food safety first, an SRP / APS outage check, what renters should do first, hard-water ice maker tips, and 23 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Gilbert, AZ</h3>
-          <p>Food safety first, an SRP / APS outage check, Gilbert hard-water ice maker tips, garage-fridge and sealed-system questions, and 25 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Glendale, AZ</h3>
-          <p>Food safety first, APS / SRP outage numbers from the city, hard-water ice maker checks, West Valley garage-fridge tips, and 17 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/phoenix/peoria/refrigerator-repair/"))}">
-          <h3>Refrigerator repair in Peoria, AZ</h3>
-          <p>Food safety first, APS / SRP outage numbers from the City of Peoria, Peoria water hardness and ice maker checks, garage-fridge and sealed-system questions, and 13 shops with published fees and hours.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/compare/independent-vs-chains/"))}">
-          <h3>Independent vs. chains</h3>
-          <p>How calling a local shop differs from a national dispatch line or a lead marketplace.</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/best/sub-zero/"))}">
-          <h3>Shops that list Sub-Zero</h3>
-          <p>Phoenix-metro listings whose own sites mention Sub-Zero service — not a ranked “best of.”</p>
-        </a>
-        <a class="card cat-card" href="{e(href(page, "/best/sub-zero/riverside-county/"))}">
-          <h3>Sub-Zero &amp; Wolf in Riverside County</h3>
-          <p>Coachella Valley and west-county shops whose own sites name Sub-Zero, plus what the factory warranty requires.</p>
-        </a>
+
+    <section class="trust-band" aria-label="Why independent shops instead of lead mills">
+      <div class="trust-grid">
+        <div>
+          <p class="kicker">How this directory works</p>
+          <h2>Facts from the shop's own site &mdash; never a call-center auction.</h2>
+          <p class="lede">Big directories sell your phone number to whichever franchise bids highest. Here, click-to-call rings the local shop directly, and every profile cites the exact public URLs we checked.</p>
+          <div class="trust-compare">
+            <div class="trust-col">
+              <h3>What you get here</h3>
+              <ul>
+                <li>Direct phone number published by the shop</li>
+                <li>Published service-call fees &amp; hours when stated</li>
+                <li>State license lookup guides (CA BHGS &amp; AZ ROC)</li>
+                <li>Zero fabricated star ratings or review scores</li>
+              </ul>
+            </div>
+            <div class="trust-col trust-col--warn">
+              <h3>What we keep out</h3>
+              <ul>
+                <li>National call-center lead-generation sites</li>
+                <li>Pay-to-play "3 companies will call you" forms</li>
+                <li>Undisclosed franchise dispatchers</li>
+                <li>Unverified pricing guesses or fake badges</li>
+              </ul>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-rust" href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-mill site</a>
+            <a class="btn btn-ghost" href="{e(href(page, "/compare/independent-vs-chains/"))}">Independent vs. chains</a>
+            <a class="btn btn-ghost" href="{e(href(page, "/about/"))}">Our verification method</a>
+          </div>
+        </div>
+        <figure class="trust-media">
+          <img src="{e(href(page, "/assets/media/repair-tools.webp"))}" alt="Organized appliance repair hand tools including wrenches, screwdrivers, and pliers" loading="lazy" decoding="async">
+          <figcaption>Independent techs bring their own tools, diagnose the real fault, and stand behind their own name.</figcaption>
+        </figure>
       </div>
     </section>
+
     <section class="section">
-      <h2>How this directory works</h2>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>Facts, not scores</h3>
-          <p>Each profile records the business website (or other public page) we used, and only includes phones, addresses, hours, brands, and fees if those pages stated them. If we could not verify a detail, we left it out.</p>
+      <div class="section-head">
+        <h2>Guides, DIY fixes &amp; local playbooks</h2>
+        <p class="lede">Plain-English troubleshooting, state license checks, published fee comparisons, and city-level repair guides.</p>
+      </div>
+      <div class="guides-spotlight">
+        <a class="spotlight-card" href="{e(href(page, "/diy/"))}">
+          <img src="{e(href(page, "/assets/media/technician-multimeter.webp"))}" alt="Digital multimeter for testing appliance parts" loading="lazy" decoding="async">
+          <div class="spotlight-body">
+            <p class="kicker">DIY appliance fixes</p>
+            <h3>8 step-by-step DIY guides &mdash; and where to stop</h3>
+            <p>Dryer not heating, oven bake igniters, dishwashers not draining, and clear safety cutoffs for when to call a pro.</p>
+          </div>
+        </a>
+        <a class="spotlight-card" href="{e(href(page, "/guides/repair-vs-replace/"))}">
+          <img src="{e(href(page, "/assets/media/kitchen-refrigerator.webp"))}" alt="Residential built-in kitchen appliances" loading="lazy" decoding="async">
+          <div class="spotlight-body">
+            <p class="kicker">Decision guide</p>
+            <h3>Repair vs. replace: run the real numbers</h3>
+            <p>Get a real diagnosis first, then compare the quoted repair with the cost and expected lifespan of a replacement.</p>
+          </div>
+        </a>
+        <a class="spotlight-card" href="{e(href(page, "/for-shops/"))}">
+          <img src="{e(href(page, "/assets/media/oven-range.webp"))}" alt="Gas stove burner flame" loading="lazy" decoding="async">
+          <div class="spotlight-body">
+            <p class="kicker">For independent shops</p>
+            <h3>Free listing &amp; "Find us" shop badge</h3>
+            <p>Owner-operated in Phoenix or Riverside County? Request a free listing or grab a badge linking to your verified profile.</p>
+          </div>
+        </a>
+      </div>
+      <div class="guides-index">
+        <div>
+          <h3>Licenses, fees &amp; specialty guides</h3>
+          <ul>
+            <li><a href="{e(href(page, "/guides/check-california-bhgs-registration/"))}">Check a California BHGS registration</a></li>
+            <li><a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Check an Arizona ROC license</a></li>
+            <li><a href="{e(href(page, "/riverside-county/service-call-fees/"))}">Riverside County service-call fees</a></li>
+            <li><a href="{e(href(page, "/phoenix/service-call-fees/"))}">Phoenix service-call fees</a></li>
+            <li><a href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-generation repair site</a></li>
+            <li><a href="{e(href(page, "/guides/refrigerator-not-cooling-coachella-valley/"))}">Fridge not cooling in the Coachella Valley</a></li>
+            <li><a href="{e(href(page, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
+            <li><a href="{e(href(page, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf in Riverside County</a></li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>Call the shop directly</h3>
-          <p>There is no lead auction and no “we will have three companies call you” form. Click-to-call goes to the number the business published. Confirm coverage, price, and availability when you reach them.</p>
+        <div>
+          <h3>Phoenix Valley city + appliance guides</h3>
+          <ul>
+            <li><a href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Riverside County city + appliance guides</h3>
+          <ul>
+            <li><a href="{e(href(page, "/riverside-county/hemet/refrigerator-repair/"))}">Refrigerator repair in Hemet</a></li>
+            <li><a href="{e(href(page, "/riverside-county/temecula/refrigerator-repair/"))}">Refrigerator repair in Temecula</a></li>
+            <li><a href="{e(href(page, "/riverside-county/corona/refrigerator-repair/"))}">Refrigerator repair in Corona</a></li>
+            <li><a href="{e(href(page, "/riverside-county/riverside/refrigerator-repair/"))}">Refrigerator repair in Riverside</a></li>
+            <li><a href="{e(href(page, "/riverside-county/murrieta/refrigerator-repair/"))}">Refrigerator repair in Murrieta</a></li>
+            <li><a href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">Refrigerator repair in Menifee</a></li>
+            <li><a href="{e(href(page, "/riverside-county/riverside/washer-dryer-repair/"))}">Washer &amp; dryer repair in Riverside</a></li>
+            <li><a href="{e(href(page, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
+            <li><a href="{e(href(page, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
+            <li><a href="{e(href(page, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
+            <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1500,7 +1658,6 @@ def page_home() -> None:
         "name": "Appliance repair categories",
         "itemListElement": item_elements,
     })
-    # schema.org url: None would be invalid; strip if empty
     if schema and '"url": null' in schema:
         schema = schema.replace(', "url": null', "")
     write_page(page, layout(page, fit_seo("Independent Appliance Repair in Phoenix & Riverside County", 60), desc, body, "home", extra_head=schema + itemlist))
@@ -1620,11 +1777,19 @@ def page_metro(metro: dict) -> None:
     brands_html = brands_serviced_html(page, shops, label)
     faq_items = metro_faq_items(metro, shops, faq_coverage, faq_only)
     faq_html, faq = faq_block(f"{label} appliance repair questions", faq_items)
+    m_img, m_alt, m_contain = METRO_MEDIA.get(metro["slug"], ("/assets/media/phoenix-valley.webp", label, False))
     body = f"""
-    <header class="hero">
-      <p class="kicker">{e(place)}</p>
-      <h1>{e(heading)}</h1>
-      <p class="lede">{e(lede)}</p>
+    <header class="dir-hero">
+      <div>
+        <p class="kicker">{e(place)}</p>
+        <h1>{e(heading)}</h1>
+        <p class="lede">{e(lede)}</p>
+        <div class="dir-hero-meta">
+          <span class="pill">{len(shops)} independent shops</span>
+          <span class="pill pill-rust">Direct phone numbers</span>
+        </div>
+      </div>
+      {media_figure_html(page, m_img, m_alt, eager=True, contain=m_contain)}
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
@@ -1635,7 +1800,9 @@ def page_metro(metro: dict) -> None:
     {brands_html}
     <section class="section">
       <h2>{len(shops)} shops in this directory</h2>
-      <div class="grid grid-2">{cards}</div>
+      {shop_toolbar_html("metro-shops", len(shops))}
+      <div class="grid grid-2" id="metro-shops">{cards}</div>
+      <p class="shop-empty" id="metro-shops-empty" hidden>No shops match that filter. Clear the search or select "All shops."</p>
     </section>
     {aff_program_unit(page, "choicehomewarranty")}
     {faq_html}
@@ -1816,19 +1983,24 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     <section class="section">
       <h2>{len(based)} shop{"s" if len(based) != 1 else ""} based in {e(name)}</h2>
       <p>The address on the shop's own website (or the public business listing we recorded) is in {e(name)}.</p>
-      <div class="grid grid-2">{"".join(listing_card(page, l) for l in based)}</div>
+      {shop_toolbar_html("city-shops-based", len(based))}
+      <div class="grid grid-2" id="city-shops-based">{"".join(listing_card(page, l) for l in based)}</div>
+      <p class="shop-empty" id="city-shops-based-empty" hidden>No shops match that filter.</p>
     </section>
     <section class="section">
-      <h2>{len(others)} more shop{"s" if len(others) != 1 else ""} that list {e(name)}</h2>
-      <p>Based elsewhere in the {e(label)} area, but {e(name)} is named in their published service area.</p>
-      <div class="grid grid-2">{"".join(listing_card(page, l) for l in others)}</div>
+      <h2>{len(others)} more shop{"s" if len(others) != 1 else ""} serving {e(name)}</h2>
+      <p>Based elsewhere in the {e(label)} area, with {e(name)} named on a source we opened.</p>
+      {shop_toolbar_html("city-shops-other", len(others))}
+      <div class="grid grid-2" id="city-shops-other">{"".join(listing_card(page, l) for l in others)}</div>
+      <p class="shop-empty" id="city-shops-other-empty" hidden>No shops match that filter.</p>
     </section>"""
     else:
-        cards = "".join(listing_card(page, l) for l in shops) or "<p>No shops in this directory have published this city yet.</p>"
         listing_sections = f"""
     <section class="section">
-      <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that list{"s" if len(shops)==1 else ""} {e(name)}</h2>
-      <div class="grid grid-2">{cards}</div>
+      <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that name {e(name)}</h2>
+      {shop_toolbar_html("city-shops-all", len(shops))}
+      <div class="grid grid-2" id="city-shops-all">{"".join(listing_card(page, l) for l in shops)}</div>
+      <p class="shop-empty" id="city-shops-all-empty" hidden>No shops match that filter.</p>
     </section>"""
 
     tips_html = ""
@@ -1858,11 +2030,19 @@ def page_subcity(metro: dict, subcity: dict) -> None:
     brands_html = brands_serviced_html(page, shops, name)
     faq_html, faq_ld = subcity_local_faq(metro, subcity, shops, based, others, split)
 
+    sc_img, sc_alt, sc_contain = METRO_MEDIA.get(metro["slug"], ("/assets/media/phoenix-valley.webp", label, False))
     body = f"""
-    <header class="hero">
-      <p class="kicker">{e(label)}</p>
-      <h1>Independent appliance repair in {e(name)}</h1>
-      <p class="lede">{e(subcity.get("blurb") or f"Shops in the {label} directory whose own sources name {name}.")}</p>
+    <header class="dir-hero">
+      <div>
+        <p class="kicker">{e(label)}</p>
+        <h1>Independent appliance repair in {e(name)}</h1>
+        <p class="lede">{e(subcity.get("blurb") or f"Shops in the {label} directory whose own sources name {name}.")}</p>
+        <div class="dir-hero-meta">
+          <span class="pill">{len(shops)} local listing{"s" if len(shops) != 1 else ""}</span>
+          <span class="pill pill-rust">Call directly</span>
+        </div>
+      </div>
+      {media_figure_html(page, sc_img, sc_alt, eager=True, contain=sc_contain)}
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     {thin}
@@ -1909,11 +2089,19 @@ def page_appliance(metro: dict, app: dict) -> None:
     place = metro.get("metroName") or label
     cards = "".join(listing_card(page, l) for l in shops)
     intro = appliance_intro(metro, app)
+    a_img, a_alt, a_contain = APPLIANCE_MEDIA.get(app["slug"], METRO_MEDIA.get(metro["slug"], ("/assets/media/repair-tools.webp", app["name"], False)))
     body = f"""
-    <header class="hero">
-      <p class="kicker">{e(place)}</p>
-      <h1>{e(app["name"])} repair in {e(label)}</h1>
-      <p class="lede">{e(intro)}</p>
+    <header class="dir-hero">
+      <div>
+        <p class="kicker">{e(place)}</p>
+        <h1>{e(app["name"])} repair in {e(label)}</h1>
+        <p class="lede">{e(intro)}</p>
+        <div class="dir-hero-meta">
+          <span class="pill">{len(shops)} shop{"s" if len(shops) != 1 else ""}</span>
+          <span class="pill pill-rust">Source-verified</span>
+        </div>
+      </div>
+      {media_figure_html(page, a_img, a_alt, eager=True, contain=a_contain)}
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p>
@@ -1923,7 +2111,9 @@ def page_appliance(metro: dict, app: dict) -> None:
     {diy_link_html(page, app["slug"])}
     <section class="section">
       <h2>{len(shops)} shop{"s" if len(shops) != 1 else ""} that mention {e(app["name"].lower())} repair</h2>
-      <div class="grid grid-2">{cards}</div>
+      {shop_toolbar_html("app-shops", len(shops))}
+      <div class="grid grid-2" id="app-shops">{cards}</div>
+      <p class="shop-empty" id="app-shops-empty" hidden>No shops match that filter.</p>
     </section>
     {aff_box(page, "parts-common")}
     {aff_program_unit(page, "choicehomewarranty")}
@@ -2011,16 +2201,33 @@ def page_profile(listing: dict) -> None:
     </div>"""
 
     place = metro.get("metroName") or metro_nav_label(metro)
+    p_img, p_alt, p_contain = METRO_MEDIA.get(metro["slug"], ("/assets/media/phoenix-valley.webp", place, False))
+    fee_badge = extract_fee_badge(listing)
+    strip_tiles = [
+        f'<div class="profile-fact-tile"><dt>Direct Phone</dt><dd><a href="{e(tel_href(listing['phone']))}">{e(listing['phoneDisplay'])}</a></dd></div>',
+    ]
+    if addr:
+        strip_tiles.append(f'<div class="profile-fact-tile"><dt>Location</dt><dd>{e(addr)}</dd></div>')
+    if fee_badge:
+        strip_tiles.append(f'<div class="profile-fact-tile"><dt>Published Visit Fee</dt><dd>{e(fee_badge)}</dd></div>')
+    if listing.get("hours"):
+        strip_tiles.append(f'<div class="profile-fact-tile"><dt>Hours</dt><dd>{e(listing['hours'][:70])}{"…" if len(listing['hours']) > 70 else ""}</dd></div>')
+    if listing.get("license"):
+        strip_tiles.append(f'<div class="profile-fact-tile"><dt>License / Reg.</dt><dd>{e(listing['license'][:60])}{"…" if len(listing['license']) > 60 else ""}</dd></div>')
     body = f"""
-    <header class="hero">
-      <p class="kicker">{e(place)} listing</p>
-      <h1>{e(listing["name"])}</h1>
-      {flags_html(listing)}
-      <p class="lede">An independent or locally based appliance repair business serving the {e(place)} area. Details below were taken from the sources listed at the bottom of this page. Confirm everything when you call — websites go out of date.</p>
-      <div class="hero-actions">
-        <a class="btn btn-call" href="{e(tel_href(listing['phone']))}">Call {e(listing['phoneDisplay'])}</a>
-        {website_btn_hero}
+    <header class="profile-hero">
+      <div>
+        <p class="kicker">{e(place)} listing</p>
+        <h1>{e(listing["name"])}</h1>
+        {flags_html(listing)}
+        <p class="lede">An independent or locally based appliance repair business serving the {e(place)} area. Details below were taken from the sources listed at the bottom of this page. Confirm everything when you call — websites go out of date.</p>
+        <dl class="profile-facts-strip">{"".join(strip_tiles)}</dl>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="{e(tel_href(listing['phone']))}">Call {e(listing['phoneDisplay'])}</a>
+          {website_btn_hero}
+        </div>
       </div>
+      {media_figure_html(page, p_img, p_alt, eager=True, contain=p_contain)}
     </header>
     {registration_html(page, metro)}
     <div class="profile-grid">
@@ -8350,23 +8557,36 @@ def page_diy_hub() -> None:
     page = "diy/index.html"
     phx = href(page, "/phoenix/")
     rc = href(page, "/riverside-county/")
-    guide_cards = "".join(
-        f'<article class="card"><h3><a href="{e(href(page, g["path"]))}">{e(g["title"])}</a></h3><p>{e(g["blurb"])}</p>'
-        f'<p class="meta">{e(g["meta"])}</p><p><a class="btn" href="{e(href(page, g["path"]))}">Read the guide</a></p></article>'
-        for g in DIY_GUIDES
-    )
+    guide_cards_list = []
+    for g in DIY_GUIDES:
+        d_img, d_alt, d_contain = DIY_MEDIA.get(g["slug"], ("/assets/media/technician-multimeter.webp", g["title"], False))
+        cont_cls = " bento-tile-media--contain" if d_contain else ""
+        guide_cards_list.append(
+            f'<article class="diy-card">'
+            f'<div class="diy-card-media{cont_cls}"><img src="{e(href(page, d_img))}" alt="{e(d_alt)}" loading="lazy" decoding="async"></div>'
+            f'<div class="diy-card-body"><h3><a href="{e(href(page, g['path']))}">{e(g["title"])}</a></h3>'
+            f'<p>{e(g["blurb"])}</p><p class="meta">{e(g["meta"])}</p>'
+            f'<a class="btn btn-primary" href="{e(href(page, g['path']))}">Read the guide</a></div></article>'
+        )
+    guide_cards = "".join(guide_cards_list)
     body = f"""
-    <article class="prose hero">
-      <p class="kicker">DIY appliance fixes</p>
-      <h1>DIY appliance repair guides: simple fixes, and when to call a pro</h1>
-      <p class="lede">Some appliance problems are a lint-clogged vent or a $17 fuse. Others are not safe for a homeowner. These guides cover the first kind, in plain steps, and tell you plainly when to stop and call an independent local technician instead.</p>
-      {diy_disclosure_html(page)}
-    </article>
+    <header class="dir-hero">
+      <div>
+        <p class="kicker">DIY appliance fixes</p>
+        <h1>DIY appliance repair guides: simple fixes, and when to call a pro</h1>
+        <p class="lede">Some appliance problems are a lint-clogged vent or a $17 fuse. Others are not safe for a homeowner. These guides cover the first kind, in plain steps, and tell you plainly when to stop and call an independent local technician instead.</p>
+        {diy_disclosure_html(page)}
+      </div>
+      {media_figure_html(page, "/assets/media/technician-multimeter.webp", "Digital multimeter for appliance diagnostics", eager=True)}
+    </header>
     <section class="section">
-      <h2>Available now</h2>
+      <div class="section-head">
+        <h2>Step-by-step guides</h2>
+        <p class="lede">{len(DIY_GUIDES)} practical troubleshooting guides with clear safety cutoffs.</p>
+      </div>
       <div class="grid grid-2">{guide_cards}</div>
     </section>
-    <article class="prose">
+    <article class="prose safety-box">
       <h2>When to call a professional (any appliance)</h2>
       <p>Stop and call a technician if any of these apply. There is no shame in it, and some are real safety issues.</p>
       <ul>
@@ -8675,7 +8895,14 @@ def diy_write_guide(page, path, seo_title, h1, desc, body, steps, tools, supplie
         "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
     })
-    short = [g for g in DIY_GUIDES if g["path"] == path][0]["title"]
+    guide_meta = [g for g in DIY_GUIDES if g["path"] == path][0]
+    short = guide_meta["title"]
+    d_img, d_alt, d_contain = DIY_MEDIA.get(guide_meta["slug"], ("/assets/media/technician-multimeter.webp", short, False))
+    fig = media_figure_html(page, d_img, d_alt, eager=True, contain=d_contain, cls="guide-figure")
+    if "</header>" in body:
+        body = body.replace("</header>", "</header>\n    " + fig, 1)
+    else:
+        body = fig + "\n" + body
     crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes"), (path, short)]
     write_page(page, layout(page, seo_title, desc, body, "diy", crumbs, extra_head=article + howto + faq))
 
