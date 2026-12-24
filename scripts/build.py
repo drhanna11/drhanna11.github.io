@@ -872,6 +872,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/mesa/washer-dryer-repair/"))}">Washer &amp; dryer repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
@@ -1590,6 +1591,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/mesa/washer-dryer-repair/"))}">Washer &amp; dryer repair in Mesa, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
@@ -1909,6 +1911,9 @@ for _key in ("mesa", "refrigerator", "ice-maker"):
 for _key in ("scottsdale", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/scottsdale/washer-dryer-repair/", "Washer and dryer repair in Scottsdale, AZ: gas and dryer-vent safety, SRP/APS outage check, hard water, local shops"))
+for _key in ("mesa", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/mesa/washer-dryer-repair/", "Washer and dryer repair in Mesa, AZ: gas and dryer-vent safety, Mesa/SRP outage check, hard water, local shops"))
 for _key in ("scottsdale", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/scottsdale/refrigerator-repair/", "Refrigerator repair in Scottsdale, AZ: SRP/APS outage check, hard-water ice tips, built-in brands, local shops"))
@@ -4284,7 +4289,7 @@ def page_mesa_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a> (washers, dryers, ovens, and more), <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">refrigerator repair in Gilbert</a>, <a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">refrigerator repair in Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, MESA_LAUNDRY_PATH))}">washer and dryer repair in Mesa</a>, <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">refrigerator repair in Gilbert</a>, <a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">refrigerator repair in Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Mesa-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6520,7 +6525,7 @@ def page_scottsdale_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Scottsdale”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(scottsdale)}">Scottsdale directory page</a>, <a href="{e(scot_fridge)}">refrigerator repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p>More options: the full <a href="{e(scottsdale)}">Scottsdale directory page</a>, <a href="{e(scot_fridge)}">refrigerator repair in Scottsdale</a>, <a href="{e(href(page, MESA_LAUNDRY_PATH))}">washer and dryer repair in Mesa</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run a Scottsdale-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6572,6 +6577,336 @@ def page_scottsdale_laundry() -> None:
     write_page(page, layout(page, "Washer & Dryer Repair in Scottsdale, AZ: Local Shops & Fees",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
+
+
+
+MESA_LAUNDRY_PATH = "/phoenix/mesa/washer-dryer-repair/"
+
+
+def page_mesa_laundry() -> None:
+    """Phoenix city + appliance page: washer and dryer repair in Mesa, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/mesa/washer-dryer-repair/index.html"
+    accessed = "2026-12-23"
+    src = {
+        "mesa_gas": "https://www.mesaaz.gov/Utilities/Energy/Energy-Safety-Education",
+        "swgas": "https://www.swgas.com/en/safety",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "mesa_out": "https://www.mesaaz.gov/Utilities/Power-Outage",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "mesa_ccr": "https://www.mesaaz.gov/files/content/public/v/14/utilities/water-wastewater/water-quality/english-water-quality-report-2025.pdf",
+        "mesa_reb": "https://www.mesaaz.gov/Utilities/Savings-Rebates",
+    }
+    src_accessed = {"cpsc": "2026-12-16", "usfa": "2026-12-14", "wp_hose": "2026-12-14"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+    dnl = {d.get("slug") for d in do_not_list}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HRS = "Not published on the pages we opened"
+    # Only shops re-checked on `accessed` on their own sites. Each value: what the site says about
+    # washers/dryers and Mesa, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "valley-services": (
+            "Mesa-based family business (second generation) at 535 W. Iron Ave, Mesa; its Mesa page covers washer and dryer repair and notes that hard East Valley water can leave scale in washers.",
+            "$129 diagnostic fee, waived if you go ahead with the repair.",
+            "6 a.m.–9 p.m., 7 days a week",
+            "https://www.azvalleyservices.com/appliance-repair-mesa-az/",
+        ),
+        "jerrys-affordable-appliance-repair": (
+            "One-man, owner-operated shop based in Mesa (85212); has laundry, washer, and dryer repair pages and says it serves a 30-mile radius.",
+            "No fee amount published; the site advertises free estimates.",
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 7 a.m.–noon by appointment; Sun closed",
+            "https://jerrysaffordableappliancerepair.com/",
+        ),
+        "true-home-maintenance": (
+            "Mesa-based HVAC and appliance company (4611 E Virginia St.), family owned since 2012; lists washers and dryers and says it offers same-day and 24/7 emergency appliance repair at no additional cost. ROC #284503 (shop’s claim).",
+            NP_FEE,
+            "Not published on the pages we opened (says 24/7 emergency service)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); lists washer repair, dryer repair, and dryer vent cleaning, and says it repairs top-load, front-load, and commercial washers. Names Mesa among the cities it serves.",
+            "$100 service call, waived if you proceed with repairs.",
+            NP_HRS,
+            "https://azfreeze.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Valley company for over 30 years; lists washer repair, dryer repair, front-loading washers, and stackable washers and dryers, and names Mesa in its service area.",
+            "$95 service call; free if you choose the company to do the repair. Written quote in person before work starts.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "tiger-appliance-repair": (
+            "Family owned and operated since 1997; lists washer and dryer repair. Its Gilbert office’s service area lists Mesa.",
+            "Service charge starting at $139.95 depending on the brand and type of appliance; non-refundable and applied toward the repair if you go ahead. Written estimate for parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://tigermechanical.net/repair-pricing/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned and operated; lists washer repair and dryer repair and has a Mesa appliance-repair page (its Mesa page footer lists an office at 3707 E Southern Ave Ste 1049, Mesa).",
+            "$125 dispatch (service) fee, applied toward the total cost of service if you move forward.",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–2 p.m. (Mesa page)",
+            "https://www.appliancecareandrepair.com/mesa-appliance-repair",
+        ),
+        "az-major-appliance": (
+            "Gilbert-based, family-owned company; calls itself washer, dryer, refrigerator, and range repair specialists and names Mesa among its service areas.",
+            "$100 service call, applied toward the cost of necessary repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Phoenix-area company that lists washers and dryers and names Mesa among its service areas; coverage is by an approved ZIP-code list, so check your ZIP. Note: its list of work it does not take on includes washer transmissions or bearings, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, the service call fee applies.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale-based, family-owned business that says it specializes in home refrigeration, kitchen, and laundry appliances; lists washers and dryers. Its service-areas page lists Mesa in the East Valley.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists washers, dryers, and dryer vents among its services. Names Mesa among the areas it serves.",
+            NP_FEE,
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "beyer-appliance-service": (
+            "Tempe-based since 1992; lists washers and dryers and names Mesa among the areas it serves. Also runs a parts counter.",
+            NP_FEE,
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Family-owned and operated, with 30+ years of experience; lists washers and dryers and names Mesa in its East Valley service area.",
+            NP_FEE,
+            NP_HRS,
+            "https://ad-appliance.com/",
+        ),
+        "hometech-appliance-repair": (
+            "Small, owner-operated Chandler company; lists washers and dryers and names Mesa among its service areas.",
+            NP_FEE,
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/about/",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop; lists washers and dryers and names Mesa among the East Valley cities it serves; says it usually offers same-day service and gives a diagnosis and parts estimate.",
+            NP_FEE,
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "e-and-j-appliance": (
+            "Tempe-based, family-owned East Valley company serving homeowners since 1982; lists washer and dryer repair and names Mesa among its service areas.",
+            "Says its service call and diagnosis fee is waived with repair (amount not published).",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/",
+        ),
+        "all-city-appliance-repair": (
+            "Says it repairs most models and brands of appliances in the Scottsdale, Tempe, Chandler, Gilbert, Mesa, and Phoenix area and that most service calls receive same-day service. Our directory listing records washer and dryer repair for this shop.",
+            "Says its service call is always free with the repair (amount not published).",
+            NP_HRS,
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "menmax-appliance-repair": (
+            "Peoria-based; lists washers and gas and electric dryers, and its site footer lists Gilbert and Mesa among its service areas.",
+            NP_FEE,
+            "Office Mon–Fri 7 a.m.–7 p.m., Sat–Sun 8 a.m.–6 p.m.; appointments daily 8 a.m.–6 p.m.",
+            "https://menmaxrepair.com/",
+        ),
+        "lux-appliance-care": (
+            "Phoenix-based, family-owned company; lists washer repair and dryer repair and names Mesa among its service areas.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you proceed.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "scottsdale-refrigeration": (
+            "Scottsdale-based company; its homepage lists laundry appliance repair for washers and dryers, including gas and electric dryers. Names Mesa among its service areas.",
+            "No fee quoted here for laundry repair; confirm by phone.",
+            "Mon–Sun 8 a.m.–8 p.m.",
+            "https://scottsdalerefrigeration.com/",
+        ),
+        "united-appliances-and-air": (
+            "Phoenix appliance repair and HVAC/refrigeration contractor (ROC #348336); lists washing machines and dryers and names Mesa among its service areas.",
+            NP_FEE,
+            NP_HRS,
+            "https://unitedapplianceandair.com/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run Chandler business; lists washer and dryer repair and names Mesa in its service area.",
+            "Says a service charge applies for travel and diagnosis and is waived if you go ahead with the complete repair (amount not published); offers free advice over the phone.",
+            NP_HRS,
+            "https://jazzappliancerepair.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company (also HVAC); its appliances page lists washers and dryers, and Mesa is first on its South-East Valley list, with Mesa ZIP codes 85201–85215 named.",
+            "No service-call amount published on the page we opened; lists a $79 preventative dryer-maintenance special.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability",
+            "https://www.aqualityrefrigeration.com/appliances",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")}
+    # Same filter logic as page_scottsdale_laundry(): directory listing must include both washer and dryer.
+    # A-Quality Refrigeration is included here (unlike Scottsdale, where it serves only South Scottsdale)
+    # because its listing includes washer and dryer repair and names Mesa.
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} <= set(by_slug[s].get("appliances", []))
+             and s not in dnl
+             and ("Mesa" in (by_slug[s].get("serviceAreas") or []) or ((by_slug[s].get("address") or {}).get("city") == "Mesa"))]
+    shops.sort(key=lambda l: 0 if ((l.get("address") or {}).get("city") == "Mesa") else 1)
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Mesa"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    mesa = href(page, "/phoenix/mesa/")
+    mesa_fridge = href(page, MESA_FRIDGE_PATH)
+    scot_laundry = href(page, SCOTTSDALE_LAUNDRY_PATH)
+    phx_washer = href(page, "/phoenix/washer-repair/")
+    phx_dryer = href(page, "/phoenix/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Mesa · East Valley · Phoenix metro, Arizona</p>
+      <h1>Washer and dryer repair in Mesa, AZ</h1>
+      <p class="lede">A washer that won’t drain or a dryer that needs two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to tell whether it is the machine or the power or gas supply (Mesa has more than one gas and electric provider), the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, Mesa’s hard water and rebates, and the {len(shops)} shops in our directory whose listings include washer and dryer repair and that serve Mesa — {len(based)} of them based in Mesa — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 23, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell rotten eggs near a gas dryer?</strong> City of Mesa Energy Resources runs Mesa’s municipal natural gas utility, which serves more than 82,000 homes and businesses. If you suspect a gas leak, leave the area immediately, then call 9-1-1 and Mesa’s gas emergency line at 480-644-4277. Do not turn electrical switches on or off, ring a doorbell, smoke, or use matches or lighters, because a spark could ignite the gas. {a("mesa_gas", "Source: City of Mesa, Energy Safety &amp; Education")}.</li>
+        <li><strong>Southwest Gas customers:</strong> Mesa’s Savings &amp; Rebates page notes that Southwest Gas serves some Mesa residents. If you are a Southwest Gas customer and smell gas, leave the area, then from a safe place call 911 and Southwest Gas at 877-860-6020. {a("swgas", "Source: Southwest Gas, Safety")}; {a("mesa_reb", "City of Mesa, Savings &amp; Rebates")}. Your gas bill shows which utility serves you.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>Mesa homes get electricity from either the City of Mesa Electric Utility (in its electric service area) or SRP. Mesa’s Savings &amp; Rebates page says SRP supplies electric service to about 90% of Mesa residents. {a("mesa_reb", "Source: City of Mesa, Savings &amp; Rebates")}. Your electric bill tells you which one serves your address. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>City of Mesa Electric Utility:</strong> the city’s power-outage page lists 480-644-2262. {a("mesa_out", "Source: City of Mesa, Power Outage")}.</li>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows affected areas, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking, filling slowly, or not draining? Start with the hoses and the water</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide, p. 13 (via ManualsLib)")}.</li>
+        <li><strong>Leaving for a trip?</strong> The same guide says to turn off the water supply to the washer and unplug it while you are away, to avoid flooding from a pressure surge.</li>
+        <li><strong>Hard water:</strong> the City of Mesa’s 2025 water quality report says City Zone water averages about 12 grains per gallon of hardness and Eastern and Southern Zone water averages about 16 gpg, with 2025 samples ranging from 0.4 to 25 gpg. {a("mesa_ccr", "Source: City of Mesa 2025 Water Quality Report (PDF)")}. If you are not on City of Mesa water, check your own provider’s report. Whirlpool notes that washer inlet screens can clog with mineral buildup or debris, so a washer that fills slowly is worth checking there first.</li>
+        <li><strong>Detergent:</strong> Whirlpool says to use only HE detergent in an HE washer and never more than the recommended amount; if your dispenser has a water-hardness setting, set it for your water.</li>
+        <li><strong>Water left in the drum?</strong> A clogged pump filter or kinked drain hose is common and often fixable at home; see our guide to <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. The City of Mesa’s Savings &amp; Rebates page lists programs such as the residential grass-to-xeriscape incentive and water management for HOAs, and a Natural Gas Appliance Rebate for Mesa gas customers that covers gas water heaters and pool/spa heaters — but it does not list a residential clothes-washer rebate. {a("mesa_reb", "Source: City of Mesa, Savings &amp; Rebates")} (checked December 23, 2026). If you get water or energy from another provider, check that provider’s own rebate page.</p>
+
+      <h2>6. Shops that list washer and dryer repair and serve Mesa ({len(shops)})</h2>
+      <p>Every shop below is in our directory, serves Mesa, and has washer and dryer repair in its directory listing. We re-checked the shops’ own sites on December 23, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Mesa-based shops are listed first, followed by shops based elsewhere in the Valley. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Mesa address.</strong> Six shops above publish a number: Valley Services lists a $129 diagnostic fee (waived with repair), Arizona Freeze a $100 service call (waived with repair), Valley Wide Appliance Repair a $95 service call (free with repair), AZ Major Appliance Repair a $100 service call (applied toward the repair), Appliance Care &amp; Repair a $125 dispatch fee (applied toward the repair), and Tiger Appliance Repair a service charge starting at $139.95 (applied toward the repair). Jerry’s Affordable Appliance Repair advertises free estimates. Lux, E&amp;J, Jazz, Kaelric, and All City mention a fee or waiver without giving an amount. Southeast Mesa can be at the edge of some service areas, so ask about distance. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p class="note">Run a Mesa-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("mesa_gas", "City of Mesa — Energy Safety &amp; Education (natural gas leak steps)")} and {a("swgas", "Southwest Gas — Safety")} (accessed {accessed})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("mesa_out", "City of Mesa — Power Outage (Mesa electric and SRP numbers)")} and {a("srp_out", "SRP — Power outages and storm safety")} (accessed {accessed})</li>
+          <li>{a("mesa_ccr", "City of Mesa — 2025 Water Quality Consumer Confidence Report (PDF)")} (accessed {accessed})</li>
+          <li>{a("mesa_reb", "City of Mesa — Savings &amp; Rebates")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Mesa, AZ? Gas and dryer-vent safety, Mesa/SRP outage check, hard water, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Mesa, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer in Mesa?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Leave the area immediately. If City of Mesa Energy Resources supplies your gas, call 9-1-1 and 480-644-4277; if Southwest Gas (which serves some Mesa residents) is your provider, call 911 and 877-860-6020. Do not turn switches on or off, ring a doorbell, smoke, or use matches or lighters."}},
+            {"@type": "Question", "name": "Is my Mesa home on City of Mesa or SRP power?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Either is possible. Mesa's Savings & Rebates page says SRP supplies electric service to about 90% of Mesa residents; the City of Mesa Electric Utility serves its own electric service area. Check your electric bill. City of Mesa electric: 480-644-2262; SRP outage line: (602) 236-8888, 24/7."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Mesa?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The City of Mesa Savings & Rebates page, checked on December 23, 2026, does not list a residential clothes-washer rebate. If another provider supplies your water or energy, check that provider's rebate page."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Mesa?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 23, 2026, Valley Services listed a $129 diagnostic fee waived with repair, Arizona Freeze a $100 service call waived with repair, Valley Wide Appliance Repair a $95 service call free with repair, AZ Major Appliance Repair a $100 service call applied toward the repair, Appliance Care & Repair a $125 dispatch fee applied toward the repair, and Tiger Appliance Repair a service charge starting at $139.95 applied toward the repair. Jerry's Affordable Appliance Repair advertises free estimates. Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/mesa/", "Mesa"), (MESA_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Mesa, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 
 CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
@@ -10084,6 +10419,7 @@ def main() -> None:
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
+    page_mesa_laundry(); remember("phoenix/mesa/washer-dryer-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
     page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_gilbert_fridge(); remember("phoenix/gilbert/refrigerator-repair/index.html")
