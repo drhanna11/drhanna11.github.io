@@ -868,6 +868,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
@@ -1612,6 +1613,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/riverside-county/corona/washer-dryer-repair/"))}">Washer &amp; dryer repair in Corona</a></li>
             <li><a href="{e(href(page, "/riverside-county/temecula/washer-dryer-repair/"))}">Washer &amp; dryer repair in Temecula</a></li>
             <li><a href="{e(href(page, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
+            <li><a href="{e(href(page, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
             <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
           </ul>
         </div>
@@ -1902,6 +1904,9 @@ for _key in ("temecula", "murrieta", "washer", "dryer"):
 for _key in ("murrieta", "menifee", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/murrieta/washer-dryer-repair/", "Washer and dryer repair in Murrieta: gas and dryer-vent safety, SCE outage check, water-district rebates, local shops"))
+for _key in ("menifee", "murrieta", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/menifee/washer-dryer-repair/", "Washer and dryer repair in Menifee: gas and dryer-vent safety, SCE outage check, EMWD water &amp; rebates, local shops"))
 for _key in ("murrieta", "temecula", "menifee", "oven-range"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/murrieta/oven-range-repair/", "Oven and range repair in Murrieta: gas-leak safety, SCE outage and 240V breaker checks, local shops"))
@@ -5003,7 +5008,7 @@ def page_menifee_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Menifee”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(men)}">Menifee directory page</a> (washers, dryers, ovens, and more), <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(hem_fridge)}">refrigerator repair in Hemet</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(men)}">Menifee directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, MENIFEE_LAUNDRY_PATH))}">washer and dryer repair in Menifee</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(hem_fridge)}">refrigerator repair in Hemet</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Menifee-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5965,7 +5970,7 @@ def page_murrieta_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(href(page, MENIFEE_LAUNDRY_PATH))}">washer and dryer repair in Menifee</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Murrieta-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6022,6 +6027,249 @@ def page_murrieta_laundry() -> None:
     write_page(page, layout(page, "Washer & Dryer Repair in Murrieta, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
+
+MENIFEE_LAUNDRY_PATH = "/riverside-county/menifee/washer-dryer-repair/"
+
+
+def page_menifee_laundry() -> None:
+    """Riverside County city + appliance page: washer and dryer repair in Menifee (shops re-checked on accessed date)."""
+    page = "riverside-county/menifee/washer-dryer-repair/index.html"
+    accessed = "2026-12-24"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "city_util": "https://www.menifee.ca.gov/BusinessDirectoryII.aspx?lngBusinessCategoryID=35",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "emwd_area": "https://www.emwd.org/what-we-do/drinking-water-service",
+        "emwd_ccr": "https://content.emwd.org/sites/default/files/2026-06/2025%20CCR%20FINAL%20-%20for%20web_2.pdf",
+        "emwd_reb": "https://www.emwd.org/save-us/waterwise-programs-and-rebates/residential-programs-rebates",
+        "watersmart": "https://socalwatersmart.com/en/residential/rebates/available-rebates/clothes-washers/",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    src_accessed = {
+        "socalgas": "2026-12-20",
+        "cpsc": "2026-12-20",
+        "usfa": "2026-12-14",
+        "wp_hose": "2026-12-14",
+        "city_util": "2026-12-12",
+        "sce_out": "2026-12-20",
+        "emwd_area": "2026-12-12",
+        "emwd_ccr": "2026-12-12",
+        "bhgs": "2026-12-03",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    checked = {
+        "appliance-showroom-hemet": (
+            "Hemet appliance store with an in-house service department that lists washers and gas or electric dryers. Menifee and Sun City are in its middle rate tier.",
+            "$109.00 service-call rate for Sun City, Menifee, Perris, and Winchester ($76.00 for Romoland, Homeland, and Nuevo); basic labor listed as initial visit plus $99.",
+            "Store: Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+        "inland-valley-appliance-service": (
+            "Murrieta family business (owner Rob Trousas, 43+ years in appliance repair); lists washer and dryer repair and names Menifee among the cities it serves. Publishes License #A43064.",
+            "Not published on the site",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Murrieta-area family-owned-and-operated shop; lists washer and dryer repair plus coin-operated laundry repair, and serves Menifee.",
+            "Not published on the site",
+            "Service: Mon–Fri 8 a.m.–7 p.m.; Sat by availability; Sun closed (office Mon–Fri 9 a.m.–4:30 p.m.)",
+            "https://donsappliancessocal.com/",
+        ),
+        "assured-appliance-repair": (
+            "Temecula family-owned shop (owner Michael, a Temecula Valley native); lists washer and dryer repair and names Menifee and Sun City on its homepage.",
+            "Not published on the site",
+            "Not published on the page we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Temecula-area shop that lists washers and dryers, names Menifee in its service area, and advertises upfront flat-rate pricing with a 3-month warranty.",
+            "$99 inspection fee, applied to your repair.",
+            "Mon–Fri 8 a.m.–5:30 p.m.; Sat 9 a.m.–4 p.m.; Sun emergency only",
+            "https://adessaappliance.com/",
+        ),
+        "socal-appliance-co": (
+            "Temecula-area shop (says BEAR Certified, licensed, and insured); lists washers, dryers, and dryer vent cleaning upon request, and names Menifee and Sun City.",
+            "Not published on the site",
+            "24/7 customer service listed on site",
+            "https://socalapplianceco.com/",
+        ),
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside (owner Michael); lists washer repair and dryer repair and names Menifee in its service area.",
+            "Service-call fee waived with a completed repair; asks you to call or text your city or ZIP for the fee before booking.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/",
+        ),
+        "nash-appliance-group": (
+            "Lists washer and dryer repair and names Menifee among the areas it serves. No street address published on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+        "jim-appliance-repair": (
+            "Corona-based, locally owned, family-operated company; lists washers and dryers on its Appliance Repair page and includes Menifee in its service area.",
+            "No appliance-repair fee published. States a 5-year limited manufacturer warranty on installed parts and a 30-day labor warranty.",
+            "Not published on the pages we opened",
+            "https://jimappliances.com/services/appliance-repair/",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and {"washer", "dryer"} <= set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    men = href(page, "/riverside-county/menifee/")
+    men_fridge = href(page, MENIFEE_FRIDGE_PATH)
+    mur_laundry = href(page, MURRIETA_LAUNDRY_PATH)
+    tem_laundry = href(page, TEMECULA_LAUNDRY_PATH)
+    cor_laundry = href(page, CORONA_LAUNDRY_PATH)
+    rc_washer = href(page, "/riverside-county/washer-repair/")
+    rc_dryer = href(page, "/riverside-county/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Menifee · Southwest Riverside County, California</p>
+      <h1>Washer and dryer repair in Menifee, CA</h1>
+      <p class="lede">A washer that will not drain or a dryer that needs two cycles is worth checking right away — and a clogged dryer vent is a fire risk, not just a nuisance. This page covers the safety steps first, how to rule out a power outage or half-tripped 240-volt breaker, the dryer-vent and inlet-hose checks federal safety agencies and Whirlpool recommend, what Eastern Municipal Water District’s report says about Menifee water and high-efficiency washer rebates, and the {len(shops)} shops in our directory whose own sites list washer and dryer repair and name Menifee — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. None of the {len(shops)} laundry shops below publishes a Menifee street address; all {len(shops)} dispatch from nearby Riverside County cities (Hemet, Murrieta, Temecula, Riverside, or Corona) and name Menifee in their service area. Last checked: December 24, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas dryer?</strong> SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>The City of Menifee’s utility directory lists Southern California Edison for electricity, at (800) 655-4555. {a("city_util", "Source: City of Menifee resource directory, utilities")}. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>Check for an outage:</strong> if other rooms or neighbors are out too, check your address on {a("sce_out", "SCE’s outage status page")}, or call SCE at 1-800-611-1911 if the outage does not appear there.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time. (SoCal Appliance Co below notes dryer vent cleaning upon request.)</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer hoses, drains, and Menifee water hardness</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and sooner if you see bulges, kinks, cuts, wear, or leaks. It suggests writing the replacement date on the hose label. {a("wp_hose", "Source: Whirlpool WTW8040DW Use &amp; Care Guide")}.</li>
+        <li><strong>Slow fill or mineral buildup?</strong> Eastern Municipal Water District (EMWD, 951-928-3777) provides retail drinking water to Menifee and nearby Romoland. {a("emwd_area", "Source: EMWD drinking water service")}. Its 2025 water quality report places Menifee in the Mills service area (Mills Filtration Plant: 4.8–5.5 grains per gallon, average 5.1; desalination complex blend: 4.1–8.9 gpg, average 6.3; occasional Skinner Filtration Plant: 13.3–13.6 gpg, average 13.4 — moderately hard to hard on EMWD’s own scale). {a("emwd_ccr", "Source: EMWD 2025 Water Quality Report (PDF)")}. If a washer fills slowly, turn off the faucets, disconnect the hoses, and inspect the small inlet screens for sediment or mineral scale before replacing the water valve.</li>
+        <li><strong>Standing water in the tub?</strong> Check for a kinked drain hose or a clogged pump filter (on front-loaders) before booking. See our guide on <a href="{e(href(page, DIY_WASHER_PATH))}">a washer that won’t drain</a>.</li>
+      </ul>
+
+      <h2>5. Replacing instead of repairing? Menifee washer rebates</h2>
+      <p>If an older washer needs a major bearing, transmission, or control-board repair, check <a href="{e(href(page, "/guides/repair-vs-replace/"))}">our repair-or-replace guide</a> first. If you decide to replace, EMWD lists High Efficiency Clothes Washers on its {a("emwd_reb", "SoCal Water$mart residential rebates page")}, and {a("watersmart", "SoCal Water$mart")} lists clothes-washer rebates starting at $85 for models that meet or exceed the CEE Tier 1 standard. Check the Qualifying Products List and current funding before buying.</p>
+
+      <h2>6. Local shops that list washer and dryer repair and name Menifee ({len(shops)})</h2>
+      <p>Every shop below was checked on its own website on December 24, 2026. Only shops whose own pages list washer and dryer repair and name Menifee are included. We do not rank them, and we list only the fee and hour details each shop publishes.</p>
+      <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Shop</th><th>Phone</th><th>What its site says</th><th>Published fee</th><th>Published hours</th><th>Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Menifee address.</strong> Three shops above publish a number: NaSh Appliance Group lists a $79 diagnostic fee (waived with repair), Adessa Appliance Repair lists a $99 inspection fee (applied toward your repair), and Appliance Showroom lists a $109.00 service-call rate for Menifee and Sun City ($76.00 for Romoland). MMO says its service call is waived with a completed repair without publishing the amount. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop whether your dryer is gas or electric, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Get the estimate in writing.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Menifee”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(men)}">Menifee directory page</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p class="note">Run a Menifee-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cpsc", "U.S. CPSC — Overheated Clothes Dryers Can Cause Fires (Publication 5022, PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool WTW8040DW Use &amp; Care Guide, Washer Maintenance (ManualsLib copy)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("city_util", "City of Menifee — Resource Directory: utilities")} (accessed {acc("city_util")})</li>
+          <li>{a("sce_out", "SCE — Check Outage Status")} (accessed {acc("sce_out")})</li>
+          <li>{a("emwd_area", "Eastern Municipal Water District — Drinking Water Service")} (accessed {acc("emwd_area")})</li>
+          <li>{a("emwd_ccr", "Eastern Municipal Water District — 2025 Water Quality Report (PDF, published 2026)")} (accessed {acc("emwd_ccr")})</li>
+          <li>{a("emwd_reb", "Eastern Municipal Water District — SoCal Water$mart Residential Programs &amp; Rebates")} (accessed {accessed})</li>
+          <li>{a("watersmart", "SoCal Water$mart — High-Efficiency Clothes Washers")} (accessed {accessed})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — washer and dryer services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Washer or dryer broken in Menifee, CA? Gas and dryer-vent safety, SCE outage check, EMWD washer rebates, and {len(shops)} local shops with fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Menifee, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Why is my electric dryer tumbling with no heat?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric dryers use a double-pole 240-volt circuit; if one side of the breaker trips, the drum can still turn without heating. Check the breaker first, check SCE’s outage status if other power is out, and inspect the lint screen and exhaust vent before paying for a part."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Menifee?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Eastern Municipal Water District lists High Efficiency Clothes Washers on its SoCal Water$mart residential rebates page, and on December 24, 2026 SoCal Water$mart listed clothes-washer rebates starting at $85 for CEE Tier 1 qualifying models. Check the Qualifying Products List and current funding before buying."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Menifee?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 24, 2026, NaSh Appliance Group listed a $79 diagnostic fee (waived with repair), Adessa Appliance Repair listed a $99 inspection fee (applied toward the repair), and Appliance Showroom listed a $109.00 service-call rate for Menifee and Sun City ($76.00 for Romoland). Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/menifee/", "Menifee"), (MENIFEE_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Menifee, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 MURRIETA_OVEN_PATH = "/riverside-county/murrieta/oven-range-repair/"
 
@@ -10415,6 +10663,7 @@ def main() -> None:
     page_corona_laundry(); remember("riverside-county/corona/washer-dryer-repair/index.html")
     page_temecula_laundry(); remember("riverside-county/temecula/washer-dryer-repair/index.html")
     page_murrieta_laundry(); remember("riverside-county/murrieta/washer-dryer-repair/index.html")
+    page_menifee_laundry(); remember("riverside-county/menifee/washer-dryer-repair/index.html")
     page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
