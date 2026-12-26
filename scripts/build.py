@@ -875,6 +875,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/washer-dryer-repair/"))}">Washer &amp; dryer repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/chandler/washer-dryer-repair/"))}">Washer &amp; dryer repair in Chandler, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
@@ -1594,6 +1595,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/mesa/washer-dryer-repair/"))}">Washer &amp; dryer repair in Mesa, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/chandler/refrigerator-repair/"))}">Refrigerator repair in Chandler, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/chandler/washer-dryer-repair/"))}">Washer &amp; dryer repair in Chandler, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
@@ -1919,6 +1921,9 @@ for _key in ("scottsdale", "washer", "dryer"):
 for _key in ("mesa", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/washer-dryer-repair/", "Washer and dryer repair in Mesa, AZ: gas and dryer-vent safety, Mesa/SRP outage check, hard water, local shops"))
+for _key in ("chandler", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/chandler/washer-dryer-repair/", "Washer and dryer repair in Chandler, AZ: gas and dryer-vent safety, SRP/APS outage check, hard water, local shops"))
 for _key in ("scottsdale", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/scottsdale/refrigerator-repair/", "Refrigerator repair in Scottsdale, AZ: SRP/APS outage check, hard-water ice tips, built-in brands, local shops"))
@@ -7104,7 +7109,7 @@ def page_mesa_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(href(page, CHANDLER_LAUNDRY_PATH))}">washer and dryer repair in Chandler</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run a Mesa-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -7154,6 +7159,311 @@ def page_mesa_laundry() -> None:
     })
     crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/mesa/", "Mesa"), (MESA_LAUNDRY_PATH, "Washer and dryer repair")]
     write_page(page, layout(page, "Washer & Dryer Repair in Mesa, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
+CHANDLER_LAUNDRY_PATH = "/phoenix/chandler/washer-dryer-repair/"
+
+
+def page_chandler_laundry() -> None:
+    """Phoenix city + appliance page: washer and dryer repair in Chandler, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/chandler/washer-dryer-repair/index.html"
+    accessed = "2026-12-25"
+    src = {
+        "swgas": "https://www.swgas.com/en/safety",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "ch_energy": "https://www.chandleraz.gov/government/city-managers-office/sustainability/energy-conservation",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "aps_contact": "https://www.aps.com/en/Utility/Contact-Us",
+        "ch_ccr": "https://www.chandleraz.gov/sites/default/files/departments/water/City-of-Chandler-2025-Drinking-Water-Quality-Consumer-Confidence-Report.pdf",
+        "ch_wq_faq": "https://www.chandleraz.gov/residents/water/water-quality/faqs",
+        "ch_reb": "https://www.chandleraz.gov/residents/water/water-conservation/rebate-and-incentive-programs/residential",
+    }
+    src_accessed = {"cpsc": "2026-12-16", "usfa": "2026-12-14", "wp_hose": "2026-12-14"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+    dnl = {d.get("slug") for d in do_not_list}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HRS = "Not published on the pages we opened"
+    # Shops in our directory whose listings include washer & dryer repair and whose sites name Chandler.
+    # Each value: what the site says about washers/dryers and Chandler, published visit fee, hours, source URL.
+    checked = {
+        "hometech-appliance-repair": (
+            "Owner-operated Chandler shop (Joe is the owner and technician); explicitly lists laundry equipment — washers and dryers (won’t spin, won’t drain, dryer not heating) — for Chandler and the East Valley.",
+            NP_FEE,
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run Chandler East Valley shop; lists washer and dryer repair for Samsung, LG, GE, Whirlpool, Maytag, Kenmore, and more, with a 90-day labor and 1-year parts warranty.",
+            "Service charge applies for travel and diagnosis, waived with completed repair (amount not published); offers free advice over the phone and an estimate before repair begins.",
+            NP_HRS,
+            "https://jazzappliancerepair.com/",
+        ),
+        "valley-services": (
+            "Second-generation East Valley family business based in Mesa; has a dedicated Chandler appliance repair page covering washers and dryers.",
+            "$129 diagnostic fee, waived if you go ahead with the repair.",
+            "6 a.m.–9 p.m., 7 days a week",
+            "https://www.azvalleyservices.com/appliance-repair-chandler-az/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); lists washer repair, dryer repair, and dryer vent cleaning, including top-load, front-load, and commercial washers. Names Chandler among the cities it serves.",
+            "$100 service call, waived if you proceed with repairs.",
+            NP_HRS,
+            "https://azfreeze.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Valley company for over 30 years; lists washer repair, dryer repair, front-loading washers, and stackable washers and dryers, and names Chandler and Sun Lakes in its service area.",
+            "$95 service call; free if you choose the company to do the repair. Written quote in person before work starts.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "tiger-appliance-repair": (
+            "Family owned and operated since 1997; lists washer and dryer repair. Its Gilbert office’s East Valley service area includes Chandler.",
+            "Service charge starting at $139.95 depending on the brand and type of appliance; non-refundable and applied toward the repair if you go ahead. Written estimate for parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://tigermechanical.net/repair-pricing/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned and operated with Phoenix and Mesa offices; lists washer repair and dryer repair and names Chandler and Chandler Heights among the cities it serves.",
+            "$125 dispatch (service) fee, applied toward the total cost of service if you move forward.",
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.; Sun closed",
+            "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+        ),
+        "az-major-appliance": (
+            "Gilbert-based, family-owned company; calls itself washer, dryer, refrigerator, and range repair specialists and names Chandler among its service areas.",
+            "$100 service call, applied toward the cost of necessary repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "kaelric-appliance-solutions": (
+            "Phoenix-area company that lists washers and dryers and lists Chandler ZIP codes 85224, 85225, 85226, 85248, 85249, and 85286. Note: its list of work it does not take on includes washer transmissions or bearings, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, only the service call fee applies.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/service-areas",
+        ),
+        "e-and-j-appliance": (
+            "Tempe-based, family-owned East Valley company serving homeowners since 1982; lists washer and dryer repair and names Chandler among its service areas.",
+            "Says its service call and diagnosis fee is waived with repair (amount not published).",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/",
+        ),
+        "beyer-appliance-service": (
+            "Tempe-based since 1992; lists washers and dryers and names Chandler among the areas it serves. Also runs a parts counter.",
+            NP_FEE,
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://beyerapplianceservice.com/",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop; lists washers and dryers and names Chandler among the East Valley cities it serves; says it usually offers same-day service and gives a diagnosis and parts estimate.",
+            NP_FEE,
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company (also HVAC); its appliances page lists washers and dryers and serves the South-East Valley including Chandler.",
+            "No service-call amount published on the page we opened; lists a $79 preventative dryer-maintenance special.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability",
+            "https://www.aqualityrefrigeration.com/appliances",
+        ),
+        "true-home-maintenance": (
+            "Mesa-based HVAC and appliance company, family owned since 2012; lists washers and dryers, serves Chandler, and says it offers same-day and 24/7 emergency appliance repair at no additional cost. ROC #284503 (shop’s claim).",
+            NP_FEE,
+            "Not published on the pages we opened (says 24/7 emergency service)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale-based, family-owned business that says it specializes in home refrigeration, kitchen, and laundry appliances; lists washers and dryers and names Chandler in its East Valley service area.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists washers, dryers, and dryer vents among its services. Names Chandler among the areas it serves.",
+            NP_FEE,
+            "Mon–Fri 9 a.m.–5 p.m.",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Family-owned and operated, with 30+ years of experience; lists washers and dryers and names Chandler in its East Valley service area.",
+            NP_FEE,
+            NP_HRS,
+            "https://ad-appliance.com/",
+        ),
+        "all-city-appliance-repair": (
+            "Says it repairs most models and brands of appliances in the Scottsdale, Tempe, Chandler, Gilbert, Mesa, and Phoenix area and that most service calls receive same-day service. Our directory listing records washer and dryer repair for this shop.",
+            "Says its service call is always free with the repair (amount not published).",
+            NP_HRS,
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "lux-appliance-care": (
+            "Phoenix-based, family-owned company; lists washer repair and dryer repair and names Chandler among its service areas.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you proceed.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "united-appliances-and-air": (
+            "Phoenix appliance repair and HVAC/refrigeration contractor (ROC #348336); lists washing machines and dryers and names Chandler among its service areas.",
+            NP_FEE,
+            "Listed as 24/7, every day",
+            "https://unitedapplianceandair.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix") if l["slug"] not in dnl}
+    shops = [by_slug[s] for s in checked if s in by_slug and {"washer", "dryer"}.issubset(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Chandler"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    qos = by_slug.get("quality-on-site")
+    qos_note = (f' <a href="{e(href(page, listing_url(qos)))}">Quality On-Site</a> is based in Chandler and repairs dryers, but its published service list does not include washers, so it is not in the table below (see its profile if you only need dryer repair).'
+                if qos else "")
+    menmax = by_slug.get("menmax-appliance-repair")
+    menmax_note = (f' <a href="{e(href(page, listing_url(menmax)))}">MENMAX Appliance Repair</a> (Peoria) is also left off because its homepage service-area list does not name Chandler; confirm by phone.'
+                   if menmax else "")
+    chandler = href(page, "/phoenix/chandler/")
+    chandler_fridge = href(page, CHANDLER_FRIDGE_PATH)
+    mesa_laundry = href(page, MESA_LAUNDRY_PATH)
+    scot_laundry = href(page, SCOTTSDALE_LAUNDRY_PATH)
+    phx_washer = href(page, "/phoenix/washer-repair/")
+    phx_dryer = href(page, "/phoenix/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Chandler · East Valley · Phoenix metro, Arizona</p>
+      <h1>Washer and dryer repair in Chandler, AZ</h1>
+      <p class="lede">A washer that won’t drain or a dryer that takes two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to tell whether it is the machine or the power supply (Chandler is split between SRP and APS), the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, Chandler’s hard water and rebates, and the {len(shops)} shops in our directory whose listings include washer and dryer repair and that name Chandler on their sites — {len(based)} of them based in Chandler — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 25, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell rotten eggs near a gas dryer?</strong> Southwest Gas advises leaving the area immediately, not turning electrical switches on or off or using flames or phones near the smell, and from a safe location calling 911 and Southwest Gas at 877-860-6020. {a("swgas", "Source: Southwest Gas, Safety")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>Chandler has no city electric company; two utilities serve it. The City of Chandler’s energy conservation page lists both SRP and APS as providers serving residents. {a("ch_energy", "Source: City of Chandler, Energy Conservation")}. Your electric bill tells you which one serves your address. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>SRP:</strong> call (602) 236-8888, available 24 hours a day, 7 days a week; SRP’s outage map shows affected areas, customers affected, and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> its Contact Us page lists an outage hotline of 602-371-3680 or 855-688-2437. {a("aps_contact", "Source: APS, Contact Us")}. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+      <p><strong>Peak-hour tip:</strong> the City of Chandler’s energy conservation page notes that metro Phoenix peak electric demand usually runs between 4 and 6 p.m., and recommends avoiding clothes dryers and washers during afternoon hours and using cold water for wash and rinse cycles when possible.</p>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking, filling slowly, or not draining? Start with the hoses and the water</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and to inspect them periodically for bulges, kinks, cuts, wear, or leaks. {a("wp_hose", "Source: Whirlpool Cabrio Use and Care Guide")}.</li>
+        <li><strong>Chandler’s water is hard.</strong> The City of Chandler’s 2025 Drinking Water Quality Report lists total hardness of 173–288 mg/L, or 10.1–16.8 grains per gallon. {a("ch_ccr", "Source: City of Chandler 2025 Drinking Water Quality Report (PDF)")}. The city’s water quality FAQs give a softener setting range of 5 to 20 grains per gallon, averaging 16.5. {a("ch_wq_faq", "Source: City of Chandler water quality FAQs")}. Mineral buildup can slowly clog the small mesh screens where the hot and cold hoses screw into the back of the washer — worth checking (with the faucets shut off) if a washer fills slowly. Use HE detergent in HE machines, since excess suds can look like a drain failure.</li>
+        <li><strong>Won’t drain?</strong> Check for a kinked drain hose or a clogged coin trap (on front-loaders with an access door) before calling. Our step-by-step <a href="{e(href(page, DIY_WASHER_PATH))}">washer not draining guide</a> walks through those checks safely.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. The City of Chandler’s residential water conservation rebates page covers grass-to-xeriscape landscape conversion and smart irrigation controllers — it does not list a residential clothes-washer rebate. {a("ch_reb", "Source: City of Chandler, Residential Water Conservation Rebates")} (checked December 25, 2026). Check your electric or gas provider’s site if you want to see current appliance incentives.</p>
+
+      <h2>6. Shops that list washer and dryer repair and serve Chandler ({len(shops)})</h2>
+      <p>Every shop below is in our directory, serves Chandler, and has washer and dryer repair in its directory listing. Fees and hours are copied from the shops’ own sites and can change, so confirm when you call. Chandler-based shops are listed first, followed by shops based elsewhere in the Valley. Not ranked.{qos_note}{menmax_note}</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Chandler address.</strong> Six shops above publish a number: Valley Wide Appliance Repair lists a $95 service call (free with repair), Arizona Freeze a $100 service call (waived with repair), AZ Major Appliance Repair a $100 service call (applied toward the repair), Appliance Care &amp; Repair a $125 dispatch fee (applied toward the repair), Valley Services a $129 diagnostic fee (waived with repair), and Tiger Appliance Repair a service charge starting at $139.95 (applied toward the repair). Jazz, Kaelric, E&amp;J, Lux, and All City mention a fee or waiver without giving an amount. Sun Lakes, Chandler Heights, and the San Tan Valley edge can sit at the edge of some service areas, so confirm whether there is an extra trip charge. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
+        <li><strong>Searching “washer repair Chandler AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a>, <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p class="note">Run an independent shop that repairs washers or dryers in Chandler and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+      <details class="sources">
+        <summary>Sources used on this page</summary>
+        <ul>
+          <li>{a("swgas", "Southwest Gas — Safety (gas-leak reporting)")} (accessed {acc("swgas")})</li>
+          <li>{a("cpsc", "U.S. Consumer Product Safety Commission — Overheated Clothes Dryers Can Cause Fires, Pub. 5022 (PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool — Cabrio Use and Care Guide (5-year washer inlet hose replacement)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("ch_energy", "City of Chandler — Energy Conservation (SRP/APS providers and peak hours)")}, {a("srp_out", "SRP — Power outages and storm safety")}, and {a("aps_contact", "APS — Contact Us")} (accessed {acc("ch_energy")})</li>
+          <li>{a("ch_ccr", "City of Chandler — 2025 Drinking Water Quality Report (PDF)")} and {a("ch_wq_faq", "City of Chandler — Water quality FAQs")} (accessed {acc("ch_ccr")})</li>
+          <li>{a("ch_reb", "City of Chandler — Residential Water Conservation Rebates")} (accessed {acc("ch_reb")})</li>
+          <li>Each shop’s own website linked in the table above (last checked {accessed}).</li>
+        </ul>
+      </details>
+    </article>"""
+    desc = fit_seo(
+        f"Washer or dryer broken in Chandler, AZ? Gas and dryer-vent safety, SRP/APS outage check, hard water, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Chandler, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my dryer in Chandler?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Southwest Gas advises leaving the area immediately without operating electrical switches, flames, or phones near the smell, and from a safe location calling 911 and Southwest Gas at 877-860-6020."}},
+            {"@type": "Question", "name": "Why is my electric dryer tumbling without heating?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric dryers use a double-pole 240-volt breaker. If one side trips, the motor can still turn the drum while the heating element gets no power. Flip the double-pole breaker fully off and back on once, and check SRP (602-236-8888) or APS (602-371-3680 / 855-688-2437) for outages before booking a repair."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Chandler?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The City of Chandler Residential Water Conservation Rebates page, checked on December 25, 2026, covers grass-to-xeriscape conversion and smart irrigation controllers and does not list a residential clothes-washer rebate."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Chandler?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 25, 2026, Valley Wide Appliance Repair listed a $95 service call free with repair, Arizona Freeze a $100 service call waived with repair, AZ Major Appliance Repair a $100 service call applied toward repair, Appliance Care & Repair a $125 dispatch fee applied toward repair, Valley Services a $129 diagnostic fee waived with repair, and Tiger Appliance Repair a service charge starting at $139.95 applied toward repair. Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/chandler/", "Chandler"), (CHANDLER_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Chandler, AZ: Local Shops & Fees",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 
@@ -7413,7 +7723,7 @@ def page_chandler_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. If the manufacturer’s authorized technician cannot come for days, ask the manufacturer what it allows in the meantime before paying an independent shop.</li>
         <li><strong>Searching “refrigerator repair Chandler AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a> (washers, dryers, ovens, and more), <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scottsdale_fridge)}">refrigerator repair in Scottsdale</a>, <a href="{e(href(page, GILBERT_FRIDGE_PATH))}">refrigerator repair in Gilbert</a>, <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, CHANDLER_LAUNDRY_PATH))}">washer and dryer repair in Chandler</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(scottsdale_fridge)}">refrigerator repair in Scottsdale</a>, <a href="{e(href(page, GILBERT_FRIDGE_PATH))}">refrigerator repair in Gilbert</a>, <a href="{e(gilbert)}">Gilbert</a>, <a href="{e(tempe)}">Tempe</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Chandler-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -10670,6 +10980,7 @@ def main() -> None:
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
     page_mesa_laundry(); remember("phoenix/mesa/washer-dryer-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
+    page_chandler_laundry(); remember("phoenix/chandler/washer-dryer-repair/index.html")
     page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_gilbert_fridge(); remember("phoenix/gilbert/refrigerator-repair/index.html")
     page_glendale_fridge(); remember("phoenix/glendale/refrigerator-repair/index.html")
