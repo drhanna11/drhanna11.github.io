@@ -870,6 +870,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
@@ -1617,6 +1618,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/riverside-county/murrieta/washer-dryer-repair/"))}">Washer &amp; dryer repair in Murrieta</a></li>
             <li><a href="{e(href(page, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
             <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
+            <li><a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
           </ul>
         </div>
       </div>
@@ -1912,6 +1914,9 @@ for _key in ("menifee", "murrieta", "washer", "dryer"):
 for _key in ("murrieta", "temecula", "menifee", "oven-range"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/murrieta/oven-range-repair/", "Oven and range repair in Murrieta: gas-leak safety, SCE outage and 240V breaker checks, local shops"))
+for _key in ("temecula", "murrieta", "oven-range"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/temecula/oven-range-repair/", "Oven and range repair in Temecula: gas-leak safety, SCE outage and 240V breaker checks, local shops with published fees"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -6442,7 +6447,7 @@ def page_murrieta_oven_range() -> None:
         <li><strong>Get a written estimate and check BHGS registration.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
         <li><strong>Comparing quotes against a new range?</strong> See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide, and check our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</li>
       </ul>
-      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, the <a href="{e(tem)}">Temecula directory page</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, the <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">oven and range repair in Temecula</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
       <p class="note">Run a Murrieta-area shop that repairs ovens and ranges and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6495,6 +6500,228 @@ def page_murrieta_oven_range() -> None:
     crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/murrieta/", "Murrieta"), (MURRIETA_OVEN_PATH, "Oven and range repair")]
     write_page(page, layout(page, "Oven & Range Repair in Murrieta, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
+
+TEMECULA_OVEN_PATH = "/riverside-county/temecula/oven-range-repair/"
+
+
+def page_temecula_oven_range() -> None:
+    """Riverside County city + appliance page: oven and range repair in Temecula (shops re-checked on `accessed`)."""
+    page = "riverside-county/temecula/oven-range-repair/index.html"
+    accessed = "2026-12-26"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cdc_co": "https://www.cdc.gov/natural-disasters/psa-toolkit/dont-heat-your-home-with-a-gas-oven.html",
+        "nfpa": "https://www.nfpa.org/en/education-and-research/home-fire-safety/cooking",
+        "tem_util": "https://temeculaca.gov/754/Utilities",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "ge_power": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17866",
+        "ge_noheat": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16242",
+        "ge_selfclean": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=19655",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    src_accessed = {"socalgas": "2026-12-22", "cdc_co": "2026-12-22", "nfpa": "2026-12-22", "sce_out": "2026-12-20", "ge_power": "2026-12-22", "ge_noheat": "2026-12-22", "ge_selfclean": "2026-12-22", "bhgs": "2026-12-03"}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    # Only shops re-checked on `accessed` on their own sites. Each value: what the site says about
+    # ovens/ranges and Murrieta, the visit fee it publishes, hours, and the source URL we opened.
+    checked = {
+        "assured-appliance-repair": (
+            "Family-owned Temecula Valley service run by Temecula natives who say they have serviced the valley for over 15 years; lists ovens among the household appliances it services and offers same-day service when it can.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "adessa-appliance-repair": (
+            "Family-owned service based in French Valley covering Temecula, Murrieta, Menifee, and nearby cities within a 50-mile radius; lists Oven & Range Repair with same-day appointments in most cities.",
+            "$99 inspection fee applied toward your repair; quotes a flat rate before work starts. 3-month warranty on every repair.",
+            "Mon–Fri 8 a.m.–5:30 p.m.; Sat 9 a.m.–4 p.m.; Sun emergency only",
+            "https://adessaappliance.com/",
+        ),
+        "socal-appliance-co": (
+            "Based in Temecula and lists Temecula first in its service area; services oven ranges and stoves among residential and commercial appliances.",
+            "No fee published on the homepage we opened.",
+            "Advertises 24/7 availability, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "inland-valley-appliance-service": (
+            "Murrieta local family business (License #A43064, owner Rob Trousas) that names Temecula among the cities it serves. Lists Oven & Range Repair for electrical faults, gas connection problems, and worn components, with a complete written estimate covering parts and labor.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Murrieta office of a family-owned business; its Murrieta page lists ovens among the appliances it repairs and names Temecula in its service area.",
+            NP_FEE,
+            "Not published on the page we opened",
+            "https://donsappliancessocal.com/murrieta/",
+        ),
+        "nash-appliance-group": (
+            "Lists oven and stove repair among its services and names Temecula first among the cities it serves (with Murrieta, Menifee, Perris, Corona, Wildomar, and Lake Elsinore). No street address on the homepage.",
+            "$79 diagnostic fee, waived with repair.",
+            "Not published on the homepage we opened",
+            "https://nashappliance.com/",
+        ),
+        "mmo-appliance-repair": (
+            "Owner-operated mobile service based in Riverside since 2013; its service area runs south to Temecula. Lists Oven, Stove & Range repair for bake or broil elements out, burners not lighting, and temperature problems.",
+            "Service-call rates vary slightly by distance — call or text your ZIP to confirm; amount not published.",
+            "Not published on the homepage we opened",
+            "https://mmoappliancerepair.com/",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance and HVAC company based in Corona; its city list includes Temecula, and its Appliance Repair page lists ovens, ranges, cooktops, and range hoods.",
+            "No appliance-repair fee published on the page we opened.",
+            "Not published on the page we opened",
+            "https://jimappliances.com/appliance-repair/",
+        ),
+        "appliance-showroom-hemet": (
+            "Hemet-based sales, parts, and repair shop whose service page lists ovens and ranges among the appliances its technicians service.",
+            "$129.00 service-call rate for Temecula, Murrieta, Wildomar, and Lake Elsinore.",
+            "Not confirmed for service scheduling — call the shop",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and "oven-range" in set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Temecula"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    tem = href(page, "/riverside-county/temecula/")
+    tem_fridge = href(page, TEMECULA_FRIDGE_PATH)
+    tem_laundry = href(page, TEMECULA_LAUNDRY_PATH)
+    mur_oven = href(page, MURRIETA_OVEN_PATH)
+    rc_oven = href(page, "/riverside-county/oven-range-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Temecula · Southwest Riverside County, California</p>
+      <h1>Oven and range repair in Temecula, CA</h1>
+      <p class="lede">An oven that stops heating right before a big meal or holiday dinner is stressful — and a gas smell or electrical fault needs the right first step. This page covers gas-leak and cooking safety first, how to check for a Southern California Edison outage or a half-tripped 240-volt breaker, simple control and self-clean checks before you book, and the {len(shops)} shops in our directory whose own sites list oven and range repair and name Temecula — {len(based)} of them with a Temecula address — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 26, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas near a gas range or oven?</strong> SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, do not switch appliances or lights on or off, and do not try to fix the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Never use a gas oven to heat your home.</strong> The CDC warns that using a gas oven to heat your home puts you and your family at risk for carbon monoxide poisoning. {a("cdc_co", "Source: CDC, Don’t Heat Your Home with a Gas Oven")}.</li>
+        <li><strong>Cooking fire precautions, especially during holiday cooking.</strong> The NFPA reports that ranges or cooktops account for over half (51%) of home cooking fire incidents, with Thanksgiving, Christmas Day, and Christmas Eve as peak days. Stay in the kitchen while frying, grilling, boiling, or broiling; check baking or roasting food regularly with a timer; and keep oven mitts, towels, packaging, and wooden utensils away from the stovetop. {a("nfpa", "Source: NFPA, Safety with Cooking Equipment")}.</li>
+      </ul>
+
+      <h2>2. Is it the range or the power?</h2>
+      <p>The City of Temecula’s Utilities page lists Southern California Edison (800-684-8123) for electric service and Southern California Gas Company (800-427-2200) for gas. {a("tem_util", "Source: City of Temecula, Utilities")}. Before paying for a service call on an electric range or wall oven:</p>
+      <ul>
+        <li><strong>Check for partial 240-volt power.</strong> GE Appliances notes that electric ranges require 240/208 volts and that with partial voltage, the clock may still work while the burners or oven will not heat properly. Test a surface burner on high to see if it glows red, and check the range’s double-pole circuit breaker by flipping it fully OFF and back ON. {a("ge_power", "Source: GE Appliances, Electric Range — Check Power Supply")}.</li>
+        <li><strong>Rule out a local outage:</strong> if other rooms or neighbors lost power too, check your address on {a("sce_out", "SCE’s outage status page")}, or call SCE at 1-800-611-1911.</li>
+      </ul>
+
+      <h2>3. Quick checks before you book a technician</h2>
+      <ul>
+        <li><strong>Burners heat, but the oven stays cold?</strong> GE Appliances recommends verifying that the oven controls are set properly for Bake or Broil, checking that any mechanical self-clean door latch is fully unlocked, and making sure temperature and function knobs are seated in the right position. {a("ge_noheat", "Source: GE Appliances, Oven Doesn’t Heat But Burners Do Heat")}.</li>
+        <li><strong>Running a self-clean cycle before guests arrive?</strong> GE Appliances says to remove all pans, probes, aluminum foil, silicone mats, and oven racks (unless labeled “Self-Clean” or “Never-Scrub”) before starting self-clean, and notes that on double ovens you cannot self-clean both cavities at once or bake in one while self-cleaning the other. {a("ge_selfclean", "Source: GE Appliances, Tips for Self Clean")}.</li>
+        <li><strong>Common failed parts on older ovens:</strong> on gas ovens, a weak bake igniter that glows without opening the gas valve is a frequent cause of no heat; on electric ovens, a burned-out bake element is common. See our guides to <a href="{e(href(page, DIY_BAKEIGNITER_PATH))}">replacing a gas oven bake igniter</a> and <a href="{e(href(page, DIY_BAKEELEMENT_PATH))}">troubleshooting an electric oven that won’t heat</a>. Leave gas-line, gas-valve, and high-voltage wiring repairs to a qualified technician.</li>
+      </ul>
+
+      <h2>4. Shops that list oven and range repair and name Temecula ({len(shops)})</h2>
+      <p>Every shop below is in our directory, names Temecula on its own website, and lists oven, range, or stove repair. We re-checked each site on December 26, 2026; fees and hours are copied from those pages and can change (especially around holidays), so confirm when you call. Temecula-based shops are listed first (Adessa is in French Valley, just outside city limits), followed by Murrieta and other regional shops. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      <p class="note">Left off this list: Action Appliance (Temecula), whose directory listing covers refrigerators, washers, and dryers but not ovens or ranges; and Tim’s Fridge Repair (Menifee), which lists refrigerators and freezers only.</p>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>5. Before you book</h2>
+      <ul>
+        <li><strong>Confirm the visit fee for Temecula.</strong> Three shops publish a dollar figure: NaSh Appliance Group lists a $79 diagnostic fee (waived with repair), Adessa Appliance Repair lists a $99 inspection fee (applied toward your repair), and Appliance Showroom lists a $129.00 service-call rate for Temecula. MMO says its service-call rate varies by distance and asks you to call or text your ZIP code. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Share fuel type and model number up front.</strong> Tell the shop whether the unit is gas, electric, or dual-fuel, whether it is a freestanding range or built-in wall oven, and read the model tag (often on the oven frame behind the door or storage drawer). Appliance Showroom asks for the appliance type, brand, model number, and approximate age when you book.</li>
+        <li><strong>Ask about holiday or weekend scheduling.</strong> Adessa lists Sunday emergency-only service and same-day appointments in most cities, SoCal Appliance Co advertises 24/7 availability including weekends and holidays, and Assured says it offers same-day service when it can. Always confirm actual availability by phone.</li>
+        <li><strong>Get a written estimate and check BHGS registration.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+        <li><strong>Comparing quotes against a new range?</strong> See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide, and check our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</li>
+      </ul>
+      <p>More options: the full <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(mur_oven)}">oven and range repair in Murrieta</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p class="note">Run a Temecula-area shop that repairs ovens and ranges and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("socalgas", "SoCalGas — Natural Gas Leaks")} (accessed {acc("socalgas")})</li>
+          <li>{a("cdc_co", "CDC — Don’t Heat Your Home with a Gas Oven")} (accessed {acc("cdc_co")})</li>
+          <li>{a("nfpa", "NFPA — Safety with Cooking Equipment")} (accessed {acc("nfpa")})</li>
+          <li>{a("tem_util", "City of Temecula — Utilities")} (accessed {acc("tem_util")})</li>
+          <li>{a("sce_out", "SCE — Check Outage Status")} (accessed {acc("sce_out")})</li>
+          <li>{a("ge_power", "GE Appliances — Electric Range: Check Power Supply")} (accessed {acc("ge_power")})</li>
+          <li>{a("ge_noheat", "GE Appliances — Electric Range: Oven Doesn’t Heat But Burners Do Heat")} (accessed {acc("ge_noheat")})</li>
+          <li>{a("ge_selfclean", "GE Appliances — Range &amp; Wall Oven: Tips for Self Clean")} (accessed {acc("ge_selfclean")})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {acc("bhgs")})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — oven and range services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Oven or range not heating in Temecula, CA? Gas-leak safety, SCE outage and 240V breaker checks, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Oven and range repair shops that serve Temecula, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my gas oven or range?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to immediately evacuate the area and call it from a safe location at 1-800-427-2200, and to call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, switch lights or appliances on or off, or try to fix the leak yourself."}},
+            {"@type": "Question", "name": "Why does my electric range clock work when the oven will not heat?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric ranges need 240/208 volts. GE Appliances notes that with partial voltage, the clock can still work while burners or heating elements do not heat properly. Check the double-pole circuit breaker by flipping it fully off and back on, and check SCE outage status if other power is out."}},
+            {"@type": "Question", "name": "What does an oven or range service call cost in Temecula?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 26, 2026, NaSh Appliance Group listed a $79 diagnostic fee (waived with repair), Adessa Appliance Repair listed a $99 inspection fee (applied toward the repair), and Appliance Showroom listed a $129.00 service-call rate for Temecula. Other shops do not publish a fee amount; confirm when you call."}},
+            {"@type": "Question", "name": "How can I verify a Temecula oven repair shop before booking?",
+             "acceptedAnswer": {"@type": "Answer", "text": "California appliance repair dealers must register with the Bureau of Household Goods and Services (BHGS) and give a written estimate before repairs. Ask for the shop’s BHGS registration number and check it on the California DCA license search."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/temecula/", "Temecula"), (TEMECULA_OVEN_PATH, "Oven and range repair")]
+    write_page(page, layout(page, "Oven & Range Repair in Temecula, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
+
 
 
 SCOTTSDALE_LAUNDRY_PATH = "/phoenix/scottsdale/washer-dryer-repair/"
@@ -10975,6 +11202,7 @@ def main() -> None:
     page_murrieta_laundry(); remember("riverside-county/murrieta/washer-dryer-repair/index.html")
     page_menifee_laundry(); remember("riverside-county/menifee/washer-dryer-repair/index.html")
     page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
+    page_temecula_oven_range(); remember("riverside-county/temecula/oven-range-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
