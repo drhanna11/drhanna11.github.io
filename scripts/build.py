@@ -879,6 +879,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/chandler/washer-dryer-repair/"))}">Washer &amp; dryer repair in Chandler, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/gilbert/washer-dryer-repair/"))}">Washer &amp; dryer repair in Gilbert, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
@@ -1599,6 +1600,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/phoenix/chandler/washer-dryer-repair/"))}">Washer &amp; dryer repair in Chandler, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/gilbert/washer-dryer-repair/"))}">Washer &amp; dryer repair in Gilbert, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
           </ul>
@@ -1938,6 +1940,9 @@ for _key in ("chandler", "refrigerator", "ice-maker"):
 for _key in ("tempe", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/tempe/refrigerator-repair/", "Refrigerator repair in Tempe, AZ: SRP/APS outage check, renter tips, hard-water ice tips, local shops"))
+for _key in ("gilbert", "chandler", "washer", "dryer"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/gilbert/washer-dryer-repair/", "Washer and dryer repair in Gilbert, AZ: gas and dryer-vent safety, SRP/APS outage check, hard water, local shops"))
 for _key in ("gilbert", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/gilbert/refrigerator-repair/", "Refrigerator repair in Gilbert, AZ: SRP/APS outage check, hard-water ice tips, garage-fridge and sealed-system questions, local shops"))
@@ -7646,7 +7651,7 @@ def page_chandler_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Chandler AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a>, <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a>, <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, <a href="{e(href(page, GILBERT_LAUNDRY_PATH))}">washer and dryer repair in Gilbert</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run an independent shop that repairs washers or dryers in Chandler and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
       <details class="sources">
         <summary>Sources used on this page</summary>
@@ -7693,6 +7698,332 @@ def page_chandler_laundry() -> None:
     write_page(page, layout(page, "Washer & Dryer Repair in Chandler, AZ: Local Shops & Fees",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
+
+
+GILBERT_LAUNDRY_PATH = "/phoenix/gilbert/washer-dryer-repair/"
+
+
+def page_gilbert_laundry() -> None:
+    """Phoenix city + appliance page: washer and dryer repair in Gilbert, AZ (shops re-checked on `accessed`)."""
+    page = "phoenix/gilbert/washer-dryer-repair/index.html"
+    accessed = "2026-12-27"
+    src = {
+        "swgas": "https://www.swgas.com/en/safety",
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://apps.usfa.fema.gov/publications/display?id=1178&page=1",
+        "wp_hose": "https://www.manualslib.com/manual/4252351/Whirlpool-Cabrio-Wtw8040dw.html?page=13",
+        "gb_util": "https://www.gilbertaz.gov/residents/utilities",
+        "gb_outage": "https://www.gilbertaz.gov/departments/emergency-management/hazards-emergency-situations/power-outage",
+        "srp_out": "https://www.srpnet.com/customer-service/safety/outages-storm",
+        "gb_ccr": "https://www.gilbertaz.gov/home/showpublisheddocument/54483",
+        "gb_reports": "https://www.gilbertaz.gov/departments/public-works/water/reports",
+        "gb_reb": "https://www.gilbertaz.gov/waterrebates",
+        "acr_store": "https://www.appliancecareandrepair.com/appliance-repair/location/phoenix-storefront",
+    }
+    # General safety references carried over from the Chandler laundry page; Gilbert sources
+    # and every shop below were opened on `accessed`.
+    src_accessed = {"cpsc": "2026-12-16", "usfa": "2026-12-14", "wp_hose": "2026-12-14", "srp_out": "2026-12-25"}
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+    dnl = {d.get("slug") for d in do_not_list}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def acc(key: str) -> str:
+        return src_accessed.get(key, accessed)
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HRS = "Not published on the pages we opened"
+    # Shops in our directory whose listings include washer & dryer repair and whose sites name Gilbert.
+    # Each value: what the site says about washers/dryers and Gilbert, published visit fee, hours, source URL.
+    checked = {
+        "az-major-appliance": (
+            "Family-owned company that says it is based in Gilbert; calls itself washer, dryer, refrigerator, and range repair specialists and names Gilbert among its service areas.",
+            "$100 service call, applied toward the cost of necessary repairs and parts.",
+            "Primarily Mon–Fri 9 a.m.–4 p.m., by appointment",
+            "https://azmajor.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert company at 835 W. Warner Rd. (also HVAC); its appliances page lists washers and dryers, and Gilbert is on its South-East Valley list.",
+            "$85 service charge (pricing page); 30-day labor warranty on service calls. Also lists a $79 preventative dryer-maintenance special.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability; Sun closed",
+            "https://www.aqualityrefrigeration.com/appliances",
+        ),
+        "rhino-appliance-repair": (
+            "Gilbert shop (“everyday in Gilbert, Arizona”); lists washers and dryers and says it usually offers same-day service and gives a diagnosis and parts estimate. Warranty: 90 days labor, 1 year parts.",
+            NP_FEE,
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–1 p.m.; Sun closed",
+            "https://rhinoappliancerepair.com/",
+        ),
+        "jims-place-specialty-appliances": (
+            "Gilbert shop at 2376 E Willis Rd; its appliance repair page lists washing machines and dryers, with a clear estimate before any work begins and a 90-day parts and labor warranty. Also offers dryer vent cleaning.",
+            "No fee amount published; says you get a clear estimate before any work begins, with no hidden fees.",
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://jimsplaceappliance.com/appliance-repair/",
+        ),
+        "tiger-appliance-repair": (
+            "Family owned and operated; its Gilbert office is at 1330 W Boxwood Ave, and its menu lists washer repair and dryer repair. ROC #299148 (shop’s claim).",
+            "Service charge starting at $139.95 depending on the brand and type of appliance; non-refundable and applied toward the repair if you go ahead. Written estimate for parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.; weekends and holidays closed",
+            "https://tigermechanical.net/repair-pricing/",
+        ),
+        "hometech-appliance-repair": (
+            "Owner-operated Chandler shop (Joe, the owner, does every repair himself); its Gilbert page lists washer repair and dryer repair and says it covers all of Gilbert, including Val Vista Lakes, Power Ranch, Agritopia, Seville, and Morrison Ranch.",
+            NP_FEE,
+            "Mon–Sat 8 a.m.–8 p.m.; Sun emergencies only",
+            "https://hometechappliancerepair.com/service-areas/gilbert/",
+        ),
+        "jazz-appliance-repair": (
+            "Family-run Chandler East Valley shop; lists washing machine and dryer repair, and its About Us page names Gilbert among the cities it serves. 90-day labor and 1-year parts warranty.",
+            "Service charge applies for travel and diagnosis, waived with completed repair (amount not published); offers free advice over the phone.",
+            "Mon–Thu 8 a.m.–6 p.m.; Fri 8 a.m.–5 p.m.; Sat–Sun 10 a.m.–3 p.m. (About Us page)",
+            "https://jazzappliancerepair.com/home-appliance-repair/about-us/",
+        ),
+        "valley-services": (
+            "Mesa-based, family owned since 1976; has a dedicated Gilbert appliance repair page listing washer and dryer repair, and says most Gilbert calls get a same-day or next-day visit.",
+            "No fee published on its Gilbert page (its Chandler page lists a $129 diagnostic, waived with repair).",
+            NP_HRS,
+            "https://www.azvalleyservices.com/appliance-repair-gilbert-az/",
+        ),
+        "arizona-freeze": (
+            "Owner-technician shop (you talk to the technician who does the repair); lists washer repair, dryer repair, and dryer vent cleaning, including top-load, front-load, and commercial washers. Names Gilbert among the cities it serves.",
+            "$100 service call, waived if you proceed with repairs.",
+            NP_HRS,
+            "https://azfreeze.com/",
+        ),
+        "valley-wide-appliance-repair": (
+            "Valley company for over 30 years; lists washer repair, dryer repair, front-loading washers, and stackable washers and dryers, and names Gilbert in its service area.",
+            "$95 service call; free if you choose the company to do the repair. Written quote in person before work starts.",
+            "Mon–Fri 8 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.valleywideappliancerepair.com/",
+        ),
+        "appliance-care-and-repair": (
+            "Family-owned company with Phoenix and Mesa offices; its Gilbert page lists washer repair and dryer repair and invites Gilbert customers to call about washer or dryer repair.",
+            "$125 dispatch (service) fee, waived if you move forward with the repair (Phoenix storefront page).",
+            "Mon–Fri 7 a.m.–7 p.m.; Sat 8 a.m.–2 p.m.",
+            "https://www.appliancecareandrepair.com/gilbert-appliance-repair",
+        ),
+        "kaelric-appliance-solutions": (
+            "Phoenix-area company that lists washers and dryers and lists Gilbert ZIP codes 85233, 85234, 85295, 85296, 85297, and 85298. Note: its list of work it does not take on includes washer transmissions or bearings, so ask whether your problem is one it handles.",
+            "Service call fee waived with repair (amount given before your visit is confirmed); if you decline the repair, only the service call fee applies.",
+            "Mon–Fri 8 a.m.–6 p.m. Arizona time",
+            "https://www.kappliancesolutions.com/service-areas",
+        ),
+        "e-and-j-appliance": (
+            "Tempe-based, family-owned East Valley company serving the area since 1982; lists washer and dryer repair and names Gilbert among its service areas.",
+            "Says its service call and diagnosis fee is waived with repair (amount not published).",
+            "Mon–Thu 7:30 a.m.–5 p.m.; Fri 7:30 a.m.–4 p.m.; Sat–Sun closed",
+            "https://www.ejappliance.com/",
+        ),
+        "beyer-appliance-service": (
+            "Tempe-based since 1992; lists washers and dryers and names Gilbert among the cities it services. Also sells appliance parts.",
+            NP_FEE,
+            "Mon, Tue, Thu, Fri 8 a.m.–5 p.m.; Wed 9 a.m.–5 p.m.",
+            "https://beyerapplianceservice.com/",
+        ),
+        "true-home-maintenance": (
+            "Mesa-based HVAC and appliance company; lists washers and dryers, names Gilbert, and says it offers same-day and 24/7 emergency appliance repair at no additional cost.",
+            NP_FEE,
+            "Not published on the pages we opened (says 24/7 emergency service)",
+            "https://truehomeac.com/appliances/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale-based company; its Gilbert page says it repairs washers, dryers, and more in Gilbert, with same-day visits when available, a quote before any work, and a 90-day labor warranty.",
+            NP_FEE,
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/areas/gilbert-appliance-repair-service/",
+        ),
+        "frost-appliance": (
+            "Family-owned and in the Phoenix area since 1981; lists washers, dryers, and dryer vents among its services, and names Gilbert among the areas it serves.",
+            NP_FEE,
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "a-and-d-appliance-repair": (
+            "Says it is family-owned and operated in Mesa for 30+ years; lists washers and dryers and names Gilbert in its East Valley service area.",
+            NP_FEE,
+            NP_HRS,
+            "https://ad-appliance.com/",
+        ),
+        "all-city-appliance-repair": (
+            "Says it repairs most models and brands of appliances in the Scottsdale, Tempe, Chandler, Gilbert, Mesa, and Phoenix area and that most service calls receive same-day service. Our directory listing records washer and dryer repair for this shop.",
+            "Says its service call is always free with the repair (amount not published).",
+            NP_HRS,
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "lux-appliance-care": (
+            "Phoenix-based company; lists washer repair and dryer repair and names Gilbert among its service areas.",
+            "Charges a service call fee (amount not published) that is applied to the repair cost if you proceed.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat–Sun 9 a.m.–6 p.m.",
+            "https://luxappliancecare.com/",
+        ),
+        "appliance-works": (
+            "Family-owned company whose main shop is in Central Phoenix; its Gilbert page lists washer and dryer repair and says it has technicians who live and work in Gilbert and the surrounding area.",
+            NP_FEE,
+            NP_HRS,
+            "https://applianceworksaz.com/gilbert-appliance-repair/",
+        ),
+        "robbys-appliance-repair": (
+            "Phoenix shop serving the metro for 10 years; lists washer repair and dryer repair (electric and gas), and its Areas We Serve list includes Gilbert. Veterans 10% off, seniors 5% off.",
+            "$75 service fee, waived if you get repairs done.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat–Sun 9 a.m.–2 p.m.",
+            "https://www.robbysappliancerepair.com/",
+        ),
+        "united-appliances-and-air": (
+            "Phoenix appliance repair and HVAC/refrigeration contractor (ROC #348336); lists washing machines and dryers and names Gilbert among its service areas.",
+            NP_FEE,
+            "Listed as 24/7, every day",
+            "https://unitedapplianceandair.com/",
+        ),
+        "menmax-appliance-repair": (
+            "Peoria-based; lists washer repair and electric and gas dryer repair, and its site footer lists “Gilbert & Mesa” among its service areas.",
+            "No per-visit fee published on the page we opened; offers optional monthly membership plans.",
+            "Office: Mon–Fri 7 a.m.–7 p.m.; Sat–Sun 8 a.m.–6 p.m. Appointments: every day 8 a.m.–6 p.m.",
+            "https://menmaxrepair.com/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix") if l["slug"] not in dnl}
+    shops = [by_slug[s] for s in checked if s in by_slug and {"washer", "dryer"}.issubset(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Gilbert"]
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">Based in {e(base(l))}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    gilbert = href(page, "/phoenix/gilbert/")
+    gilbert_fridge = href(page, GILBERT_FRIDGE_PATH)
+    chandler_laundry = href(page, CHANDLER_LAUNDRY_PATH)
+    mesa_laundry = href(page, MESA_LAUNDRY_PATH)
+    phx_washer = href(page, "/phoenix/washer-repair/")
+    phx_dryer = href(page, "/phoenix/dryer-repair/")
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Gilbert · East Valley · Phoenix metro, Arizona</p>
+      <h1>Washer and dryer repair in Gilbert, AZ</h1>
+      <p class="lede">A washer that won’t drain or a dryer that takes two cycles is worth fixing soon — and a clogged dryer vent is a fire risk, not just an annoyance. This page covers the safety steps first, how to tell whether it is the machine or the power supply (Gilbert has both SRP and APS customers), the dryer-vent and washer-hose checks federal safety agencies and Whirlpool recommend, Gilbert’s hard water and rebates, and the {len(shops)} shops in our directory whose listings include washer and dryer repair and that name Gilbert on their sites — {len(based)} of them based in Gilbert — with the fees and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 27, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell rotten eggs near a gas dryer?</strong> The Town of Gilbert lists Southwest Gas as the residential gas provider. Southwest Gas advises leaving the area immediately, not turning electrical switches on or off or using flames or phones near the smell, and from a safe location calling 911 and Southwest Gas at 877-860-6020. {a("gb_util", "Source: Town of Gilbert, Utilities")}; {a("swgas", "Southwest Gas, Safety")}.</li>
+        <li><strong>Burning smell, smoke, or a dryer that is hot to the touch?</strong> Stop the cycle and unplug the dryer (or switch off its breaker). Do not leave just-dried clothes piled up if they were soiled with oils or solvents — the CPSC warns they can ignite after drying. {a("cpsc", "Source: CPSC, Overheated Clothes Dryers Can Cause Fires")}.</li>
+        <li><strong>Water on the floor?</strong> Turn off the two faucets behind the washer and unplug it before you mop or move it.</li>
+      </ul>
+
+      <h2>2. Is it the machine or the power?</h2>
+      <p>The Town of Gilbert runs water, sewer, and trash service, not electricity. Its power-outage page says two utility companies operate within the town, SRP and APS, and tells residents to contact their own utility during an outage; its utilities page lists both under residential electric service. {a("gb_outage", "Source: Town of Gilbert, Power Outage")}; {a("gb_util", "Town of Gilbert, Utilities")}. Your electric bill tells you which one serves your address. Before you pay for a service call on a dead washer or electric dryer:</p>
+      <ul>
+        <li><strong>Check the breaker first.</strong> Electric dryers run on a double-pole 240-volt breaker; if half of that breaker trips, the drum can still tumble without any heat. Flip it fully off and back on once.</li>
+        <li><strong>SRP:</strong> the town lists SRP Residential Customer Service at (602) 236-8888; SRP’s outage map shows affected areas and estimated restoration times. {a("srp_out", "Source: SRP, power outages and storm safety")}.</li>
+        <li><strong>APS:</strong> the town lists the APS Customer Care Center at 855-688-2437 (855-OUTAGES) for outages. If you see a downed power line, stay away and call 911.</li>
+      </ul>
+
+      <h2>3. Dryer taking forever? Check the vent before you pay for a part</h2>
+      <p>The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers, and that clothes still damp after a normal cycle, or drying that takes longer than normal, may be a sign the lint screen or exhaust duct is blocked. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}. The U.S. Fire Administration says you are at higher risk of a dryer fire if you don’t clean your lint filter and dryer vents. {a("usfa", "Source: USFA, Clothes Dryer Fire Safety")}. The CPSC’s checklist:</p>
+      <ol>
+        <li>Clean the lint screen before or after every load.</li>
+        <li>With the dryer running, go outside and check that exhaust air is coming out of the wall or roof vent. If it is not, the vent or duct may be blocked.</li>
+        <li>Clean behind the dryer, where lint builds up, and keep the area clear of clutter.</li>
+        <li>Replace plastic or foil accordion-style duct with rigid or corrugated semi-rigid metal duct, which most manufacturers specify.</li>
+        <li>Have a qualified service person clean the inside of the dryer cabinet from time to time.</li>
+      </ol>
+      <p>If the vent is clear and the dryer still runs cold, common causes are a thermal fuse, heating element, or (on gas models) an igniter. Our step-by-step guides cover <a href="{e(href(page, DIY_DRYER_PATH))}">a dryer that runs but won’t heat</a> and <a href="{e(href(page, DIY_DRYERDRUM_PATH))}">a dryer drum that won’t turn</a>. Gas valve and gas line work is a job for a technician.</p>
+
+      <h2>4. Washer leaking, filling slowly, or not draining? Start with the hoses and the water</h2>
+      <ul>
+        <li><strong>Inlet hoses have a shelf life.</strong> Whirlpool’s use-and-care guide says to replace washer inlet hoses after 5 years of use to reduce the risk of hose failure, and to inspect them periodically for bulges, kinks, cuts, wear, or leaks. {a("wp_hose", "Source: Whirlpool Cabrio Use and Care Guide")}.</li>
+        <li><strong>Gilbert’s water is hard.</strong> The Town of Gilbert’s 2025 Annual Drinking Water Quality Report lists total hardness averaging 184 mg/L, or 10.79 grains per gallon, with a range of 113–300 mg/L (6.61–17.54 grains per gallon). {a("gb_ccr", "Source: Town of Gilbert 2025 Water Quality Report (PDF)")}; older reports are on the town’s <a href="{e(src["gb_reports"])}" rel="noopener noreferrer">water quality reports page</a>. If another provider bills you for water, check its own report. Mineral buildup can slowly clog the small mesh screens where the hot and cold hoses screw into the back of the washer — worth checking (with the faucets shut off) if a washer fills slowly. Use HE detergent in HE machines, since excess suds can look like a drain failure.</li>
+        <li><strong>Won’t drain?</strong> Check for a kinked drain hose or a clogged coin trap (on front-loaders with an access door) before calling. Our step-by-step <a href="{e(href(page, DIY_WASHER_PATH))}">washer not draining guide</a> walks through those checks safely.</li>
+      </ul>
+
+      <h2>5. Thinking about replacing? Check rebates first</h2>
+      <p>If a repair quote on an older machine is close to the price of a new one, our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide walks through the decision. The Town of Gilbert’s Water Conservation Rebates page lists programs aimed at outdoor water use — residential grass removal (up to $2,000) and smart irrigation controllers (up to $250 per household) — and does not list a residential clothes-washer rebate. {a("gb_reb", "Source: Town of Gilbert, Water Conservation Rebates")} (checked December 27, 2026). Check your electric or gas provider’s site if you want to see current appliance incentives.</p>
+
+      <h2>6. Shops that list washer and dryer repair and serve Gilbert ({len(shops)})</h2>
+      <p>Every shop below is in our directory, serves Gilbert, and has washer and dryer repair in its directory listing. We re-checked each shop’s own website on December 27, 2026; fees and hours are copied from those pages and can change, so confirm when you call. Gilbert-based shops are listed first, followed by shops based elsewhere in the Valley. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>7. Before you book</h2>
+      <ul>
+        <li><strong>Ask what the visit costs for your Gilbert address.</strong> Seven shops above publish a number: Robby’s Appliance Repair lists a $75 service fee (waived with repair), A-Quality Refrigeration an $85 service charge, Valley Wide Appliance Repair a $95 service call (free with repair), Arizona Freeze a $100 service call (waived with repair), AZ Major Appliance Repair a $100 service call (applied toward the repair), Appliance Care &amp; Repair a $125 dispatch fee (waived with repair, per its {a("acr_store", "Phoenix storefront page")}), and Tiger Appliance Repair a service charge starting at $139.95 (applied toward the repair). Jazz, Kaelric, E&amp;J, Lux, and All City mention a fee or waiver without giving an amount. South Gilbert near Queen Creek and San Tan Valley can sit at the edge of some service areas, so confirm whether there is an extra trip charge. Compare more on our <a href="{e(href(page, PHX_FEES_PATH))}">Phoenix-area service-call fees</a> page.</li>
+        <li><strong>Gas or electric?</strong> Tell the shop which kind of dryer you have, and whether it is a stacked or laundry-center unit, when you call.</li>
+        <li><strong>Check a license claim.</strong> Some shops publish an Arizona Registrar of Contractors (ROC) number, often because they also do HVAC work. We record it as the shop’s claim; you can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our <a href="{e(href(page, "/guides/check-arizona-roc-license/"))}">Arizona ROC guide</a> walks through it.</li>
+        <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. Hillside’s Gilbert page notes that many newer Gilbert homes still have appliances under manufacturer warranty.</li>
+        <li><strong>Searching “washer repair Gilbert AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full <a href="{e(gilbert)}">Gilbert directory page</a>, <a href="{e(gilbert_fridge)}">refrigerator repair in Gilbert</a>, <a href="{e(chandler_laundry)}">washer and dryer repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
+      <p class="note">Run an independent shop that repairs washers or dryers in Gilbert and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+      <details class="sources">
+        <summary>Sources used on this page</summary>
+        <ul>
+          <li>{a("swgas", "Southwest Gas — Safety (gas-leak reporting)")} and {a("gb_util", "Town of Gilbert — Utilities (Southwest Gas residential gas; SRP and APS electric)")} (accessed {acc("swgas")})</li>
+          <li>{a("cpsc", "U.S. Consumer Product Safety Commission — Overheated Clothes Dryers Can Cause Fires, Pub. 5022 (PDF)")} (accessed {acc("cpsc")})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety")} (accessed {acc("usfa")})</li>
+          <li>{a("wp_hose", "Whirlpool — Cabrio Use and Care Guide (5-year washer inlet hose replacement)")} (accessed {acc("wp_hose")})</li>
+          <li>{a("gb_outage", "Town of Gilbert — Power Outage (SRP/APS contacts)")} and {a("srp_out", "SRP — Power outages and storm safety")} (accessed {acc("gb_outage")})</li>
+          <li>{a("gb_ccr", "Town of Gilbert — 2025 Annual Drinking Water Quality Report (PDF)")} (accessed {acc("gb_ccr")})</li>
+          <li>{a("gb_reb", "Town of Gilbert — Water Conservation Rebates")} (accessed {acc("gb_reb")})</li>
+          <li>{a("acr_store", "Appliance Care &amp; Repair — Phoenix storefront (dispatch fee)")} (accessed {acc("acr_store")})</li>
+          <li>Each shop’s own website linked in the table above (last checked {accessed}).</li>
+        </ul>
+      </details>
+    </article>"""
+    desc = fit_seo(
+        f"Washer or dryer broken in Gilbert, AZ? Gas and dryer-vent safety, SRP/APS outage check, hard water, and {len(shops)} local shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Washer and dryer repair shops that serve Gilbert, AZ",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What should I do if I smell gas near my dryer in Gilbert?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The Town of Gilbert lists Southwest Gas as the residential gas provider. Southwest Gas advises leaving the area immediately without operating electrical switches, flames, or phones near the smell, and from a safe location calling 911 and Southwest Gas at 877-860-6020."}},
+            {"@type": "Question", "name": "Why is my electric dryer tumbling without heating?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Electric dryers use a double-pole 240-volt breaker. If one side trips, the motor can still turn the drum while the heating element gets no power. Flip the double-pole breaker fully off and back on once, and check SRP (602-236-8888) or APS (855-688-2437) for outages before booking a repair."}},
+            {"@type": "Question", "name": "Are there rebates for a new clothes washer in Gilbert?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The Town of Gilbert Water Conservation Rebates page, checked on December 27, 2026, lists outdoor programs such as residential grass removal and smart irrigation controllers and does not list a residential clothes-washer rebate."}},
+            {"@type": "Question", "name": "What does a washer or dryer service call cost in Gilbert?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Only what shops publish: on December 27, 2026, Robby's Appliance Repair listed a $75 service fee waived with repair, A-Quality Refrigeration an $85 service charge, Valley Wide Appliance Repair a $95 service call free with repair, Arizona Freeze a $100 service call waived with repair, AZ Major Appliance Repair a $100 service call applied toward repair, Appliance Care & Repair a $125 dispatch fee waived with repair, and Tiger Appliance Repair a service charge starting at $139.95 applied toward repair. Other shops do not publish a fee amount; confirm when you call."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/gilbert/", "Gilbert"), (GILBERT_LAUNDRY_PATH, "Washer and dryer repair")]
+    write_page(page, layout(page, "Washer & Dryer Repair in Gilbert, AZ: Local Shops & Fees",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
 
 CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
 
@@ -8621,7 +8952,7 @@ def page_gilbert_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. If the manufacturer’s authorized technician cannot come for days, ask the manufacturer what it allows in the meantime before paying an independent shop.</li>
         <li><strong>Searching “refrigerator repair Gilbert AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(gilbert)}">Gilbert directory page</a> (washers, dryers, dishwashers, and more), <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(tempe_fridge)}">refrigerator repair in Tempe</a>, <a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">refrigerator repair in Glendale</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>.</p>
+      <p>More options: the full <a href="{e(gilbert)}">Gilbert directory page</a> (washers, dryers, dishwashers, and more), <a href="{e(href(page, GILBERT_LAUNDRY_PATH))}">washer and dryer repair in Gilbert</a>, <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(tempe_fridge)}">refrigerator repair in Tempe</a>, <a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">refrigerator repair in Glendale</a>, and <a href="{e(phx_fridge)}">refrigerator repair across the Phoenix metro</a>.</p>
       <p class="note">Run a Gilbert-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -11209,6 +11540,7 @@ def main() -> None:
     page_mesa_laundry(); remember("phoenix/mesa/washer-dryer-repair/index.html")
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
     page_chandler_laundry(); remember("phoenix/chandler/washer-dryer-repair/index.html")
+    page_gilbert_laundry(); remember("phoenix/gilbert/washer-dryer-repair/index.html")
     page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_gilbert_fridge(); remember("phoenix/gilbert/refrigerator-repair/index.html")
     page_glendale_fridge(); remember("phoenix/glendale/refrigerator-repair/index.html")
