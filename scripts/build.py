@@ -871,6 +871,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
@@ -1621,6 +1622,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
             <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
             <li><a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
+            <li><a href="{e(href(page, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
           </ul>
         </div>
       </div>
@@ -1919,6 +1921,9 @@ for _key in ("murrieta", "temecula", "menifee", "oven-range"):
 for _key in ("temecula", "murrieta", "oven-range"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/temecula/oven-range-repair/", "Oven and range repair in Temecula: gas-leak safety, SCE outage and 240V breaker checks, local shops with published fees"))
+for _key in ("lake-elsinore", "refrigerator", "ice-maker", "freezer"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/lake-elsinore/refrigerator-repair/", "Refrigerator repair in Lake Elsinore: food safety, SCE outage check, EVMWD water and filter tips, local shops"))
 for _key in ("mesa", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/mesa/refrigerator-repair/", "Refrigerator repair in Mesa, AZ: food safety, outage check, hard-water ice tips, local shops"))
@@ -4782,7 +4787,7 @@ def page_murrieta_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a> (washers, dryers, ovens, and more), <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">refrigerator repair in Menifee</a>, <a href="{e(MURRIETA_LAUNDRY_PATH)}">washer and dryer repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a> (washers, dryers, ovens, and more), <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(href(page, "/riverside-county/menifee/refrigerator-repair/"))}">refrigerator repair in Menifee</a>, <a href="{e(MURRIETA_LAUNDRY_PATH)}">washer and dryer repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, <a href="{e(href(page, LAKE_ELSINORE_FRIDGE_PATH))}">refrigerator repair in Lake Elsinore</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Murrieta-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5023,7 +5028,7 @@ def page_menifee_fridge() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “refrigerator repair Menifee”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
-      <p>More options: the full <a href="{e(men)}">Menifee directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, MENIFEE_LAUNDRY_PATH))}">washer and dryer repair in Menifee</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(hem_fridge)}">refrigerator repair in Hemet</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(men)}">Menifee directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, MENIFEE_LAUNDRY_PATH))}">washer and dryer repair in Menifee</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(hem_fridge)}">refrigerator repair in Hemet</a>, <a href="{e(href(page, LAKE_ELSINORE_FRIDGE_PATH))}">refrigerator repair in Lake Elsinore</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
       <p class="note">Run a Menifee-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6730,6 +6735,224 @@ def page_temecula_oven_range() -> None:
 
 
 SCOTTSDALE_LAUNDRY_PATH = "/phoenix/scottsdale/washer-dryer-repair/"
+
+
+LAKE_ELSINORE_FRIDGE_PATH = "/riverside-county/lake-elsinore/refrigerator-repair/"
+
+
+def page_lake_elsinore_fridge() -> None:
+    """Riverside County city + appliance page: refrigerator repair in Lake Elsinore."""
+    page = "riverside-county/lake-elsinore/refrigerator-repair/index.html"
+    accessed = "2026-12-28"
+    src = {
+        "outage": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+        "city_util": "https://www.lake-elsinore.org/480/Utility-Bill",
+        "city_water": "https://www.lake-elsinore.org/731/Elsinore-Valley-Municipal-Water-District",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "evmwd_ccr": "https://evmwd.com/files/0dd74df1c/2025-Water-Quality-Report-English.pdf",
+        "wp_filter": "https://producthelp.whirlpool.com/Refrigeration/Water_Filter_Information/Product_Assistance/Does_the_Water_Filter_Need_to_be_Replaced%3F",
+        "wp_cool": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/All_Refrigerator/Operation/Temperature_Concerns/Not_Cooling",
+        "crr": "https://crrwasteservices.com/CityOfLakeElsinore/Residential",
+        "epa608": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HOURS = "Not published on the pages we opened"
+    checked = {
+        "tims-fridge-repair": (
+            "Menifee specialist in residential and business refrigerator and freezer repair; the service areas published in its website data include Lake Elsinore. Does not service walk-in refrigerators or freezers.",
+            "$80 residential diagnostic, applied to your final balance if you go ahead. $120 diagnostic for business refrigerators. Mileage of $0.55 per mile may apply when travel is over one hour.",
+            NP_HOURS,
+            "https://chillynow.com/",
+        ),
+        "inland-valley-appliance-service": (
+            "Murrieta family business (owner Rob Trousas; publishes License #A43064) that lists refrigerator repair. Says it serves only parts of Lake Elsinore, plus Canyon Lake and Wildomar — confirm your address when you call.",
+            "No amount published; says each home appointment includes a complete written estimate of parts and labor.",
+            "Mon–Fri 8 a.m.–5 p.m.",
+            "https://inlandvalleyappliance.com/",
+        ),
+        "dons-appliances": (
+            "Its Murrieta page says technicians handle refrigerators and other appliances and names Lake Elsinore, Wildomar, and Canyon Lake among the communities it serves. Also has a Long Beach office.",
+            NP_FEE,
+            "Service: Mon–Fri 8 a.m.–7 p.m.; Sat depending on availability; Sun closed",
+            "https://donsappliancessocal.com/murrieta/",
+        ),
+        "assured-appliance-repair": (
+            "Family-owned Temecula business that lists refrigerator service and names Lake Elsinore and Canyon Lake among its communities. Strives for same-day or next-day service but cannot promise same day every time.",
+            "No fee published on the homepage we opened.",
+            "Not published on the homepage we opened",
+            "https://www.assuredappliancerepair.com/",
+        ),
+        "socal-appliance-co": (
+            "Temecula business that lists refrigerator and freezer repair and names Lake Elsinore, Canyon Lake, and Wildomar. Says it speaks Spanish and also services short-term vacation rentals.",
+            "No fee published on the homepage we opened.",
+            "Advertises 24 hours a day, 7 days a week, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "nash-appliance-group": (
+            "Lists refrigerator and freezer repairs and names Lake Elsinore and Wildomar among the areas it serves. Brands named include LG, Samsung, Whirlpool, GE, Sub-Zero, and Bosch.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance and HVAC company; its website lists Lake Elsinore, Wildomar, and Canyon Lake, and its Appliance Repair page lists refrigerators and freezers.",
+            "No appliance-repair fee published on the pages we opened.",
+            NP_HOURS,
+            "https://jimappliances.com/services/appliance-repair/",
+        ),
+        "appliance-showroom-hemet": (
+            "Hemet appliance store with an in-house service department that repairs refrigerators and freezers, both in and out of warranty.",
+            "$129.00 service call for Lake Elsinore and Wildomar; Canyon Lake is in its $109.00 tier. Basic total labor listed as initial visit + $99; labor varies by job.",
+            "Store: Mon–Fri 9 a.m.–5 p.m.; Sat 9 a.m.–3 p.m.; Sun closed",
+            "https://www.applianceshowroom.com/copy-of-sales",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug and "refrigerator" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">{e("Based in " + base(l) if base(l) != "Not published" else "Base location not published")}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    le = href(page, "/riverside-county/lake-elsinore/")
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Lake Elsinore · Southwest Riverside County, California</p>
+      <h1>Refrigerator repair in Lake Elsinore, CA</h1>
+      <p class="lede">If your refrigerator stops cooling in Lake Elsinore, protect the food first and check whether the power is out. This guide covers what to do next, how to rule out a clogged water filter, and the {len(shops)} shops in our directory whose own websites list refrigerator repair and name Lake Elsinore. Service areas and visit fees are not the same everywhere: one shop here covers only parts of Lake Elsinore, and another charges different rates in Lake Elsinore and neighboring Canyon Lake.</p>
+      <p class="note">General information, not a diagnosis. If you smell burning, see sparks, or see water near the plug or outlet, stay clear and turn off the refrigerator’s breaker if you can do so safely, then call a professional. Last checked: December 28, 2026.</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Protect the food first</h2>
+      <ul>
+        <li><strong>Keep the refrigerator door closed.</strong> FoodSafety.gov, citing the USDA, says a refrigerator keeps food safe for up to 4 hours during a power outage. Open the door as little as possible. {a("outage", "Source: FoodSafety.gov")}.</li>
+        <li><strong>Know when to throw food away.</strong> Discard refrigerated perishables such as meat, poultry, fish, eggs, and leftovers after 4 hours without power. FoodSafety.gov’s chart also says to discard many perishable foods exposed to 40 °F or above for more than 2 hours. Never taste food to decide whether it is safe.</li>
+        <li><strong>The freezer gives you more time.</strong> A full freezer holds a safe temperature for approximately 48 hours, or 24 hours if half full, with the door closed. Food may be refrozen if it still contains ice crystals or is at 40 °F or below, though its quality may suffer.</li>
+      </ul>
+
+      <h2>2. Is it the refrigerator or the power?</h2>
+      <p>The City of Lake Elsinore’s Utility Bill page lists Southern California Edison (800-655-4555) for electricity, SoCalGas (“The Gas Company”) for gas, and Elsinore Valley Municipal Water District (951-674-3146) for water and sewer. {a("city_util", "Source: City of Lake Elsinore, Utility Bill")}. If other lights or appliances are out too, look up your service address or meter number on {a("sce_out", "SCE’s outage status page")}. SCE says to call 1-800-611-1911 if you still don’t see an outage. If only the refrigerator is dark, check that the plug is fully seated and look for a tripped breaker before you book a visit.</p>
+
+      <h2>3. Quick checks before you pay for a visit</h2>
+      <p>These checks come from Whirlpool; your model’s owner’s manual takes priority. {a("wp_cool", "Source: Whirlpool, Not Cooling")}.</p>
+      <ol>
+        <li><strong>Garage refrigerators and winter:</strong> Whirlpool designs its refrigerators for indoor locations between 55 °F and 110 °F. Outside that range, temperatures inside can be off. On a cold winter morning or a hot summer afternoon, check the garage temperature and your manual’s rating for your model.</li>
+        <li><strong>Heat and airflow:</strong> keep the refrigerator away from ovens, radiators, and other heat sources, don’t block the base grille, and don’t cover the inside air vents with food.</li>
+        <li><strong>Temperature controls:</strong> after changing the setting, wait at least 24 hours before adjusting again. A newly installed refrigerator also needs 24 hours for the freezer to reach temperature; check that the freezer door seals and no packaging was left behind.</li>
+        <li><strong>Holiday leftovers and open doors:</strong> adding a lot of warm food can take several hours to settle. Frequent, long door openings also warm the refrigerator and let in moisture.</li>
+        <li><strong>Condenser coils:</strong> in dusty or greasy homes or homes with pets, coils may need cleaning every other month. Unplug the refrigerator first and follow your manual.</li>
+      </ol>
+      <p>For more detail, read our guides to <a href="{e(href(page, "/diy/refrigerator-not-cooling/"))}">troubleshooting a refrigerator that is not cooling</a> and <a href="{e(href(page, "/diy/ice-maker-not-working/"))}">fixing an ice maker that stopped working</a>.</p>
+
+      <h2>4. Slow water or thin ice: check the filter</h2>
+      <p>The City says Elsinore Valley Municipal Water District (EVMWD) provides water to the Lake Elsinore community, and it lists leak alerts through AquaHawk monitoring among the district’s services. {a("city_water", "Source: City of Lake Elsinore, EVMWD")}. In its 2025 water quality report, EVMWD’s distribution-system table shows total hardness averaging 162.4 mg/L (as CaCO₃), with a range of 76–240 mg/L. That is roughly 4.4 to 14 grains per gallon, averaging about 9.5, so the water at one address may differ from another. {a("evmwd_ccr", "Source: EVMWD 2025 Water Quality Report, Table 4 (PDF)")}. Check your water bill to confirm which district serves your home.</p>
+      <p>Whirlpool recommends replacing its refrigerator water filter every 6 months, when the indicator light comes on, or as needed. A clogged or incorrectly installed filter can cause thin or hollow ice, odd-tasting ice or water, low ice production, or slow dispensing. If your refrigerator has a dispenser, note the water flow, remove the filter according to the manual, and dispense again: a noticeable increase points to the filter. Flush the system after installing a replacement. {a("wp_filter", "Source: Whirlpool, Does the water filter need to be replaced?")}. If the problem continues, see <a href="{e(href(page, "/riverside-county/ice-maker-repair/"))}">ice maker repair across Riverside County</a>.</p>
+
+      <h2>5. Shops that list refrigerator repair and name Lake Elsinore ({len(shops)})</h2>
+      <p>Every shop below is in our directory and lists refrigerator repair on its own website, which also names Lake Elsinore. We re-checked each site on December 28, 2026. None of these eight publishes a Lake Elsinore base address; they come from nearby cities. Fees and hours can change, especially around New Year’s Day, so confirm when you call. Listed without ranking, starting with the refrigerator-and-freezer specialist.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What the site says about refrigerators</th><th scope="col">Published fee and terms</th><th scope="col">Published hours</th><th scope="col">Source</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      <p class="note">Use the table for Lake Elsinore-specific fees. Appliance Showroom’s general directory card shows its lowest published service-call rate ($76), which applies to Hemet and some other cities, not Lake Elsinore. Left off this list: Appliance Solutions, whose public listing names Lake Elsinore but does not specifically mention refrigerators.</p>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>6. Before you book</h2>
+      <ul>
+        <li><strong>Give your exact city and get the trip charge up front.</strong> Inland Valley Appliance Service covers only parts of Lake Elsinore. Appliance Showroom lists $129.00 for Lake Elsinore and Wildomar versus $109.00 for Canyon Lake. BHGS says a service dealer must quote any trip charge before the service call. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Have the details ready.</strong> Appliance Showroom asks customers for a major cross street, the appliance brand and model number, its approximate age, whether there is an extended warranty, and a description of the problem.</li>
+        <li><strong>Need evening or weekend help?</strong> SoCal Appliance Co advertises 24/7 availability, NaSh Appliance Group lists hours until 8 p.m. Monday through Saturday, and Don’s Appliances lists Saturday service depending on availability. Call to confirm an actual appointment.</li>
+        <li><strong>Get a written estimate.</strong> BHGS says California service dealers must give you a written estimate, including the total price, before repairs. You generally have the right to get replaced parts back, with some exceptions. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up with the Bureau of Household Goods and Services</a>.</li>
+        <li><strong>If the repair involves refrigerant,</strong> ask about EPA certification. EPA requires technicians who service or repair equipment that could release refrigerants to be certified under Section 608. {a("epa608", "Source: U.S. EPA")}.</li>
+        <li><strong>Renting or hosting?</strong> If the refrigerator belongs to your landlord or a property manager, contact them before arranging a repair. SoCal Appliance Co says it works with property managers and short-term vacation rentals.</li>
+        <li><strong>Calling an unfamiliar number?</strong> Use our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a>.</li>
+      </ul>
+
+      <h2>7. If you decide to replace the refrigerator</h2>
+      <p>Compare the written repair estimate with the cost of a replacement using our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide. Before leaving an old refrigerator anywhere, ask the retailer or shop delivering the new one whether it will haul the old unit away. CR&amp;R, the City’s trash hauler, gives Lake Elsinore residential customers two free bulky-item pickups per calendar year, up to two items each. Its examples mention washers, dryers, and sofas but do not mention refrigerators, so ask CR&amp;R whether it will accept yours before scheduling. {a("crr", "Source: CR&amp;R, City of Lake Elsinore residential service")}.</p>
+      <p>More options: the full <a href="{e(le)}">Lake Elsinore directory page</a>, <a href="{e(href(page, MURRIETA_FRIDGE_PATH))}">refrigerator repair in Murrieta</a>, <a href="{e(href(page, MENIFEE_FRIDGE_PATH))}">refrigerator repair in Menifee</a>, <a href="{e(href(page, "/riverside-county/freezer-repair/"))}">freezer repair in Riverside County</a>, and <a href="{e(href(page, "/riverside-county/refrigerator-repair/"))}">refrigerator repair across Riverside County</a>.</p>
+      <p class="note">Run a Lake Elsinore-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>{a("outage", "FoodSafety.gov — Food Safety During Power Outage")} (accessed {accessed})</li>
+          <li>{a("city_util", "City of Lake Elsinore — Utility Bill")} (accessed {accessed})</li>
+          <li>{a("city_water", "City of Lake Elsinore — Elsinore Valley Municipal Water District")} (accessed {accessed})</li>
+          <li>{a("sce_out", "SCE — Check Outage Status")} (accessed {accessed})</li>
+          <li>{a("evmwd_ccr", "EVMWD — 2025 Water Quality Report (PDF)")} (accessed {accessed})</li>
+          <li>{a("wp_cool", "Whirlpool Product Help — Not Cooling (refrigerators)")} (accessed {accessed})</li>
+          <li>{a("wp_filter", "Whirlpool Product Help — Does the water filter need to be replaced?")} (accessed {accessed})</li>
+          <li>{a("crr", "CR&amp;R — City of Lake Elsinore residential service")} (accessed {accessed})</li>
+          <li>{a("epa608", "U.S. EPA — Section 608 Technician Certification Requirements")} (accessed {accessed})</li>
+          <li>{a("bhgs", "BHGS — A Consumer Guide to Electronic and Appliance Repair")} (accessed {accessed})</li>
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — refrigerator services, fees, and hours</a> (accessed {accessed})</li>' for l in shops)}
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Fridge not cooling in Lake Elsinore, CA? Food safety, SCE outage checks, filter tips, and {len(shops)} repair shops with published fees and hours.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Refrigerator repair shops that serve Lake Elsinore, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faqs = [
+        ("How long is food safe if my refrigerator stops cooling?",
+         "FoodSafety.gov says a refrigerator keeps food safe for up to 4 hours during a power outage if the door stays closed. A full freezer holds a safe temperature for about 48 hours, or 24 hours if half full. Never taste food to check whether it is safe."),
+        ("What does a refrigerator service call cost in Lake Elsinore?",
+         "On December 28, 2026, NaSh Appliance Group listed a $79 diagnostic fee waived with repair, Tim's Fridge Repair listed an $80 residential diagnostic applied to the repair, and Appliance Showroom listed a $129.00 service call for Lake Elsinore. The other shops listed here did not publish a fee on the pages we opened. Confirm when you call."),
+        ("Do all of these shops cover every part of Lake Elsinore?",
+         "All eight shops name Lake Elsinore on their own websites, but Inland Valley Appliance Service says it serves only parts of Lake Elsinore. Give the shop your address when you call."),
+        ("Who provides electricity and water in Lake Elsinore?",
+         "The City of Lake Elsinore lists Southern California Edison for electricity and Elsinore Valley Municipal Water District for water and sewer."),
+    ]
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+            for q, ans in faqs
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/lake-elsinore/", "Lake Elsinore"), (LAKE_ELSINORE_FRIDGE_PATH, "Refrigerator repair")]
+    write_page(page, layout(page, "Refrigerator Repair in Lake Elsinore, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
 def page_scottsdale_laundry() -> None:
@@ -11534,6 +11757,7 @@ def main() -> None:
     page_menifee_laundry(); remember("riverside-county/menifee/washer-dryer-repair/index.html")
     page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
     page_temecula_oven_range(); remember("riverside-county/temecula/oven-range-repair/index.html")
+    page_lake_elsinore_fridge(); remember("riverside-county/lake-elsinore/refrigerator-repair/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
