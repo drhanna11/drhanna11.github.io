@@ -8,7 +8,7 @@ import shutil
 from datetime import date
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -881,6 +881,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/gilbert/washer-dryer-repair/"))}">Washer &amp; dryer repair in Gilbert, AZ</a></li>
+        <li><a href="{e(href(page_file, "/phoenix/dryer-vent-cleaning/"))}">Dryer vent cleaning in Phoenix, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
@@ -1602,6 +1603,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/phoenix/tempe/refrigerator-repair/"))}">Refrigerator repair in Tempe, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/gilbert/refrigerator-repair/"))}">Refrigerator repair in Gilbert, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/gilbert/washer-dryer-repair/"))}">Washer &amp; dryer repair in Gilbert, AZ</a></li>
+            <li><a href="{e(href(page, "/phoenix/dryer-vent-cleaning/"))}">Dryer vent cleaning in Phoenix, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/glendale/refrigerator-repair/"))}">Refrigerator repair in Glendale, AZ</a></li>
             <li><a href="{e(href(page, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
           </ul>
@@ -1805,7 +1807,7 @@ def page_metro(metro: dict) -> None:
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
-    <p>Browse by appliance: {app_nav}</p>
+    <p>Browse by appliance: {app_nav}</p>{('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/phoenix/dryer-vent-cleaning/")) + '">dryer vent cleaning in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ""}
     {diy_link_html(page)}
     {cities_section}
     {costs_html}
@@ -1945,6 +1947,9 @@ for _key in ("chandler", "refrigerator", "ice-maker"):
 for _key in ("tempe", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/tempe/refrigerator-repair/", "Refrigerator repair in Tempe, AZ: SRP/APS outage check, renter tips, hard-water ice tips, local shops"))
+for _key in ("dryer", "washer", "mesa", "gilbert", "chandler", "scottsdale", "surprise", "peoria", "glendale"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
+        0, ("/phoenix/dryer-vent-cleaning/", "Dryer vent cleaning in Phoenix, AZ: safety checks, cleaning vs. repair, local businesses and prices"))
 for _key in ("gilbert", "chandler", "washer", "dryer"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/gilbert/washer-dryer-repair/", "Washer and dryer repair in Gilbert, AZ: gas and dryer-vent safety, SRP/APS outage check, hard water, local shops"))
@@ -7564,6 +7569,7 @@ def page_mesa_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Mesa AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, PHX_VENT_PATH))}">dryer vent cleaning in Phoenix</a> for businesses and published prices.</p>
       <p>More options: the full <a href="{e(mesa)}">Mesa directory page</a>, <a href="{e(mesa_fridge)}">refrigerator repair in Mesa</a>, <a href="{e(href(page, CHANDLER_LAUNDRY_PATH))}">washer and dryer repair in Chandler</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run a Mesa-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -7874,6 +7880,7 @@ def page_chandler_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Chandler AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, PHX_VENT_PATH))}">dryer vent cleaning in Phoenix</a> for businesses and published prices.</p>
       <p>More options: the full <a href="{e(chandler)}">Chandler directory page</a>, <a href="{e(chandler_fridge)}">refrigerator repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, <a href="{e(scot_laundry)}">washer and dryer repair in Scottsdale</a>, <a href="{e(href(page, GILBERT_LAUNDRY_PATH))}">washer and dryer repair in Gilbert</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run an independent shop that repairs washers or dryers in Chandler and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
       <details class="sources">
@@ -8200,6 +8207,7 @@ def page_gilbert_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first. Hillside’s Gilbert page notes that many newer Gilbert homes still have appliances under manufacturer warranty.</li>
         <li><strong>Searching “washer repair Gilbert AZ”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, PHX_VENT_PATH))}">dryer vent cleaning in Phoenix</a> for businesses and published prices.</p>
       <p>More options: the full <a href="{e(gilbert)}">Gilbert directory page</a>, <a href="{e(gilbert_fridge)}">refrigerator repair in Gilbert</a>, <a href="{e(chandler_laundry)}">washer and dryer repair in Chandler</a>, <a href="{e(mesa_laundry)}">washer and dryer repair in Mesa</a>, and metro-wide lists for <a href="{e(phx_washer)}">washer repair</a> and <a href="{e(phx_dryer)}">dryer repair</a> in the Phoenix area.</p>
       <p class="note">Run an independent shop that repairs washers or dryers in Gilbert and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
       <details class="sources">
@@ -8247,6 +8255,246 @@ def page_gilbert_laundry() -> None:
     crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), ("/phoenix/gilbert/", "Gilbert"), (GILBERT_LAUNDRY_PATH, "Washer and dryer repair")]
     write_page(page, layout(page, "Washer & Dryer Repair in Gilbert, AZ: Local Shops & Fees",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+PHX_VENT_PATH = "/phoenix/dryer-vent-cleaning/"
+
+
+def page_phoenix_dryer_vent() -> None:
+    """Phoenix metro page: dryer vent cleaning (shops checked on the accessed date)."""
+    page = "phoenix/dryer-vent-cleaning/index.html"
+    accessed = "2026-12-29"
+    src = {
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf",
+        "swgas": "https://www.swgas.com/en/safety",
+        "phx_fire": "https://www.phoenix.gov/administration/departments/fire/safety-prevention.html",
+        "kaelric": "https://www.kappliancesolutions.com/dryer-repair",
+        "hometech": "https://hometechappliancerepair.com/appliance-repair/dryer-repair/",
+    }
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    roc_search = phx_metro.get("licenseSearchUrl") or "https://azroc.my.site.com/AZRoc/s/contractor-search"
+    dnl = {d.get("slug") for d in do_not_list}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def link(path: str, label: str) -> str:
+        return f'<a href="{e(href(page, path))}">{label}</a>'
+
+    NP_HRS = "Not published on the pages we opened"
+    # Directory appliance repair shops whose own sites explicitly offer dryer vent cleaning.
+    checked = {
+        "valley-services": (
+            "Family-owned company serving Phoenix, the East Valley, and other Valley cities; says it cleans from the dryer connection to the outside exit and checks for crushed, kinked, or disconnected sections.",
+            "No dryer vent cleaning price published; advertises $25 off when you book online.",
+            "Dryer vent cleaning 6 a.m.–9 p.m. daily; phones staffed 24/7",
+            "https://www.azvalleyservices.com/dryer-vent-cleaning-service/",
+        ),
+        "jims-place-specialty-appliances": (
+            "Gilbert shop at 2376 E Willis Rd serving Gilbert and the East Valley; says it cleans and inspects the dryer vent, tests airflow, and removes lint, dust, and debris.",
+            "No dryer vent cleaning price published on the pages we opened.",
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://jimsplaceappliance.com/vent-cleaning",
+        ),
+        "arizona-freeze": (
+            "Owner-operated appliance repair business serving Phoenix, Tempe, Mesa, Chandler, Gilbert, Scottsdale, and the East Valley; lists dryer vent cleaning among its services.",
+            "No separate dryer vent cleaning price published; says it gives an upfront price before work begins. Its homepage lists a $100 service call for repairs, waived if you proceed with repairs.",
+            NP_HRS,
+            "https://azfreeze.com/services/dryer-vent.html",
+        ),
+    }
+    # Vent-cleaning specialists that are not part of the appliance repair directory.
+    specialists = [
+        {
+            "name": "Arizona Chimney & Air Ducts",
+            "base": "Phoenix",
+            "phone": "6024393218",
+            "phoneDisplay": "(602) 439-3218",
+            "what": "Family-owned chimney, dryer vent, and air duct company since 1985, serving the Phoenix metro; says it cleans the full vent run and includes a visual inspection. Mobile service only.",
+            "fee": "Free estimate; no cleaning price published. Advertises $25 off dryer vent cleaning.",
+            "hours": "Mon–Sat 8 a.m.–7 p.m.; Sun closed; appointments scheduled 7 days a week",
+            "url": "https://www.arizonachimneysweep.com/dryer-vent-cleaning",
+        },
+        {
+            "name": "Forever Vent",
+            "base": "Phoenix",
+            "phone": "6232004222",
+            "phoneDisplay": "(623) 200-4222",
+            "what": "Family-owned air duct and dryer vent company since 2015, serving the Phoenix metro (also Kansas City and Charlotte); cleans the full line and also repairs or replaces crushed, disconnected, or damaged vents.",
+            "fee": "$99 for the first 10 feet, then $10 per extra foot; $249 for removal of a complete clog, any length. Free estimate.",
+            "hours": "Listed as open 24 hours, 7 days",
+            "url": "https://forevervent.com/dryer-vent-cleaning1/",
+        },
+        {
+            "name": "Proof Vent & Duct",
+            "base": "",
+            "phone": "6237778504",
+            "phoneDisplay": "(623) 777-8504",
+            "what": "Family-run dryer vent and air duct company serving the Phoenix metro; says the customer approves the final price on site before work starts.",
+            "fee": "Estimates: $129 for a first-floor wall exit up to 25 feet; $179 for a roof or second-floor exit.",
+            "hours": "Mon–Fri 9 a.m.–6 p.m.; Sun 12 p.m.–7 p.m. (Saturday hours not listed)",
+            "url": "https://proofvent.com/",
+        },
+        {
+            "name": "Dryer Vent Squad West Valley",
+            "base": "West Valley",
+            "phone": "6232941826",
+            "phoneDisplay": "(623) 294-1826",
+            "what": "Locally owned, family-operated company serving Surprise, Peoria, Glendale, Goodyear, Buckeye, and Sun City; says its See-It-Clean service includes a camera inspection before and after cleaning.",
+            "fee": "Premium See-It-Clean: $179 for a one-story home, $199–$219 for a two-story home. Vent-only cleaning with no dryer installed starts at $149. Applicable setup and travel charges are extra.",
+            "hours": NP_HRS,
+            "url": "https://dryerventsquadaz.com/",
+        },
+    ]
+    blocked_phones = {d.get("phone") for d in do_not_list}
+    specialists = [s for s in specialists if s["phone"] not in blocked_phones
+                   and not any(d.get("website") and urlparse(d["website"]).netloc.removeprefix("www.") == urlparse(s["url"]).netloc.removeprefix("www.") for d in do_not_list)]
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix") if l["slug"] not in dnl}
+    shops = [by_slug[s] for s in checked if s in by_slug and "dryer" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    head_row = """<div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published cleaning price</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>"""
+
+    def row(name_html: str, phone: str, display: str, what: str, fee: str, hours: str, url: str) -> str:
+        return (
+            f'<tr><th scope="row">{name_html}</th>'
+            f'<td><a href="{e(tel_href(phone))}">{e(display)}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        name_html = (f'<a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+                     f'<br><span class="meta">Based in {e(base(l))}</span>')
+        rows.append(row(name_html, l["phone"], l["phoneDisplay"], what, fee, hours, url))
+    specialist_rows = []
+    for s in specialists:
+        base_html = f'<br><span class="meta">Based in {e(s["base"])}</span>' if s["base"] else ""
+        specialist_rows.append(row(e(s["name"]) + base_html, s["phone"], s["phoneDisplay"], s["what"], s["fee"], s["hours"], s["url"]))
+    cards = "".join(listing_card(page, l) for l in shops)
+    total = len(shops) + len(specialists)
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Phoenix metro · Arizona</p>
+      <h1>Dryer vent cleaning in Phoenix, AZ</h1>
+      <p class="lede">If your clothes still come out damp after a normal dryer cycle, the vent may be blocked. This page explains how to check the vent, when to call an appliance repair technician instead, and where to find {total} Phoenix-area businesses whose own websites offer dryer vent cleaning: {len(shops)} appliance repair shops from our directory and {len(specialists)} vent-cleaning specialists, with the prices and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 29, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell rotten eggs near a gas dryer?</strong> Southwest Gas says to exit the area or building immediately and tell others to leave. From a safe place, call 911 and Southwest Gas at 877-860-6020. Do not smoke or use flames, turn electric switches, thermostats, or appliance controls on or off, or do anything else that could cause a spark. {a("swgas", "Source: Southwest Gas, Safety")}.</li>
+        <li><strong>Why lint matters.</strong> The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers. The U.S. Fire Administration likewise says the risk of a dryer fire is higher if you don’t clean your lint filter and dryer vents. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}; {a("usfa", "USFA, Clothes Dryer Fire Safety (PDF)")}.</li>
+        <li><strong>Check your carbon monoxide detectors.</strong> The City of Phoenix says fuel-burning devices in the home can be a source of carbon monoxide, a gas with no color or odor, and that the Phoenix Fire Code requires CO detectors in homes with fuel-burning appliances or attached garages. {a("phx_fire", "Source: City of Phoenix, Fire Prevention")}.</li>
+      </ul>
+
+      <h2>2. Check the vent before you pay for a cleaning or a repair</h2>
+      <p>The CPSC says clothes that are still damp at the end of a typical cycle, or drying that takes longer than normal, may mean the lint screen or exhaust duct is blocked. If the dryer is running and you don’t smell gas or see smoke, check:</p>
+      <ol>
+        <li><strong>The lint screen.</strong> Clean it before or after every load. The USFA also says not to use the dryer without a lint filter.</li>
+        <li><strong>The outside vent.</strong> With the dryer running, check from the ground that exhaust air is coming out. The USFA says the outdoor vent cover should open while the dryer is operating. If no air escapes, the vent or duct may be blocked.</li>
+        <li><strong>The duct behind the dryer.</strong> Stop the dryer first and look for a vent that is damaged, crushed, or restricted, which the USFA lists as a check. Clean up lint behind the dryer and keep the surrounding area free of clutter.</li>
+        <li><strong>The duct material.</strong> The CPSC recommends replacing plastic or foil accordion-type ducting with rigid or corrugated semi-rigid metal duct. Plastic and foil ducts trap lint more easily and are more likely to kink or get crushed.</li>
+      </ol>
+      <p>The CPSC also recommends cleaning the dryer vent and exhaust duct periodically and having a qualified service person clean the inside of the dryer cabinet from time to time. If a duct is disconnected to clear a blockage, reconnect it to the dryer and the outside vent before using the dryer again. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}; {a("usfa", "USFA, Clothes Dryer Fire Safety (PDF)")}.</p>
+      <p><strong>Clothes with oil or chemicals on them</strong> need separate care. For items soiled with gasoline, cooking oils, cleaning agents, or finishing oils and stains, the CPSC suggests hanging them to dry if possible. If you use a dryer, use the lowest heat and a cycle with a cool-down period, and don’t leave those dried clothes in the dryer or piled in a laundry basket.</p>
+
+      <h2>3. Vent cleaning or dryer repair?</h2>
+      <ul>
+        <li><strong>The dryer tumbles and heats, but loads take too long:</strong> check the lint screen and airflow above. A vent-cleaning service can clear the line from the dryer to the outside.</li>
+        <li><strong>The dryer won’t start, won’t turn, or runs cold:</strong> call an appliance repair shop. See {link("/phoenix/dryer-repair/", "dryer repair across the Phoenix metro")}, or our guides to {link(DIY_DRYER_PATH, "a dryer that runs but won’t heat")} and {link(DIY_DRYERDRUM_PATH, "a dryer drum that won’t turn")}. Gas valve and gas line work is a job for a technician.</li>
+        <li><strong>Not every repair visit includes vent cleaning.</strong> Ask before you book. For example, {a("kaelric", "Kaelric Appliance Solutions")} says it does not offer vent cleaning and that its service call fee still applies if a diagnosis finds only a blocked vent. {a("hometech", "Hometech Appliance Repair")} says its technician checks vent airflow on every dryer repair and tells you if it needs attention.</li>
+        <li><strong>Air duct cleaning is a different job.</strong> A dryer vent carries exhaust from the dryer to the outside. HVAC air ducts move heating and cooling air through the house. If a company quotes a bundle, ask which ducts it includes.</li>
+      </ul>
+
+      <h2>4. Appliance repair shops that offer dryer vent cleaning ({len(shops)})</h2>
+      <p>These shops are in our appliance repair directory, repair dryers, and explicitly list dryer vent cleaning on their own websites. We checked each website on December 29, 2026; prices and hours can change, so confirm when you call. Not ranked.</p>
+      {head_row}
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>5. Dryer vent cleaning specialists ({len(specialists)})</h2>
+      <p>These companies clean dryer vents. They are listed here for vent cleaning only and are not part of our appliance repair directory. We checked their own websites on December 29, 2026. Not ranked.</p>
+      {head_row}
+        <tbody>{"".join(specialist_rows)}</tbody>
+      </table>
+      </div>
+
+      <h2>6. Before you book</h2>
+      <ul>
+        <li><strong>Describe your vent.</strong> Tell the company whether your dryer is gas or electric, whether it is stacked or in a closet, and whether the vent exits through a wall or the roof. Several specialists above price by length, roof access, or the number of stories, so a starting price may not be your final price.</li>
+        <li><strong>Ask what happens if the vent is damaged.</strong> Get a separate price for replacing a crushed section or changing the duct material, and ask the company to get your approval before doing extra work.</li>
+        <li><strong>Confirm your city.</strong> Dryer Vent Squad West Valley, for example, lists only West Valley cities, and Jim’s Place lists Gilbert and the East Valley. Confirm that the company serves your address and whether there is a travel charge.</li>
+        <li><strong>Ask how it will show the vent is clear.</strong> Several companies above say they test airflow or inspect the line with a camera. Ask the technician to confirm that the dryer is reconnected before leaving.</li>
+        <li><strong>Renting?</strong> Ask your landlord or property manager before hiring someone, especially in an apartment or condo where the vent may run through shared parts of the building.</li>
+        <li><strong>Check a license claim.</strong> Some companies publish an Arizona Registrar of Contractors (ROC) number. You can confirm it in the <a href="{e(roc_search)}" rel="noopener noreferrer">ROC contractor search</a>. Our {link("/guides/check-arizona-roc-license/", "Arizona ROC guide")} walks through it.</li>
+        <li><strong>Calling a repair shop?</strong> Compare published visit fees on our {link(PHX_FEES_PATH, "Phoenix-area service-call fees")} page. If the dryer is old and the repair quote is high, see {link("/guides/repair-vs-replace/", "repair or replace?")}.</li>
+        <li><strong>Searching “dryer vent cleaning Phoenix”?</strong> Not every result is a local company. Our checklist for {link(LEADMILL_PATH, "spotting a lead-generation site")} shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full {link("/phoenix/", "Phoenix metro directory")}, {link("/phoenix/dryer-repair/", "dryer repair in Phoenix")}, and washer and dryer repair in {link("/phoenix/mesa/washer-dryer-repair/", "Mesa")}, {link("/phoenix/chandler/washer-dryer-repair/", "Chandler")}, {link("/phoenix/gilbert/washer-dryer-repair/", "Gilbert")}, and {link("/phoenix/scottsdale/washer-dryer-repair/", "Scottsdale")}; see also {link("/phoenix/surprise/", "appliance repair in Surprise")} and {link("/phoenix/peoria/", "Peoria")} in the West Valley.</p>
+      <p class="note">Run an independent dryer vent cleaning or appliance repair business in the Phoenix area and want to be listed? Use the {link("/get-listed/", "get listed / corrections page")} or email contact@indieappliancerepair.com.</p>
+      <details class="sources">
+        <summary>Sources used on this page</summary>
+        <ul>
+          <li>{a("cpsc", "U.S. Consumer Product Safety Commission — Overheated Clothes Dryers Can Cause Fires, Pub. 5022 (PDF)")} (accessed {accessed})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety (PDF)")} (accessed {accessed})</li>
+          <li>{a("swgas", "Southwest Gas — Safety (gas-leak reporting)")} (accessed {accessed})</li>
+          <li>{a("phx_fire", "City of Phoenix — Fire Prevention (carbon monoxide detectors)")} (accessed {accessed})</li>
+          <li>{a("kaelric", "Kaelric Appliance Solutions — Dryer repair")} and {a("hometech", "Hometech Appliance Repair — Dryer repair")} (accessed {accessed})</li>
+          <li>Each business’s own website linked in the tables above (last checked {accessed}).</li>
+        </ul>
+      </details>
+    </article>"""
+    desc = fit_seo(
+        f"Dryer vent cleaning in Phoenix, AZ: CPSC and USFA safety checks, when to call for repair, and {total} local businesses with published prices and hours.",
+        155,
+    )
+    items = [{"name": l["name"], "url": absolute_url(listing_url(l))} for l in shops]
+    items += [{"name": s["name"], "url": s["url"]} for s in specialists]
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Dryer vent cleaning businesses serving Phoenix, AZ",
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": it["name"], "url": it["url"]}
+            for i, it in enumerate(items)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How do I know if my dryer vent needs cleaning?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The CPSC says clothes that are still damp at the end of a typical cycle, or drying that takes longer than normal, may mean the lint screen or exhaust duct is blocked. Check the outside vent while the dryer runs; if exhaust air is not escaping, the vent or duct may be blocked."}},
+            {"@type": "Question", "name": "What should I do if I smell gas near my dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Southwest Gas says to exit the area or building immediately and tell others to leave. From a safe place, call 911 and Southwest Gas at 877-860-6020. Do not operate electric switches, thermostats, or appliance controls or do anything that could cause a spark."}},
+            {"@type": "Question", "name": "How much does dryer vent cleaning cost in Phoenix?",
+             "acceptedAnswer": {"@type": "Answer", "text": "On December 29, 2026, Forever Vent listed $99 for the first 10 feet plus $10 per extra foot; Proof Vent & Duct estimated $129 for a first-floor wall exit up to 25 feet and $179 for a roof or second-floor exit; and Dryer Vent Squad West Valley listed its Premium See-It-Clean at $179 for a one-story home and $199–$219 for a two-story home, with applicable setup and travel charges extra."}},
+            {"@type": "Question", "name": "Does a dryer repair visit include dryer vent cleaning?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Not always. Valley Services, Jim's Place Specialty Appliances, and Arizona Freeze list dryer vent cleaning as a service, while Kaelric Appliance Solutions says it does not offer vent cleaning. Ask before you book."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), (PHX_VENT_PATH, "Dryer vent cleaning")]
+    write_page(page, layout(page, "Dryer Vent Cleaning in Phoenix, AZ: Local Shops & Prices",
+                            desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
 
 CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
 
@@ -11765,6 +12013,7 @@ def main() -> None:
     page_chandler_fridge(); remember("phoenix/chandler/refrigerator-repair/index.html")
     page_chandler_laundry(); remember("phoenix/chandler/washer-dryer-repair/index.html")
     page_gilbert_laundry(); remember("phoenix/gilbert/washer-dryer-repair/index.html")
+    page_phoenix_dryer_vent(); remember("phoenix/dryer-vent-cleaning/index.html")
     page_tempe_fridge(); remember("phoenix/tempe/refrigerator-repair/index.html")
     page_gilbert_fridge(); remember("phoenix/gilbert/refrigerator-repair/index.html")
     page_glendale_fridge(); remember("phoenix/glendale/refrigerator-repair/index.html")
