@@ -872,6 +872,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/dryer-vent-cleaning/"))}">Dryer vent cleaning in Riverside County, CA</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/refrigerator-repair/"))}">Refrigerator repair in Scottsdale, AZ</a></li>
         <li><a href="{e(href(page_file, "/phoenix/scottsdale/washer-dryer-repair/"))}">Washer &amp; dryer repair in Scottsdale, AZ</a></li>
@@ -1625,6 +1626,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
             <li><a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
             <li><a href="{e(href(page, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
+            <li><a href="{e(href(page, "/riverside-county/dryer-vent-cleaning/"))}">Dryer vent cleaning in Riverside County, CA</a></li>
           </ul>
         </div>
       </div>
@@ -1807,7 +1809,7 @@ def page_metro(metro: dict) -> None:
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
-    <p>Browse by appliance: {app_nav}</p>{('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/phoenix/dryer-vent-cleaning/")) + '">dryer vent cleaning in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ""}
+    <p>Browse by appliance: {app_nav}</p>{('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/phoenix/dryer-vent-cleaning/")) + '">dryer vent cleaning in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/riverside-county/dryer-vent-cleaning/")) + '">dryer vent cleaning in Riverside County</a>.</p>') if metro["slug"] == "riverside-county" else ""}
     {diy_link_html(page)}
     {cities_section}
     {costs_html}
@@ -1947,6 +1949,9 @@ for _key in ("chandler", "refrigerator", "ice-maker"):
 for _key in ("tempe", "refrigerator", "ice-maker"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/tempe/refrigerator-repair/", "Refrigerator repair in Tempe, AZ: SRP/APS outage check, renter tips, hard-water ice tips, local shops"))
+for _key in ("dryer", "washer", "riverside", "moreno-valley", "corona", "temecula", "murrieta", "hemet", "san-jacinto", "menifee", "perris", "lake-elsinore", "coachella-valley", "palm-springs", "palm-desert", "indio", "cathedral-city"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).append(
+        ("/riverside-county/dryer-vent-cleaning/", "Dryer vent cleaning in Riverside County, CA: safety checks, cleaning vs. repair, local businesses and prices"))
 for _key in ("dryer", "washer", "mesa", "gilbert", "chandler", "scottsdale", "surprise", "peoria", "glendale"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/dryer-vent-cleaning/", "Dryer vent cleaning in Phoenix, AZ: safety checks, cleaning vs. repair, local businesses and prices"))
@@ -5259,6 +5264,7 @@ def page_riverside_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Riverside”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(riv)}">Riverside directory page</a>, <a href="{e(riv_fridge)}">refrigerator repair in Riverside</a>, <a href="{e(href(page, CORONA_LAUNDRY_PATH))}">washer and dryer repair in Corona</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Riverside-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -5495,6 +5501,7 @@ def page_corona_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Corona”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, <a href="{e(href(page, TEMECULA_LAUNDRY_PATH))}">washer and dryer repair in Temecula</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Corona-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -5746,6 +5753,7 @@ def page_temecula_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Temecula”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(MURRIETA_LAUNDRY_PATH)}">washer and dryer repair in Murrieta</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Temecula-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -5995,6 +6003,7 @@ def page_murrieta_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Murrieta”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(href(page, MURRIETA_OVEN_PATH))}">oven and range repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, <a href="{e(href(page, MENIFEE_LAUNDRY_PATH))}">washer and dryer repair in Menifee</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Murrieta-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -6240,6 +6249,7 @@ def page_menifee_laundry() -> None:
         <li><strong>Still under warranty?</strong> Call the manufacturer or the store you bought it from first.</li>
         <li><strong>Searching “washer repair Menifee”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call.</li>
       </ul>
+      <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(men)}">Menifee directory page</a>, <a href="{e(men_fridge)}">refrigerator repair in Menifee</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(cor_laundry)}">washer and dryer repair in Corona</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
       <p class="note">Run a Menifee-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
@@ -8494,6 +8504,267 @@ def page_phoenix_dryer_vent() -> None:
     crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), (PHX_VENT_PATH, "Dryer vent cleaning")]
     write_page(page, layout(page, "Dryer Vent Cleaning in Phoenix, AZ: Local Shops & Prices",
                             desc, body, "phoenix", crumbs, extra_head=schema + faq))
+
+
+RC_VENT_PATH = "/riverside-county/dryer-vent-cleaning/"
+
+
+def page_rc_dryer_vent() -> None:
+    """Riverside County page: dryer vent cleaning (shops checked on the accessed date)."""
+    page = "riverside-county/dryer-vent-cleaning/index.html"
+    accessed = "2026-12-30"
+    src = {
+        "cpsc": "https://www.cpsc.gov/s3fs-public/pdfs/5022.pdf",
+        "usfa": "https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf",
+        "gas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "solvanta": "https://www.solvanta-appliancerepair.com/services/dryer-repair",
+        "solvanta_home": "https://www.solvanta-appliancerepair.com/",
+        "mg_home": "https://mgserviceappliance.com/",
+        "mmo": "https://mmoappliancerepair.com/services/dryer-repair",
+        "socaldv": "https://southerncaliforniadryerventcleaning.com/dryer-vent-cleaning/",
+        "socaldv_about": "https://southerncaliforniadryerventcleaning.com/about/",
+        "rivduct_about": "https://riversideductcleaning.com/about",
+        "rivduct_contact": "https://riversideductcleaning.com/contact",
+        "desert_home": "https://www.desertcleanair.com/",
+        "cleanair_home": "https://cleanairpeople.com/",
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    dnl = {d.get("slug") for d in do_not_list}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def link(path: str, label: str) -> str:
+        return f'<a href="{e(href(page, path))}">{label}</a>'
+
+    NP_HRS = "Not published on the pages we opened"
+    # Directory appliance repair shops whose own sites explicitly offer dryer vent cleaning.
+    checked = {
+        "mg-service": (
+            "Owner-operated appliance repair business based in Anaheim Hills, serving Riverside, Corona, and other areas; says it cleans and inspects the full dryer vent system.",
+            "No separate dryer vent cleaning price published; homepage lists a diagnostic fee waived when you book a repair.",
+            "Mon–Fri 8 a.m.–8 p.m.; Sat 9 a.m.–4 p.m.; Sun closed; emergency calls by phone",
+            "https://mgserviceappliance.com/services",
+        ),
+        "socal-appliance-co": (
+            "Serves Temecula, Murrieta, Lake Elsinore, Menifee, Wildomar, and nearby areas; offers dryer vent cleaning and appliance maintenance upon request.",
+            "No dryer vent cleaning price published on the page we opened.",
+            "24/7 customer service, including weekends and holidays",
+            "https://socalapplianceco.com/",
+        ),
+        "solvanta-home-services": (
+            "Family-owned business serving Palm Springs to Coachella; says it measures airflow at the outside vent and offers dryer vent cleaning during the same repair visit when the vent is the root cause.",
+            "No separate dryer vent cleaning price published; service call fee is waived when you proceed with a repair.",
+            "Mon–Sun 7 a.m.–10 p.m.",
+            "https://www.solvanta-appliancerepair.com/services/dryer-repair",
+        ),
+    }
+    # Vent-cleaning specialists that are not part of the appliance repair directory.
+    specialists = [
+        {
+            "name": "Southern California Dryer Vent Cleaning",
+            "base": "Murrieta",
+            "phone": "9512903105",
+            "phoneDisplay": "(951) 290-3105",
+            "what": "Family-owned company whose owner, Alex Barkley, says he has helped local homeowners and businesses since 2013; lists Murrieta, Temecula, Menifee, Lake Elsinore, Hemet, San Jacinto, Perris, Corona, Riverside, Moreno Valley, and other cities.",
+            "fee": "Free quote; says professional cleaning in Murrieta typically ranges from $100 to $200 depending on vent length and accessibility, with flat-rate pricing.",
+            "hours": NP_HRS,
+            "url": "https://southerncaliforniadryerventcleaning.com/dryer-vent-cleaning/",
+        },
+        {
+            "name": "Riverside Duct Cleaning",
+            "base": "",
+            "phone": "9512579755",
+            "phoneDisplay": "(951) 257-9755",
+            "what": "Started by Edward Mack; cleans dryer vents and air ducts in Riverside, Corona, Norco, Jurupa Valley, Eastvale, Perris, Moreno Valley, and nearby areas. Says a dryer vent cleaning takes about 45 minutes to 1.5 hours.",
+            "fee": "Free quote; ask for the cleaning price when you call.",
+            "hours": "Mon–Sat 8 a.m.–9 p.m.; Sun closed",
+            "url": "https://riversideductcleaning.com/dryer-vent-cleaning",
+        },
+        {
+            "name": "The Clean Air People",
+            "base": "Temecula",
+            "phone": "9514073838",
+            "phoneDisplay": "(951) 407-3838",
+            "what": "Family-owned company serving Temecula, Murrieta, Menifee, Hemet, Riverside, Corona, and other cities; says it tests airflow, cleans the dryer vent line from both ends, then reconnects and tests it.",
+            "fee": "No dryer vent cleaning price published; homepage advertises a limited-time dryer special with every home ventilation cleaning, with limitations.",
+            "hours": "Mon–Sat 6:30 a.m.–6 p.m.; Sun closed",
+            "url": "https://cleanairpeople.com/dryer-vent-cleaning-services/",
+        },
+        {
+            "name": "ABC Chimney Sweep",
+            "base": "Desert Hot Springs",
+            "phone": "7603271422",
+            "phoneDisplay": "(760) 327-1422",
+            "what": "Locally owned, family-operated chimney and vent company serving Desert Hot Springs, Palm Springs, Cathedral City, Palm Desert, Indio, and the rest of the Coachella Valley; lists clothes dryer vent lint cleaning among its services.",
+            "fee": "No dryer vent cleaning price published on the page we opened.",
+            "hours": NP_HRS,
+            "url": "https://abc-chimneysweep.com/",
+        },
+        {
+            "name": "Desert Clean Air",
+            "base": "Indio",
+            "phone": "7606738037",
+            "phoneDisplay": "(760) 673-8037",
+            "what": "Locally owned, family-owned company serving the Coachella Valley and listing Riverside; says it inspects the full vent, removes lint along the full run, verifies airflow, and takes before-and-after photos.",
+            "fee": "Free quote; no dryer vent cleaning price published on the pages we opened.",
+            "hours": "Not published on the pages we opened; says it works Sundays",
+            "url": "https://www.desertcleanair.com/dryer-vent-cleaning-coachella-valley",
+        },
+    ]
+    blocked_phones = {d.get("phone") for d in do_not_list}
+    specialists = [s for s in specialists if s["phone"] not in blocked_phones
+                   and not any(d.get("website") and urlparse(d["website"]).netloc.removeprefix("www.") == urlparse(s["url"]).netloc.removeprefix("www.") for d in do_not_list)]
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county") if l["slug"] not in dnl}
+    shops = [by_slug[s] for s in checked if s in by_slug and "dryer" in by_slug[s].get("appliances", [])]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    head_row = """<div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published cleaning price</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>"""
+
+    def row(name_html: str, phone: str, display: str, what: str, fee: str, hours: str, url: str) -> str:
+        return (
+            f'<tr><th scope="row">{name_html}</th>'
+            f'<td><a href="{e(tel_href(phone))}">{e(display)}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        name_html = (f'<a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+                     f'<br><span class="meta">Based in {e(base(l))}</span>')
+        rows.append(row(name_html, l["phone"], l["phoneDisplay"], what, fee, hours, url))
+    specialist_rows = []
+    for s in specialists:
+        base_html = f'<br><span class="meta">Based in {e(s["base"])}</span>' if s["base"] else ""
+        specialist_rows.append(row(e(s["name"]) + base_html, s["phone"], s["phoneDisplay"], s["what"], s["fee"], s["hours"], s["url"]))
+    cards = "".join(listing_card(page, l) for l in shops)
+    total = len(shops) + len(specialists)
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Riverside County · California</p>
+      <h1>Dryer vent cleaning in Riverside County, CA</h1>
+      <p class="lede">If your clothes still come out damp after a normal dryer cycle, the vent may be blocked. This page explains how to check the vent, when to call an appliance repair technician instead, and where to find {total} businesses whose own websites offer dryer vent cleaning in Riverside County, from Riverside and Corona to Temecula and the Coachella Valley: {len(shops)} appliance repair shops from our directory and {len(specialists)} vent-cleaning specialists, with the prices and hours each one publishes.</p>
+      <p class="note">General information, not a diagnosis. Last checked: December 30, 2026.</p>
+    </article>
+    {registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. Safety first</h2>
+      <ul>
+        <li><strong>Smell gas or suspect a leak near a gas dryer?</strong> SoCalGas says to leave the area immediately and call 1-800-427-2200 from a safe location. Call 911 promptly from a safe location if damage has caused a leak that may endanger life or property. Do not smoke or use any flame, turn electrical appliances or lights on or off, or try to repair the leak yourself. {a("gas", "Source: SoCalGas, Natural Gas Leaks")}.</li>
+        <li><strong>Why lint matters.</strong> The U.S. Consumer Product Safety Commission says lint that builds up in the dryer or exhaust duct can block airflow, cause excessive heat, and start a fire in some dryers. The U.S. Fire Administration likewise says the risk of a dryer fire is higher if you don’t clean your lint filter and dryer vents. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}; {a("usfa", "USFA, Clothes Dryer Fire Safety (PDF)")}.</li>
+        <li><strong>In the Coachella Valley, look outside after a windstorm.</strong> Solvanta Home Services, a Palm Springs repair shop, says outside vents there collect wind-blown sand as well as lint and that the flap can jam open or shut. It advises checking the outside vent after a windstorm. {a("solvanta", "Source: Solvanta Home Services, Dryer Repair")}.</li>
+      </ul>
+
+      <h2>2. Check the vent before you pay for a cleaning or a repair</h2>
+      <p>The CPSC says clothes that are still damp at the end of a typical cycle, or drying that takes longer than normal, may mean the lint screen or exhaust duct is blocked. If the dryer is running and you don’t smell gas or see smoke, check:</p>
+      <ol>
+        <li><strong>The lint screen.</strong> Clean it before or after every load. The USFA also says not to use the dryer without a lint filter.</li>
+        <li><strong>The outside vent.</strong> With the dryer running, check from the ground that exhaust air is coming out. The USFA says the outdoor vent cover should open while the dryer is operating. If no air escapes, the vent or duct may be blocked.</li>
+        <li><strong>The duct behind the dryer.</strong> Stop the dryer first and look for a vent that is damaged, crushed, or restricted, which the USFA lists as a check. Clean up lint behind the dryer and keep the surrounding area free of clutter.</li>
+        <li><strong>The duct material.</strong> The CPSC recommends replacing plastic or foil accordion-type ducting with rigid or corrugated semi-rigid metal duct. Plastic and foil ducts trap lint more easily and are more likely to kink or get crushed.</li>
+      </ol>
+      <p>The CPSC also recommends cleaning the dryer vent and exhaust duct periodically and having a qualified service person clean the inside of the dryer cabinet from time to time. If a duct is disconnected to clear a blockage, reconnect it to the dryer and the outside vent before using the dryer again. {a("cpsc", "Source: CPSC Publication 5022 (PDF)")}; {a("usfa", "USFA, Clothes Dryer Fire Safety (PDF)")}.</p>
+      <p><strong>Clothes with oil or chemicals on them</strong> need separate care. For items soiled with gasoline, cooking oils, cleaning agents, or finishing oils and stains, the CPSC suggests hanging them to dry if possible. If you use a dryer, use the lowest heat and a cycle with a cool-down period, and don’t leave those dried clothes in the dryer or piled in a laundry basket.</p>
+
+      <h2>3. Vent cleaning or dryer repair?</h2>
+      <ul>
+        <li><strong>The dryer tumbles and heats, but loads take too long:</strong> check the lint screen and airflow above. A vent-cleaning service can clear the line from the dryer to the outside.</li>
+        <li><strong>The dryer won’t start, won’t turn, or runs cold:</strong> call an appliance repair shop. See {link("/riverside-county/dryer-repair/", "dryer repair across Riverside County")}, or our guides to {link(DIY_DRYER_PATH, "a dryer that runs but won’t heat")} and {link(DIY_DRYERDRUM_PATH, "a dryer drum that won’t turn")}. Gas valve and gas line work is a job for a technician.</li>
+        <li><strong>A repair and a vent cleaning can go together.</strong> {a("mmo", "MMO Appliance Repair")} says a thermal fuse almost never fails on its own; it says the fuse usually blows because airflow was restricted, and replacing it without clearing the vent will cause the next one to blow too. MMO says it checks the vent run and blower housing as part of its diagnosis of long drying times.</li>
+        <li><strong>Not every repair visit includes vent cleaning.</strong> Ask before you book. SoCal Appliance Co, for example, says dryer vent cleaning is available upon request.</li>
+        <li><strong>Air duct cleaning is a different job.</strong> A dryer vent carries exhaust from the dryer to the outside. HVAC air ducts move heating and cooling air through the house. If a company quotes a bundle, ask which ducts it includes.</li>
+      </ul>
+
+      <h2>4. Appliance repair shops that offer dryer vent cleaning ({len(shops)})</h2>
+      <p>These shops are in our appliance repair directory, repair dryers, and explicitly list dryer vent cleaning on their own websites. We checked each website on December 30, 2026; prices and hours can change, so confirm when you call. Not ranked.</p>
+      {head_row}
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>5. Dryer vent cleaning specialists ({len(specialists)})</h2>
+      <p>These companies clean dryer vents. They are listed here for vent cleaning only and are not part of our appliance repair directory. We checked their own websites on December 30, 2026. Not ranked.</p>
+      {head_row}
+        <tbody>{"".join(specialist_rows)}</tbody>
+      </table>
+      </div>
+
+      <h2>6. Before you book</h2>
+      <ul>
+        <li><strong>Describe your vent.</strong> Tell the company whether your dryer is gas or electric, whether it is stacked or in a closet, and whether the vent exits through a wall or the roof. {a("socaldv", "Southern California Dryer Vent Cleaning")} says the length and accessibility of the vent line affect the cost. Get the total price in writing and ask whether it includes the connecting duct behind the dryer.</li>
+        <li><strong>Ask what happens if the vent is damaged.</strong> Get a separate price for replacing a crushed section or changing the duct material, and ask the company to get your approval before doing extra work.</li>
+        <li><strong>Confirm your city.</strong> Riverside County covers a large area. MG Service and Riverside Duct Cleaning name cities in the western part of the county, while several other companies above work mainly in the Coachella Valley. Confirm that the company serves your address and whether there is a travel charge.</li>
+        <li><strong>Ask how it will show the vent is clear.</strong> Several companies above say they test airflow or provide before-and-after photos. Ask the technician to confirm that the dryer is reconnected before leaving.</li>
+        <li><strong>Renting?</strong> Ask your landlord or property manager before hiring someone, especially in an apartment or condo where the vent may run through shared parts of the building.</li>
+        <li><strong>Calling a repair shop?</strong> See our {link("/guides/check-california-bhgs-registration/", "guide to checking California BHGS registration")} and compare published visit fees on our {link("/riverside-county/service-call-fees/", "Riverside County service-call fees")} page. If the dryer is old and the repair quote is high, see {link("/guides/repair-vs-replace/", "repair or replace?")}.</li>
+        <li><strong>Searching “dryer vent cleaning near me”?</strong> Not every result is the company that will do the work. Our checklist for {link(LEADMILL_PATH, "spotting a lead-generation site")} shows what to look for before you call.</li>
+      </ul>
+      <p>More options: the full {link("/riverside-county/", "Riverside County directory")}, {link("/riverside-county/dryer-repair/", "dryer repair in Riverside County")}, and washer and dryer repair in {link("/riverside-county/riverside/washer-dryer-repair/", "Riverside")}, {link("/riverside-county/corona/washer-dryer-repair/", "Corona")}, {link("/riverside-county/temecula/washer-dryer-repair/", "Temecula")}, {link("/riverside-county/murrieta/washer-dryer-repair/", "Murrieta")}, and {link("/riverside-county/menifee/washer-dryer-repair/", "Menifee")}; see also {link("/riverside-county/hemet/", "appliance repair in Hemet")}, {link("/riverside-county/coachella-valley/", "Coachella Valley")}, and {link("/phoenix/dryer-vent-cleaning/", "dryer vent cleaning in Phoenix")}.</p>
+      <p class="note">Run an independent dryer vent cleaning or appliance repair business in Riverside County and want to be listed? Use the {link("/get-listed/", "get listed / corrections page")} or email contact@indieappliancerepair.com.</p>
+      <details class="sources">
+        <summary>Sources used on this page</summary>
+        <ul>
+          <li>{a("cpsc", "U.S. Consumer Product Safety Commission — Overheated Clothes Dryers Can Cause Fires, Pub. 5022 (PDF)")} (accessed {accessed})</li>
+          <li>{a("usfa", "U.S. Fire Administration — Clothes Dryer Fire Safety (PDF)")} (accessed {accessed})</li>
+          <li>{a("gas", "SoCalGas — Natural Gas Leaks")} (accessed {accessed})</li>
+          <li>{a("solvanta", "Solvanta Home Services — Dryer repair")} and {a("solvanta_home", "homepage")} (accessed {accessed})</li>
+          <li>{a("mg_home", "MG Service — Homepage")} (accessed {accessed})</li>
+          <li>{a("mmo", "MMO Appliance Repair — Dryer repair")} (accessed {accessed})</li>
+          <li>{a("socaldv_about", "Southern California Dryer Vent Cleaning — About")} (accessed {accessed})</li>
+          <li>{a("rivduct_about", "Riverside Duct Cleaning — About")} and {a("rivduct_contact", "Contact")} (accessed {accessed})</li>
+          <li>{a("desert_home", "Desert Clean Air — Homepage")} (accessed {accessed})</li>
+          <li>{a("cleanair_home", "The Clean Air People — Homepage")} (accessed {accessed})</li>
+          <li>Each business’s own website linked in the tables above (last checked {accessed}).</li>
+        </ul>
+      </details>
+    </article>"""
+    desc = fit_seo(
+        f"Dryer vent cleaning in Riverside County, CA: safety checks, when to call for repair, and {total} local businesses with published prices and hours.",
+        155,
+    )
+    items = [{"name": l["name"], "url": absolute_url(listing_url(l))} for l in shops]
+    items += [{"name": s["name"], "url": s["url"]} for s in specialists]
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Dryer vent cleaning businesses serving Riverside County, CA",
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": it["name"], "url": it["url"]}
+            for i, it in enumerate(items)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "How do I know if my dryer vent needs cleaning?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The CPSC says clothes that are still damp at the end of a typical cycle, or drying that takes longer than normal, may mean the lint screen or exhaust duct is blocked. Check the outside vent while the dryer runs; if exhaust air is not escaping, the vent or duct may be blocked."}},
+            {"@type": "Question", "name": "What should I do if I smell gas near my dryer?",
+             "acceptedAnswer": {"@type": "Answer", "text": "SoCalGas says to leave the area immediately and call 1-800-427-2200 from a safe location. Call 911 if there is dangerous damage from a leak. Do not use flames or turn electrical appliances or lights on or off."}},
+            {"@type": "Question", "name": "How much does dryer vent cleaning cost in Riverside County?",
+             "acceptedAnswer": {"@type": "Answer", "text": "On December 30, 2026, Southern California Dryer Vent Cleaning said professional dryer vent cleaning in Murrieta typically ranges from $100 to $200 depending on the length and accessibility of the vent line. The other businesses on this page did not publish a dryer vent cleaning price on the pages we opened."}},
+            {"@type": "Question", "name": "Does a dryer repair visit include dryer vent cleaning?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Not always. MG Service, SoCal Appliance Co, and Solvanta Home Services list dryer vent cleaning, but the terms differ: SoCal Appliance Co offers it upon request, and Solvanta offers it during a repair visit when the vent is the root cause. Ask before you book."}},
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), (RC_VENT_PATH, "Dryer vent cleaning")]
+    write_page(page, layout(page, "Dryer Vent Cleaning in Riverside County, CA: Local Shops",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
 CHANDLER_FRIDGE_PATH = "/phoenix/chandler/refrigerator-repair/"
@@ -12006,6 +12277,7 @@ def main() -> None:
     page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
     page_temecula_oven_range(); remember("riverside-county/temecula/oven-range-repair/index.html")
     page_lake_elsinore_fridge(); remember("riverside-county/lake-elsinore/refrigerator-repair/index.html")
+    page_rc_dryer_vent(); remember("riverside-county/dryer-vent-cleaning/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
     page_scottsdale_fridge(); remember("phoenix/scottsdale/refrigerator-repair/index.html")
     page_scottsdale_laundry(); remember("phoenix/scottsdale/washer-dryer-repair/index.html")
