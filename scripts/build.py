@@ -887,6 +887,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/phoenix/peoria/refrigerator-repair/"))}">Refrigerator repair in Peoria, AZ</a></li>
         <li><a href="{e(href(page_file, "/compare/independent-vs-chains/"))}">Independent vs. chains</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
+        <li><a href="{e(href(page_file, "/best/bosch/"))}">Bosch appliance repair in Phoenix, AZ</a></li>
         <li><a href="{e(href(page_file, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf (Riverside County)</a></li>
       </ul>
     </div>
@@ -1589,6 +1590,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/guides/spot-a-lead-mill-repair-site/"))}">Spot a lead-generation repair site</a></li>
             <li><a href="{e(href(page, "/guides/refrigerator-not-cooling-coachella-valley/"))}">Fridge not cooling in the Coachella Valley</a></li>
             <li><a href="{e(href(page, "/best/sub-zero/"))}">Techs who list Sub-Zero (Phoenix)</a></li>
+            <li><a href="{e(href(page, "/best/bosch/"))}">Bosch appliance repair in Phoenix, AZ</a></li>
             <li><a href="{e(href(page, "/best/sub-zero/riverside-county/"))}">Sub-Zero &amp; Wolf in Riverside County</a></li>
           </ul>
         </div>
@@ -1809,7 +1811,7 @@ def page_metro(metro: dict) -> None:
     </header>
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p class="note">{e(why)}</p>
-    <p>Browse by appliance: {app_nav}</p>{('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/phoenix/dryer-vent-cleaning/")) + '">dryer vent cleaning in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/riverside-county/dryer-vent-cleaning/")) + '">dryer vent cleaning in Riverside County</a>.</p>') if metro["slug"] == "riverside-county" else ""}
+    <p>Browse by appliance: {app_nav}</p>{('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/phoenix/dryer-vent-cleaning/")) + '">dryer vent cleaning in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ('\n    <p>Looking for dryer maintenance? See <a href="' + e(href(page, "/riverside-county/dryer-vent-cleaning/")) + '">dryer vent cleaning in Riverside County</a>.</p>') if metro["slug"] == "riverside-county" else ""}{('<p>Looking for a specific brand? See <a href="' + e(href(page, "/best/bosch/")) + '">Bosch appliance repair in Phoenix</a>.</p>') if metro["slug"] == "phoenix" else ""}
     {diy_link_html(page)}
     {cities_section}
     {costs_html}
@@ -1952,6 +1954,9 @@ for _key in ("tempe", "refrigerator", "ice-maker"):
 for _key in ("dryer", "washer", "riverside", "moreno-valley", "corona", "temecula", "murrieta", "hemet", "san-jacinto", "menifee", "perris", "lake-elsinore", "coachella-valley", "palm-springs", "palm-desert", "indio", "cathedral-city"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).append(
         ("/riverside-county/dryer-vent-cleaning/", "Dryer vent cleaning in Riverside County, CA: safety checks, cleaning vs. repair, local businesses and prices"))
+for _key in ("dishwasher", "refrigerator", "oven-range", "mesa", "gilbert", "chandler", "scottsdale", "tempe", "peoria", "glendale", "surprise"):
+    RELATED_GUIDES.setdefault(("phoenix", _key), []).append(
+        ("/best/bosch/", "Bosch appliance repair in Phoenix, AZ: local shops, warranty checks, dishwasher error codes"))
 for _key in ("dryer", "washer", "mesa", "gilbert", "chandler", "scottsdale", "surprise", "peoria", "glendale"):
     RELATED_GUIDES.setdefault(("phoenix", _key), []).insert(
         0, ("/phoenix/dryer-vent-cleaning/", "Dryer vent cleaning in Phoenix, AZ: safety checks, cleaning vs. repair, local businesses and prices"))
@@ -2146,7 +2151,7 @@ def page_appliance(metro: dict, app: dict) -> None:
     {sponsor_banner_html(page, metro["slug"])}{registration_html(page, metro)}
     <p>
       <a href="{e(href(page, f"/{metro["slug"]}/"))}">All shops</a>
-    </p>
+    </p>{('<p>Have a Bosch appliance? Compare <a href="' + e(href(page, "/best/bosch/")) + '">Phoenix-area shops that list Bosch repair</a>.</p>') if metro["slug"] == "phoenix" else ""}
     {related_guides_html(page, metro["slug"], app["slug"])}
     {diy_link_html(page, app["slug"])}
     <section class="section">
@@ -10368,6 +10373,7 @@ def page_subzero() -> None:
       <p class="lede">These {len(mentioned)} listings mentioned Sub-Zero on a website we opened. That is not a ranking, an endorsement, or proof of factory authorization. Some shops specialize in luxury brands; others list Sub-Zero among many major brands. Confirm authorization and parts access when you call.</p>
     </header>
     <p class="note">In California? See <a href="{e(href(page, "/best/sub-zero/riverside-county/"))}">Riverside County shops that list Sub-Zero and Wolf</a>.</p>
+    <p class="note">Own a Bosch appliance? See <a href="{e(href(page, "/best/bosch/"))}">Phoenix shops that list Bosch repair</a>.</p>
     <p class="note">We titled this section carefully on purpose. “Best for Sub-Zero” searchers often want a specialist, but we will not invent a winner. If a shop claims factory authorization or exclusive specialty, that claim is quoted on its profile and sourced.</p>
     <section class="section">
       <h2>Listings that mention Sub-Zero</h2>
@@ -10407,6 +10413,227 @@ LUXURY_BRANDS = ["Viking", "Thermador", "Miele", "Dacor", "GE Monogram", "Gaggen
 
 def _brand_has(listing: dict, name: str) -> bool:
     return any(name.lower() == (b or "").lower() for b in (listing.get("brands") or []))
+
+
+BOSCH_PATH = "/best/bosch/"
+
+
+def page_bosch() -> None:
+    """Phoenix metro page: shops whose own websites name Bosch (checked 2026-12-31)."""
+    page = "best/bosch/index.html"
+    accessed = "2026-12-31"
+    src = {
+        "factory": "https://www.bosch-home.com/us/owner-support/get-support/bosch-factory-service-technicians",
+        "warranty": "https://www.bosch-home.com/us/owner-support/warranty-information",
+        "model": "https://www.bosch-home.com/us/owner-support/how-to-find-your-model-number",
+        "contact": "https://www.bosch-home.com/us/owner-support/contact-us",
+        "e24": "https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e24",
+        "e15": "https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e15",
+        "swgas": "https://www.swgas.com/en/safety",
+    }
+    phx_metro = next(m for m in live_metros() if m["slug"] == "phoenix")
+    dnl = {d.get("slug") for d in do_not_list}
+    blocked_phones = {d.get("phone") for d in do_not_list if d.get("phone")}
+
+    def a(key: str, label: str) -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{label}</a>'
+
+    def link(path: str, label: str) -> str:
+        return f'<a href="{e(href(page, path))}">{label}</a>'
+
+    NP_HRS = "Not published on the pages we opened"
+    NP_FEE = "No fee amount published on the pages we opened."
+
+    # slug: (location, what its site says, fee, hours, source)
+    checked = {
+        "appliance-care-and-repair": (
+            "Phoenix and Mesa",
+            "Family-owned company with a dedicated Bosch repair page covering Phoenix and Scottsdale. Its homepage lists Bosch among the brands with a 12-month guarantee.",
+            NP_FEE,
+            "Mon–Fri 7 a.m.–6 p.m.; Sat 8 a.m.–2 p.m.; Sun closed",
+            "https://www.appliancecareandrepair.com/bosch-appliance-repair",
+        ),
+        "appliance-works": (
+            "Phoenix",
+            "Has a dedicated Thermador and Bosch repair page that includes refrigerators; says it uses only genuine Thermador/Bosch replacement parts and gives the cost before starting. Main office in Phoenix, with other Arizona offices.",
+            "No fee amount published on the pages we opened; says you will know the cost before the repair starts.",
+            NP_HRS,
+            "https://applianceworksaz.com/thermador-and-bosch-appliance-repair/",
+        ),
+        "hillside-appliance-services": (
+            "Scottsdale",
+            "Family-owned company that says its technicians are factory certified on Bosch and that it repairs Bosch dishwashers and refrigerators, among other Bosch appliances. Spanish spoken.",
+            "No fee amount published on the pages we opened; says you get an upfront quote before any work. 90-day labor warranty.",
+            "Mon–Fri 8 a.m.–6 p.m.; Sat 9 a.m.–2 p.m.; Sun closed",
+            "https://hillsideappliancerepair.com/brands/bosch-appliance-repair-service-phoenix/",
+        ),
+        "frost-appliance": (
+            "Phoenix and Scottsdale",
+            "Family-owned company serving the Phoenix area since 1981; lists Bosch among the brands it repairs for residential and commercial customers. Also lists a West Valley phone number, (623) 247-5400.",
+            NP_FEE,
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://www.frostappliancerepair.com/",
+        ),
+        "arizona-freeze": (
+            "Phoenix metro",
+            "Includes Bosch in its list of brands; serving Phoenix, Tempe, Mesa, Chandler, Gilbert, Scottsdale, and the East Valley.",
+            "$100 service call, waived if you proceed with repairs; gives an upfront price before work begins.",
+            NP_HRS,
+            "https://azfreeze.com/",
+        ),
+        "all-city-appliance-repair": (
+            "",
+            "Includes Bosch among the brands it repairs; names Scottsdale, Tempe, Mesa, Chandler, Gilbert, Phoenix, and Glendale across its service descriptions.",
+            "No fee amount published; says its service call is always free with the repair.",
+            NP_HRS,
+            "https://www.allcityappliancerepairservice.com/",
+        ),
+        "a-quality-refrigeration": (
+            "Gilbert",
+            "Includes Bosch in its appliance brand list. Serves the Southeast Valley: Mesa, Tempe, Chandler, Gilbert, Ahwatukee, Sun Lakes, and South Scottsdale.",
+            "$85 service charge on its pricing page; 30-day labor warranty on service calls.",
+            "Mon–Fri 8 a.m.–5 p.m.; Sat emergency repairs only, upon availability; Sun closed",
+            "https://www.aqualityrefrigeration.com/appliances",
+        ),
+        "jims-place-specialty-appliances": (
+            "Gilbert",
+            "Locally owned Gilbert business; includes Bosch among the brands it works on. Serving Gilbert and the East Valley.",
+            "No fee amount published on the pages we opened; gives an estimate for approval before work starts. 90-day warranty on repairs.",
+            "Mon–Fri 9 a.m.–5 p.m.; Sat–Sun closed",
+            "https://jimsplaceappliance.com/",
+        ),
+        "promaster-az": (
+            "",
+            "Its Phoenix page names Bosch among brands it has fixed and shows a Phoenix job on a Bosch dishwasher that needed a drain pump replacement and drain line cleaning.",
+            "Diagnostic visit $55–125, credited toward the repair; you approve the price by text.",
+            "No fixed business hours published on the page we opened.",
+            "https://promasteraz.com/phoenix-appliance-repair/",
+        ),
+    }
+    by_slug = {l["slug"]: l for l in listings_for_metro("phoenix")
+               if l["slug"] not in dnl and l.get("phone") not in blocked_phones}
+    shops = [by_slug[s] for s in checked if s in by_slug]
+    if not shops:
+        return
+    total = len(shops)
+
+    rows = []
+    for l in shops:
+        loc, what, fee, hours, url = checked[l["slug"]]
+        loc_html = f'<br><span class="meta">{e(loc)}</span>' if loc else ""
+        fee_html = e(fee)
+        if l["slug"] == "a-quality-refrigeration":
+            fee_html += ' <a href="https://www.aqualityrefrigeration.com/pricing" rel="noopener noreferrer">Pricing page</a>'
+        rows.append(
+            f'<tr><th scope="row">{link(listing_url(l), e(l["name"]))}{loc_html}</th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{fee_html}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br>'
+            f'<span class="meta">accessed {e(accessed)}</span></td></tr>'
+        )
+
+    faqs = [
+        ("Which Phoenix shops repair Bosch appliances?",
+         f"When we checked on December 31, 2026, {total} shops in our Phoenix directory named Bosch on their own websites. Not every appliance repair shop services every brand, so give the shop your Bosch model number when you call."),
+        ("Should I contact Bosch first if my appliance is under warranty?",
+         "Yes, check your warranty before paying for a repair. Bosch lists its warranty terms by appliance type and offers factory service for in-warranty and out-of-warranty appliances. Ask any independent shop whether using it affects the coverage you have left."),
+        ("What does E24 mean on a Bosch dishwasher?",
+         "Bosch says E24 means the dishwasher is not draining properly because the drain filter is blocked. It also mentions a blocked drain hose and a knockout plug left in a new garbage disposal as possible causes."),
+        ("What does E15 mean on a Bosch dishwasher?",
+         "Bosch says E15 means a safety switch detected water in the base of the dishwasher and the leak protection activated. Bosch tells owners to turn off the water supply and contact Bosch Customer Support."),
+    ]
+    faq_html = "".join(f"<h3>{e(q)}</h3><p>{e(ans)}</p>" for q, ans in faqs)
+
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Phoenix metro · Arizona · Brand page, not a ranked “best of”</p>
+      <h1>Bosch appliance repair in Phoenix, AZ</h1>
+      <p class="lede">Need someone to fix a Bosch dishwasher, refrigerator, oven, washer, or dryer? These {total} Phoenix-area repair shops named Bosch on their own websites when we checked them on December 31, 2026. Below are their direct phone numbers, published fees, and hours, plus what to check before you book.</p>
+      <p class="note">General information, not a diagnosis. Listing a brand is not proof of factory authorization. Certifications and warranties below are the shops’ own statements. Last checked: December 31, 2026.</p>
+    </article>
+    {registration_html(page, phx_metro)}
+    <article class="prose">
+      <h2>1. Check your Bosch warranty before paying for a repair</h2>
+      <p>{a("warranty", "Bosch’s warranty page")} lists coverage by appliance type. For dishwashers, it lists a one-year limited warranty on the entire appliance for parts and labor, plus longer parts-only coverage for certain components, such as electronics from the second through the fifth year. Terms vary, so check your owner manual or warranty supplement and keep your receipt.</p>
+      <p>{a("factory", "Bosch factory service technicians")} handle in-warranty and out-of-warranty repairs on dishwashers, refrigerators, ovens, ranges, cooktops, microwaves, washers, dryers, and other Bosch appliances. Bosch lists <a href="tel:+18332672487">1-833-267-2487</a> for booking a factory service visit. For large-appliance questions, {a("contact", "Bosch customer service")} lists <a href="tel:+18009442904">1-800-944-2904</a>. Several unofficial websites use the Bosch name, so make sure you are on bosch-home.com when you contact the manufacturer.</p>
+      <p>If you live in a rental, ask your landlord or property manager how repairs should be reported before you hire a technician yourself.</p>
+
+      <h2 id="shops">2. Phoenix-area shops that list Bosch repair</h2>
+      <p>Call to confirm the shop repairs your specific appliance and model, serves your ZIP code, and still charges the fee shown.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published service fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>
+      </div>
+
+      <h2>3. Bosch dishwasher error codes to check first</h2>
+      <p>Write down or photograph any error code before you call. Bosch publishes these explanations:</p>
+      <ul>
+        <li><strong>E24 — not draining.</strong> {a("e24", "Bosch’s E24 guide")} says the dishwasher is not draining properly due to a blocked drain filter. Water may remain at the bottom, the cycle may pause, or you may hear gurgling or humming. Bosch suggests checking for a kinked or damaged inlet hose, checking that the siphon connection is sealed, and checking that the pump cover under the filter is not loose. If the dishwasher drains into a newly installed garbage disposal, the disposal’s knockout plug may still be in place. Reset it according to your owner’s manual after fixing the problem.</li>
+        <li><strong>E15 — water in the base.</strong> {a("e15", "Bosch’s E15 guide")} says the safety switch detected water in the base and the leak protection activated. Turn off the water supply to the dishwasher and contact Bosch Customer Support.</li>
+      </ul>
+      <p>For other problems, follow the owner’s manual for your model. If you smell gas near a Bosch range or cooktop, {a("swgas", "Southwest Gas")} says to leave the area or building immediately, tell others to evacuate, leave doors open, and call for help from a safe place.</p>
+
+      <h2>4. What to have ready when you call</h2>
+      <ul>
+        <li><strong>Model number.</strong> Bosch calls this the E-Nr. {a("model", "Bosch’s model number finder")} shows where the rating plate is on each type of appliance. Take a photo of the label so you can read it accurately.</li>
+        <li><strong>The appliance type and installation.</strong> Say whether it is a dishwasher, refrigerator, wall oven, cooktop, or laundry appliance, and whether a cooktop or range is gas or electric.</li>
+        <li><strong>Symptoms and error codes.</strong> Mention when the problem started and anything that changed, such as a new garbage disposal or a recent installation.</li>
+        <li><strong>Purchase date and warranty.</strong> Have the receipt available if the appliance may still be covered.</li>
+        <li><strong>Fees and your ZIP code.</strong> Ask what you pay if you decline the repair, whether the diagnostic fee is applied to the repair, whether the shop uses genuine Bosch parts, and what warranty covers the work.</li>
+      </ul>
+      <p>Before a contractor visit, see our guide to {link("/guides/check-arizona-roc-license/", "checking an Arizona ROC license")}. If you are unsure whether a website belongs to the technician who will arrive, read {link("/guides/spot-a-lead-mill-repair-site/", "how to spot a lead-generation repair site")}.</p>
+
+      <h2>Frequently asked questions</h2>
+      {faq_html}
+
+      <h2>Related pages</h2>
+      <p>Browse the full {link("/phoenix/", "Phoenix metro directory")}, or compare {link("/phoenix/service-call-fees/", "published service-call fees in Phoenix")}. See also {link("/phoenix/dishwasher-repair/", "dishwasher repair")}, {link("/phoenix/refrigerator-repair/", "refrigerator repair")}, {link("/phoenix/oven-range-repair/", "oven and range repair")}, {link("/phoenix/washer-repair/", "washer repair")}, and {link("/phoenix/dryer-repair/", "dryer repair")} in Phoenix.</p>
+      <p>City pages: {link("/phoenix/mesa/", "Mesa")}, {link("/phoenix/chandler/", "Chandler")}, {link("/phoenix/gilbert/", "Gilbert")}, {link("/phoenix/scottsdale/", "Scottsdale")}, {link("/phoenix/tempe/", "Tempe")}, {link("/phoenix/glendale/", "Glendale")}, and {link("/phoenix/peoria/", "Peoria")}. Other brands: {link("/best/sub-zero/", "Phoenix shops that list Sub-Zero")}. Deciding whether a repair is worthwhile? Read {link("/guides/repair-vs-replace/", "repair vs. replace")}.</p>
+      <p class="note">Run a Phoenix-area shop that repairs Bosch appliances? Use the {link("/get-listed/", "get listed / corrections page")} or email contact@indieappliancerepair.com.</p>
+
+      <details>
+        <summary>Sources</summary>
+        <ul>
+          <li>{a("warranty", "Bosch — Warranty information")} (accessed {accessed})</li>
+          <li>{a("factory", "Bosch — Factory service technicians")} (accessed {accessed})</li>
+          <li>{a("contact", "Bosch — Contact us")} (accessed {accessed})</li>
+          <li>{a("model", "Bosch — How to find your model number")} (accessed {accessed})</li>
+          <li>{a("e24", "Bosch — Dishwasher error code E24")} (accessed {accessed})</li>
+          <li>{a("e15", "Bosch — Dishwasher error code E15")} (accessed {accessed})</li>
+          <li>{a("swgas", "Southwest Gas — Safety")} (accessed {accessed})</li>
+          <li>Each business’s own website linked in the table above (last checked {accessed}).</li>
+        </ul>
+      </details>
+    </article>"""
+    desc = fit_seo(
+        f"Bosch appliance repair in Phoenix, AZ: {total} local shops with direct phones, published fees and hours, plus Bosch warranty info and dishwasher error codes.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Phoenix appliance shops that list Bosch repair",
+        "numberOfItems": total,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+            for q, ans in faqs
+        ],
+    })
+    crumbs = [("/", "Home"), ("/phoenix/", "Phoenix"), (BOSCH_PATH, "Bosch appliance repair")]
+    write_page(page, layout(page, "Bosch Appliance Repair in Phoenix, AZ: Local Shops & Fees",
+                            desc, body, "guides", crumbs, extra_head=schema + faq))
 
 
 def page_rc_subzero() -> None:
@@ -12292,6 +12519,7 @@ def main() -> None:
     page_peoria_fridge(); remember("phoenix/peoria/refrigerator-repair/index.html")
     page_compare(); remember("compare/independent-vs-chains/index.html")
     page_subzero(); remember("best/sub-zero/index.html")
+    page_bosch(); remember("best/bosch/index.html")
     page_rc_subzero(); remember("best/sub-zero/riverside-county/index.html")
     page_get_listed(); remember("get-listed/index.html")
     page_for_shops(); remember("for-shops/index.html")
