@@ -871,6 +871,7 @@ def footer_html(page_file: str) -> str:
         <li><a href="{e(href(page_file, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
+        <li><a href="{e(href(page_file, "/riverside-county/corona/oven-range-repair/"))}">Oven &amp; range repair in Corona</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
         <li><a href="{e(href(page_file, "/riverside-county/dryer-vent-cleaning/"))}">Dryer vent cleaning in Riverside County, CA</a></li>
         <li><a href="{e(href(page_file, "/phoenix/mesa/refrigerator-repair/"))}">Refrigerator repair in Mesa, AZ</a></li>
@@ -1627,6 +1628,7 @@ def page_home() -> None:
             <li><a href="{e(href(page, "/riverside-county/menifee/washer-dryer-repair/"))}">Washer &amp; dryer repair in Menifee</a></li>
             <li><a href="{e(href(page, "/riverside-county/murrieta/oven-range-repair/"))}">Oven &amp; range repair in Murrieta</a></li>
             <li><a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">Oven &amp; range repair in Temecula</a></li>
+            <li><a href="{e(href(page, "/riverside-county/corona/oven-range-repair/"))}">Oven &amp; range repair in Corona</a></li>
             <li><a href="{e(href(page, "/riverside-county/lake-elsinore/refrigerator-repair/"))}">Refrigerator repair in Lake Elsinore</a></li>
             <li><a href="{e(href(page, "/riverside-county/dryer-vent-cleaning/"))}">Dryer vent cleaning in Riverside County, CA</a></li>
           </ul>
@@ -1927,6 +1929,9 @@ for _key in ("murrieta", "temecula", "menifee", "oven-range"):
 for _key in ("temecula", "murrieta", "oven-range"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/temecula/oven-range-repair/", "Oven and range repair in Temecula: gas-leak safety, SCE outage and 240V breaker checks, local shops with published fees"))
+for _key in ("corona", "oven-range"):
+    RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
+        0, ("/riverside-county/corona/oven-range-repair/", "Oven and range repair in Corona: gas-leak safety, Corona Utilities vs. SCE outages, induction stove rebate, local shops"))
 for _key in ("lake-elsinore", "refrigerator", "ice-maker", "freezer"):
     RELATED_GUIDES.setdefault(("riverside-county", _key), []).insert(
         0, ("/riverside-county/lake-elsinore/refrigerator-repair/", "Refrigerator repair in Lake Elsinore: food safety, SCE outage check, EVMWD water and filter tips, local shops"))
@@ -3837,6 +3842,8 @@ def page_corona_fridge() -> None:
         <li><strong>Searching “refrigerator repair Corona”?</strong> Not every result is a local shop. Our checklist for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> shows what to look for before you call: a business name, a street address or base city, and a registration number.</li>
       </ul>
       <p>More options: the full <a href="{e(cor)}">Corona directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, CORONA_LAUNDRY_PATH))}">washer and dryer repair in Corona</a>, <a href="{e(rsd)}">Riverside</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>More options: the full <a href="{e(cor)}">Corona directory page</a> (washers, dryers, ovens, and more), <a href="{e(href(page, CORONA_LAUNDRY_PATH))}">washer and dryer repair in Corona</a>, <a href="{e(rsd)}">Riverside</a>, and <a href="{e(rc_fridge)}">refrigerator repair across Riverside County</a>. Deciding whether an older refrigerator is worth fixing? See <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a></p>
+      <p>Oven or stovetop not heating? See <a href="{e(href(page, "/riverside-county/corona/oven-range-repair/"))}">oven and range repair in Corona</a> for local shops, published fees, and safety checks.</p>
       <p class="note">Run a Corona-area shop that repairs refrigerators and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -5508,6 +5515,8 @@ def page_corona_laundry() -> None:
       </ul>
       <p>If the dryer only needs its exhaust line cleared, see <a href="{e(href(page, RC_VENT_PATH))}">dryer vent cleaning in Riverside County</a> for businesses serving your city.</p>
       <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, <a href="{e(href(page, TEMECULA_LAUNDRY_PATH))}">washer and dryer repair in Temecula</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>More options: the full <a href="{e(cor)}">Corona directory page</a>, <a href="{e(cor_fridge)}">refrigerator repair in Corona</a>, <a href="{e(riv_laundry)}">washer and dryer repair in Riverside</a>, <a href="{e(href(page, TEMECULA_LAUNDRY_PATH))}">washer and dryer repair in Temecula</a>, and county-wide lists for <a href="{e(rc_washer)}">washer repair</a> and <a href="{e(rc_dryer)}">dryer repair</a> in Riverside County.</p>
+      <p>Oven or stovetop not heating? See <a href="{e(href(page, "/riverside-county/corona/oven-range-repair/"))}">oven and range repair in Corona</a> for local shops, published fees, and safety checks.</p>
       <p class="note">Run a Corona-area shop that repairs washers and dryers and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6478,6 +6487,8 @@ def page_murrieta_oven_range() -> None:
         <li><strong>Comparing quotes against a new range?</strong> See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide, and check our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</li>
       </ul>
       <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, the <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">oven and range repair in Temecula</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p>More options: the full <a href="{e(mur)}">Murrieta directory page</a>, <a href="{e(mur_fridge)}">refrigerator repair in Murrieta</a>, <a href="{e(mur_laundry)}">washer and dryer repair in Murrieta</a>, the <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(href(page, "/riverside-county/temecula/oven-range-repair/"))}">oven and range repair in Temecula</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p>Oven or stovetop not heating? See <a href="{e(href(page, "/riverside-county/corona/oven-range-repair/"))}">oven and range repair in Corona</a> for local shops, published fees, and safety checks.</p>
       <p class="note">Run a Murrieta-area shop that repairs ovens and ranges and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6699,6 +6710,8 @@ def page_temecula_oven_range() -> None:
         <li><strong>Comparing quotes against a new range?</strong> See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair or replace?</a> guide, and check our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</li>
       </ul>
       <p>More options: the full <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(mur_oven)}">oven and range repair in Murrieta</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p>More options: the full <a href="{e(tem)}">Temecula directory page</a>, <a href="{e(tem_fridge)}">refrigerator repair in Temecula</a>, <a href="{e(tem_laundry)}">washer and dryer repair in Temecula</a>, <a href="{e(mur_oven)}">oven and range repair in Murrieta</a>, and the county-wide <a href="{e(rc_oven)}">oven and range repair in Riverside County</a> list.</p>
+      <p>Oven or stovetop not heating? See <a href="{e(href(page, "/riverside-county/corona/oven-range-repair/"))}">oven and range repair in Corona</a> for local shops, published fees, and safety checks.</p>
       <p class="note">Run a Temecula-area shop that repairs ovens and ranges and is not here? Use the <a href="{e(href(page, "/get-listed/"))}">get listed / corrections page</a> or email contact@indieappliancerepair.com.</p>
     </article>
     {aff_box(page, "parts-common")}
@@ -6752,6 +6765,225 @@ def page_temecula_oven_range() -> None:
     write_page(page, layout(page, "Oven & Range Repair in Temecula, CA: Local Shops & Fees",
                             desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
+
+
+CORONA_OVEN_PATH = "/riverside-county/corona/oven-range-repair/"
+
+
+def page_corona_oven_range() -> None:
+    """Riverside County city + appliance page: oven and range repair in Corona."""
+    page = "riverside-county/corona/oven-range-repair/index.html"
+    accessed = "2027-01-01"
+    src = {
+        "socalgas": "https://www.socalgas.com/safety/safety-and-prevention/natural-gas-leak",
+        "cor_elec": "https://www.coronaca.gov/departments/utilities/customer-care/services/electric-service",
+        "cor_report": "https://www.coronaca.gov/departments/utilities/customer-care/report-an-issue",
+        "cor_map": "https://www.coronaca.gov/departments/corona-power-outage-map",
+        "sce_out": "https://www.sce.com/outages-safety/outage-center/check-outage-status",
+        "ge_power": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17866",
+        "ge_noheat": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16242",
+        "ge_selfclean": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=19655",
+        "bhgs": "https://www.bhgs.dca.ca.gov/consumers/ear.html",
+    }
+    labels = {
+        "socalgas": "SoCalGas — Natural Gas Leaks",
+        "cor_elec": "City of Corona — Electric Service and residential rebates",
+        "cor_report": "City of Corona — Report an Issue",
+        "cor_map": "City of Corona — Power Outage Map",
+        "sce_out": "SCE — Check Outage Status",
+        "ge_power": "GE Appliances — Electric Range: Check Power Supply",
+        "ge_noheat": "GE Appliances — Electric Range: Oven Doesn’t Heat But Burners Do Heat",
+        "ge_selfclean": "GE Appliances — Range & Wall Oven: Tips for Self Clean",
+        "bhgs": "BHGS — A Consumer Guide to Electronic and Appliance Repair",
+    }
+
+    def a(key: str, label: str = "") -> str:
+        return f'<a href="{e(src[key])}" rel="noopener noreferrer">{e(label or labels[key])}</a>'
+
+    NP_FEE = "No fee published on the pages we opened."
+    NP_HOURS = "Not published on the pages we opened"
+    checked = {
+        "av-appliance-repair": (
+            "Based in Corona. Lists oven and range repair (not heating, doors, controls) and cooktop and stove repair (burners, igniters, glass tops). Its specials page advertises 20% off for senior citizens and military personnel.",
+            "$65 for a gas range, stove, or cooktop; $85 for an electric range or oven. Service fee waived if the technician performs a repair with your consent.",
+            "Mon–Fri 9 a.m.–5 p.m.; weekends closed",
+            "https://avappliancerepair.com/appliance-service-call-pricing/",
+        ),
+        "brand-appliance-repair": (
+            "Family-owned business located in Corona, serving Corona ZIP codes 92879, 92880, 92881, 92882, and 92883 plus Riverside and other nearby ZIP codes. Lists stove, oven, and range repair, including igniters and heat elements.",
+            "No dollar amount published; the homepage says to call for a quote.",
+            NP_HOURS,
+            "https://www.brandappliancerepair.com/",
+        ),
+        "jim-appliance-repair": (
+            "Locally owned, family-operated appliance and HVAC company at 290 Sabina Peak Cir in Corona. Its appliance list includes ovens, ranges, cooktops, and range hoods. Lists a 5-year limited warranty on installed appliance parts from the manufacturer and a 30-day labor warranty.",
+            "No appliance-repair fee amount published on the pages we opened.",
+            NP_HOURS,
+            "https://jimappliances.com/services/appliance-repair/",
+        ),
+        "sams-services": (
+            "Family-owned appliance repair company in Corona. Its homepage lists Oven among its featured services for ovens that no longer heat.",
+            NP_FEE,
+            "As written on its website: “M to F 8am-7pm / S 8am-5pm”. Call to confirm weekend hours.",
+            "https://www.samsservicescl.com/index.html",
+        ),
+        "tru-way-appliance": (
+            "Family-owned repair and parts shop since 1976 at 1141 Pomona Rd #F in Corona. Repairs stoves, ranges, and ovens, sells appliance parts, and offers free advice for do-it-yourselfers.",
+            "Free DIY advice; no repair visit fee published on the pages we opened.",
+            "Winter: Mon–Fri 8 a.m.–5 p.m. Summer: Mon–Fri 8 a.m.–5 p.m.; Sat 9 a.m.–1 p.m.",
+            "https://www.tru-wayappliance.com/appliance-repairs",
+        ),
+        "mmo-appliance-repair": (
+            "Locally owned mobile service based in Riverside since 2013; its service-area page names Corona. Repairs ovens and stoves with a bake or broil element out, burners not lighting, or temperature problems.",
+            "Service-call fee waived with a completed repair. Amount not published; call or text with your city and ZIP code.",
+            "Mon–Sat 6 a.m.–10 p.m.; Sun closed",
+            "https://mmoappliancerepair.com/service-area",
+        ),
+        "mg-service": (
+            "Owner-operated service based in Anaheim Hills that names Corona in its service area. Lists oven, range, and cooktop repair, including gas and electric units and Wolf, Viking, GE, and KitchenAid.",
+            "Diagnostic fee waived when you book a repair; amount not published.",
+            "Mon–Fri 8 a.m.–8 p.m.; Sat 9 a.m.–4 p.m.; Sun closed",
+            "https://mgserviceappliance.com/",
+        ),
+        "nash-appliance-group": (
+            "Riverside County appliance repair service that lists oven and stove repairs and names Corona among the cities it serves, along with Temecula, Murrieta, Menifee, Perris, Wildomar, and Lake Elsinore.",
+            "$79 diagnostic fee, waived with repair.",
+            "Mon–Sat 9 a.m.–8 p.m.; Sun closed",
+            "https://nashappliance.com/",
+        ),
+    }
+    rc_metro = next(m for m in live_metros() if m["slug"] == "riverside-county")
+    by_slug = {l["slug"]: l for l in listings_for_metro("riverside-county")}
+    shops = [by_slug[s] for s in checked if s in by_slug
+             and "oven-range" in set(by_slug[s].get("appliances", []))]
+    if not shops:
+        return
+
+    def base(l: dict) -> str:
+        return (l.get("address") or {}).get("city") or "Not published"
+
+    based = [l for l in shops if base(l) == "Corona"]
+
+    def link(path: str, label: str) -> str:
+        return f'<a href="{e(href(page, path))}">{label}</a>'
+
+    rows = []
+    for l in shops:
+        what, fee, hours, url = checked[l["slug"]]
+        rows.append(
+            f'<tr><th scope="row"><a href="{e(href(page, listing_url(l)))}">{e(l["name"])}</a>'
+            f'<br><span class="meta">{e("Based in " + base(l) if base(l) != "Not published" else "Base location not published")}</span></th>'
+            f'<td><a href="{e(tel_href(l["phone"]))}">{e(l["phoneDisplay"])}</a></td>'
+            f'<td>{e(what)}</td><td>{e(fee)}</td><td>{e(hours)}</td>'
+            f'<td><a href="{e(url)}" rel="noopener noreferrer">Shop website</a><br><span class="meta">checked {e(accessed)}</span></td></tr>'
+        )
+    cards = "".join(listing_card(page, l) for l in shops)
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">Corona · Northwest Riverside County, California</p>
+      <h1>Oven and range repair in Corona, CA</h1>
+      <p class="lede">If your oven or stovetop has stopped heating, start with safety, then rule out a power outage or a control setting. Corona homes can get electricity from either the City of Corona’s electric utility or Southern California Edison, so check your electric bill to know whom to call. Below are {len(shops)} directory shops, {len(based)} of them based in Corona, with the oven and range services, visit fees, and hours their websites publish.</p>
+      <p class="note">General information, not a diagnosis. Last checked: January 1, 2027 (checked {accessed}).</p>
+    </article>
+    {sponsor_banner_html(page, "riverside-county")}{registration_html(page, rc_metro)}
+    <article class="prose">
+      <h2>1. If you smell gas, leave first</h2>
+      <p>If you use SoCalGas and smell natural gas or suspect a leak, SoCalGas says to evacuate the area immediately and call 1-800-427-2200 from a safe location. Call 911 promptly from a safe location if the leak may endanger life or property. Do not light a flame, turn electrical appliances or lights on or off, or try to control the leak yourself. {a("socalgas", "Source: SoCalGas, Natural Gas Leaks")}.</p>
+
+      <h2>2. Check which Corona electric provider serves you</h2>
+      <ul>
+        <li><strong>City of Corona electric customers.</strong> The City established its electric utility in 2001 and serves residents and businesses within its electric service area. {a("cor_elec", "Source: City of Corona, Electric Service")}. For a service outage, the City lists (951) 736-2234 during working hours (Monday–Thursday, 7 a.m. to 6 p.m.). On weekends and after hours, call the same number and press 4. {a("cor_report", "Source: City of Corona, Report an Issue")}. You can also view the {a("cor_map", "City of Corona power outage map")}.</li>
+        <li><strong>Southern California Edison customers.</strong> If your electric bill comes from SCE, check {a("sce_out", "SCE’s outage status page")} with your service address or meter number. SCE lists 1-800-611-1911 for assistance. The SCE page also lists current and possible Public Safety Power Shutoffs.</li>
+        <li><strong>Clock works, but the burners do not heat?</strong> GE Appliances says its electric ranges need 240/208 volts. With partial voltage, the clock may work but the burners will not heat properly. Check your circuit breakers or fuses; GE’s instructions say to turn the breakers off and then back on. If the problem remains, contact an installer or electrician as needed. {a("ge_power", "Source: GE Appliances, Check Power Supply")}.</li>
+      </ul>
+
+      <h2>3. Quick checks before you book a technician</h2>
+      <ul>
+        <li><strong>Burners heat, but the electric oven does not?</strong> GE Appliances suggests checking that the oven is set to Bake or Broil, that any mechanical self-clean door latch is unlocked, and that oven knobs removed for cleaning were put back in the right places. GE also describes inspecting the lower bake element for cracks or breaks, with the range switched off and disconnected from power. {a("ge_noheat", "Source: GE Appliances, Oven Doesn’t Heat But Burners Do Heat")}.</li>
+        <li><strong>Starting the year with a self-clean cycle?</strong> GE Appliances says to remove probes, foil, silicone mats, stored pans, and other items before starting, and to follow its guidance on removing oven racks. On GE double ovens, you cannot bake in one oven while the other self-cleans. After the cycle, the lock or clean light may stay on for 30 to 90 minutes while the oven cools. {a("ge_selfclean", "Source: GE Appliances, Tips for Self Clean")}. Check your own model’s manual, since instructions vary.</li>
+        <li><strong>Need help identifying a repair?</strong> Tru-Way Appliance Parts &amp; Service on Pomona Road in Corona says it sells appliance parts and gives free advice to do-it-yourselfers. See our guides to <a href="{e(href(page, DIY_BAKEIGNITER_PATH))}">replacing a gas oven bake igniter</a> and <a href="{e(href(page, DIY_BAKEELEMENT_PATH))}">troubleshooting an electric oven that won’t heat</a>. Leave gas-line, gas-valve, and high-voltage wiring repairs to a qualified technician.</li>
+      </ul>
+
+      <h2>4. Shops that list oven and range repair and name Corona ({len(shops)})</h2>
+      <p>Every shop below is in our directory and lists oven, stove, or range repair and service in Corona on its own website (checked {accessed}). Fees and hours can change, so confirm when you call. Corona-based shops are listed first, followed by other regional shops. Not ranked.</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Shop</th><th scope="col">Phone</th><th scope="col">What its site says</th><th scope="col">Published visit fee</th><th scope="col">Hours</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+      <p class="note">Left off this list: Appliance Solutions (Corona), whose public listing advertises in-home appliance repair and dryer vent cleaning but does not specifically name ovens or ranges (checked {accessed}).</p>
+    </article>
+    <section class="section">
+      <div class="grid grid-2">{cards}</div>
+    </section>
+    <article class="prose">
+      <h2>5. Before you book</h2>
+      <ul>
+        <li><strong>Tell the shop whether it is gas or electric.</strong> AV Appliance Repair publishes different service-call prices: $65 for a gas range, stove, or cooktop and $85 for an electric range or oven. NaSh Appliance Group lists a $79 diagnostic fee, waived with repair. Ask any shop what you owe if you decide not to go ahead with the repair. Compare more on our <a href="{e(href(page, FEES_PATH))}">Riverside County service-call fees</a> page.</li>
+        <li><strong>Have the details ready.</strong> Give the shop your ZIP code, the appliance type (freestanding range, wall oven, or cooktop), brand, model number, and a description of the problem. MMO Appliance Repair asks customers to call or text with their city and ZIP code to confirm its service-call rate.</li>
+        <li><strong>Confirm weekend availability.</strong> Published Saturday hours vary: NaSh, MMO, and MG Service list Saturday hours, AV is closed on weekends, and Tru-Way lists Saturday hours only in summer. Confirm an actual appointment by phone.</li>
+        <li><strong>Get a written estimate and check BHGS registration.</strong> The BHGS consumer guide says California service dealers must give you a written estimate, including the total price, before repairs. {a("bhgs", "Source: BHGS consumer guide")}. Ask for the shop’s BHGS registration number and <a href="{e(href(page, BHGS_GUIDE_PATH))}">look it up</a>.</li>
+      </ul>
+
+      <h2>6. Replacing the stove instead?</h2>
+      <p>If you are comparing a repair with a new stove, the City of Corona’s residential rebate table lists up to $200 for an induction stove, limited to one every five years. The item must be listed on ENERGY STAR, and you must be a City of Corona electric utility customer (you do not receive an electric bill from Southern California Edison). The City asks you to buy the product first, then apply online with a copy of the receipt and a photo of the installed item. Confirm eligibility with the City before buying (checked {accessed}). {a("cor_elec", "Source: City of Corona, Electric Service and residential rebates")}.</p>
+      <p>For a broader comparison, see our {link("/guides/repair-vs-replace/", "repair or replace?")} guide, and read our tips for <a href="{e(href(page, LEADMILL_PATH))}">spotting a lead-generation site</a> before calling an unfamiliar number.</p>
+      <p>More options: the {link("/riverside-county/corona/", "Corona directory page")}, {link(CORONA_FRIDGE_PATH, "refrigerator repair in Corona")}, {link(CORONA_LAUNDRY_PATH, "washer and dryer repair in Corona")}, oven and range repair in {link(TEMECULA_OVEN_PATH, "Temecula")} and {link(MURRIETA_OVEN_PATH, "Murrieta")}, {link("/riverside-county/riverside/", "appliance repair in nearby Riverside")}, and the {link("/riverside-county/oven-range-repair/", "county-wide oven and range repair list")}.</p>
+      <p class="note">Run a Corona-area shop that repairs ovens and ranges and is not here? Use the {link("/get-listed/", "get listed / corrections page")} or email contact@indieappliancerepair.com.</p>
+    </article>
+    {aff_box(page, "parts-common")}
+    <article class="prose">
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          {"".join(f'<li>{a(k)} (checked {accessed})</li>' for k in src)}
+          {"".join(f'<li><a href="{e(checked[l["slug"]][3])}" rel="noopener noreferrer">{e(l["name"])} — oven and range services, fees, and hours</a> (checked {accessed})</li>' for l in shops)}
+          <li><a href="https://avappliancerepair.com/" rel="noopener noreferrer">AV Appliance Repair — oven and range services and hours</a> (checked {accessed})</li>
+          <li><a href="https://avappliancerepair.com/about-us/" rel="noopener noreferrer">AV Appliance Repair — Corona location and weekend hours</a> (checked {accessed})</li>
+          <li><a href="https://avappliancerepair.com/appliance-repair-specials/" rel="noopener noreferrer">AV Appliance Repair — senior and military discounts</a> (checked {accessed})</li>
+          <li><a href="https://jimappliances.com/corona-ca/" rel="noopener noreferrer">J.I.M. Appliance Repair — Corona address and appliance service warranty</a> (checked {accessed})</li>
+          <li><a href="https://www.tru-wayappliance.com/" rel="noopener noreferrer">Tru-Way Appliance Parts &amp; Service — history and parts store</a> (checked {accessed})</li>
+          <li><a href="https://mmoappliancerepair.com/" rel="noopener noreferrer">MMO Appliance Repair — oven services, fee waiver, and hours</a> (checked {accessed})</li>
+        </ul>
+      </section>
+    </article>
+    """
+    desc = fit_seo(
+        f"Oven or range not heating in Corona, CA? Compare {len(shops)} repair shops, published fees and hours. City of Corona vs. SCE outages and stove rebates.",
+        155,
+    )
+    schema = ld_json({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Oven and range repair shops that serve Corona, CA",
+        "numberOfItems": len(shops),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l["name"], "url": absolute_url(listing_url(l))}
+            for i, l in enumerate(shops)
+        ],
+    })
+    faqs = [
+        ("Who do I call about a power outage in Corona, CA?",
+         "City of Corona electric customers can call Corona Utilities at (951) 736-2234; on weekends and after hours, press 4. Southern California Edison customers can check SCE’s outage status page or call 1-800-611-1911."),
+        ("What does an oven or range service call cost in Corona?",
+         "Checked 2027-01-01: AV Appliance Repair listed $65 for a gas range, stove, or cooktop service call and $85 for an electric range or oven, waived if a repair is performed with your consent. NaSh Appliance Group listed a $79 diagnostic fee, waived with repair. Confirm when you call."),
+        ("Does Corona offer a rebate for a new induction stove?",
+         "Checked 2027-01-01: the City of Corona listed a residential rebate of up to $200 for an ENERGY STAR induction stove, once every five years, for City of Corona electric utility customers only."),
+    ]
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+            for q, ans in faqs
+        ],
+    })
+    crumbs = [("/", "Home"), ("/riverside-county/", "Riverside County"), ("/riverside-county/corona/", "Corona"), (CORONA_OVEN_PATH, "Oven and range repair")]
+    write_page(page, layout(page, "Oven & Range Repair in Corona, CA: Local Shops & Fees",
+                            desc, body, "riverside-county", crumbs, extra_head=schema + faq))
 
 
 SCOTTSDALE_LAUNDRY_PATH = "/phoenix/scottsdale/washer-dryer-repair/"
@@ -12503,6 +12735,7 @@ def main() -> None:
     page_menifee_laundry(); remember("riverside-county/menifee/washer-dryer-repair/index.html")
     page_murrieta_oven_range(); remember("riverside-county/murrieta/oven-range-repair/index.html")
     page_temecula_oven_range(); remember("riverside-county/temecula/oven-range-repair/index.html")
+    page_corona_oven_range(); remember("riverside-county/corona/oven-range-repair/index.html")
     page_lake_elsinore_fridge(); remember("riverside-county/lake-elsinore/refrigerator-repair/index.html")
     page_rc_dryer_vent(); remember("riverside-county/dryer-vent-cleaning/index.html")
     page_mesa_fridge(); remember("phoenix/mesa/refrigerator-repair/index.html")
