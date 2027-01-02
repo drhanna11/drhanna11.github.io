@@ -11677,7 +11677,7 @@ def page_diy_dishwasher() -> None:
       <h3>How much does a dishwasher drain pump cost?</h3>
       <p>It depends on the model. We saw one OEM pump listed at $62.60 on PartSelect on December 6, 2026. Compare the repair cost against the age of the machine. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
 
-      {diy_related_html(page, "dishwasher-not-draining", ["dryer-not-heating", "washer-not-draining"])}
+      {diy_related_html(page, "dishwasher-not-draining", ["dryer-not-heating", "washer-not-draining", "whirlpool-dishwasher-water-inlet-valve-replacement"])}
 
       <h2>Sources</h2>
       <ul>
@@ -11822,7 +11822,7 @@ def page_diy_washer() -> None:
       <h3>Is it worth replacing a washer drain pump?</h3>
       <p>It can be. We saw one OEM pump listed at $109.42 on PartSelect on December 6, 2026, and prices vary by model. Compare the cost of the part and your time against the age of the washer. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
 
-      {diy_related_html(page, "washer-not-draining", ["dryer-not-heating", "dishwasher-not-draining"])}
+      {diy_related_html(page, "washer-not-draining", ["dryer-not-heating", "dishwasher-not-draining", "whirlpool-washer-lid-switch-replacement"])}
 
       <h2>Sources</h2>
       <ul>
@@ -12488,7 +12488,7 @@ def page_diy_dryer_drum() -> None:
       <h3>Is it worth repairing an old dryer?</h3>
       <p>A $15 belt and a $16 pulley are cheap compared with a new dryer. If the repair needs several parts or the dryer is very old, compare the cost with a replacement. See our <a href="{e(href(page, "/guides/repair-vs-replace/"))}">repair vs. replace guide</a>.</p>
 
-      {diy_related_html(page, "dryer-drum-not-turning", ["dryer-not-heating", "washer-not-draining"])}
+      {diy_related_html(page, "dryer-drum-not-turning", ["dryer-not-heating", "washer-not-draining", "whirlpool-dryer-door-switch-replacement"])}
 
       <h2>Sources</h2>
       <ul>
@@ -12699,6 +12699,519 @@ def write_cname() -> None:
     (ROOT / "CNAME").write_text(host + "\n", encoding="utf-8")
 
 
+
+# ---------------------------------------------------------------------------
+# Three model-specific DIY video guides (January 1, 2027).
+# ---------------------------------------------------------------------------
+DIY_LIDSWITCH_PATH = "/diy/whirlpool-washer-lid-switch-replacement/"
+DIY_DOORSWITCH_PATH = "/diy/whirlpool-dryer-door-switch-replacement/"
+DIY_INLETVALVE_PATH = "/diy/whirlpool-dishwasher-water-inlet-valve-replacement/"
+DIY_VIDEO_UPDATED = "2027-01-01"
+DIY_VIDEO_LABEL = "January 1, 2027"
+
+DIY_GUIDES.extend([
+    {"slug": "whirlpool-washer-lid-switch-replacement", "path": DIY_LIDSWITCH_PATH,
+     "title": "Whirlpool washer lid switch replacement",
+     "h1": "Whirlpool top-load washer won't spin or agitate: replace the lid switch (WP8318084)",
+     "blurb": "The washer fills, then stops, or it will not spin. On many Whirlpool, Kenmore and Maytag top-loaders the lid switch is the cause. Watch the replacement, then test and swap the switch.",
+     "meta": "Whirlpool, Kenmore and Maytag top-load washers · Easy to medium · about 15 to 60 minutes · Video"},
+    {"slug": "whirlpool-dryer-door-switch-replacement", "path": DIY_DOORSWITCH_PATH,
+     "title": "Whirlpool dryer door switch replacement",
+     "h1": "Whirlpool dryer won't start: test and replace the door switch (WP3406107)",
+     "blurb": "The dryer has power but will not start, or keeps running when you open the door. Check the door switch with a quick light test, then replace it.",
+     "meta": "Whirlpool, Kenmore and Maytag dryers · Easy · about 10 to 30 minutes · Video"},
+    {"slug": "whirlpool-dishwasher-water-inlet-valve-replacement", "path": DIY_INLETVALVE_PATH,
+     "title": "Whirlpool dishwasher water inlet valve replacement",
+     "h1": "Whirlpool dishwasher not filling: replace the water inlet valve (W10875007)",
+     "blurb": "The dishwasher runs but little or no water comes in. Check the supply valve and the overfill float first, then replace the water inlet valve if it has failed.",
+     "meta": "Whirlpool dishwashers · Medium · about 1 to 2 hours · Video"},
+])
+DIY_GUIDE_BY_SLUG = {g["slug"]: g for g in DIY_GUIDES}
+DIY_MEDIA.update({
+    "whirlpool-washer-lid-switch-replacement": ("/assets/media/laundry-washer-dryer.webp", "Residential washer and dryer laundry setup", False),
+    "whirlpool-dryer-door-switch-replacement": ("/assets/media/laundry-washer-dryer.webp", "Residential clothes dryer in a laundry room", False),
+    "whirlpool-dishwasher-water-inlet-valve-replacement": ("/assets/media/dishwasher-kitchen.webp", "Residential kitchen dishwasher", False),
+})
+
+
+def diy_video_html(video_id: str, title: str, caption: str) -> str:
+    return (
+        '<h2>Watch the repair</h2>'
+        f'<div class="diy-video"><iframe src="https://www.youtube-nocookie.com/embed/{e(video_id)}" '
+        f'title="{e(title)}" loading="lazy" width="560" height="315" '
+        'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+        f'<p class="note">{caption}</p>'
+    )
+
+
+def diy_write_video_guide(page, path, seo_title, h1, desc, body, steps, tools, supplies, faqs, howto_name, total_time, video):
+    howto = ld_json({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": howto_name,
+        "description": desc,
+        "totalTime": total_time,
+        "tool": [{"@type": "HowToTool", "name": n} for n in tools],
+        "supply": [{"@type": "HowToSupply", "name": n} for n in supplies],
+        "step": [{"@type": "HowToStep", "position": i + 1, "name": n, "text": t, "url": absolute_url(path) + "#step-" + str(i + 1)} for i, (n, t) in enumerate(steps)],
+    })
+    article = ld_json({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": h1,
+        "description": desc,
+        "datePublished": DIY_VIDEO_UPDATED,
+        "dateModified": DIY_VIDEO_UPDATED,
+        "mainEntityOfPage": absolute_url(path),
+        "author": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+        "publisher": {"@type": "Organization", "name": "Indie Appliance Repair", "url": absolute_url("/")},
+    })
+    faq = ld_json({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
+    })
+    vid = ld_json({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": video["name"],
+        "description": video["description"],
+        "thumbnailUrl": video["thumbnailUrl"],
+        "uploadDate": video["uploadDate"],
+        "duration": video["duration"],
+        "embedUrl": "https://www.youtube-nocookie.com/embed/" + video["id"],
+        "contentUrl": "https://www.youtube.com/watch?v=" + video["id"],
+        "publisher": {"@type": "Organization", "name": video["channel"]},
+    })
+    guide_meta = [g for g in DIY_GUIDES if g["path"] == path][0]
+    short = guide_meta["title"]
+    d_img, d_alt, d_contain = DIY_MEDIA.get(guide_meta["slug"], ("/assets/media/technician-multimeter.webp", short, False))
+    fig = media_figure_html(page, d_img, d_alt, eager=True, contain=d_contain, cls="guide-figure")
+    body = body.replace("</header>", "</header>\n    " + fig, 1) if "</header>" in body else fig + "\n" + body
+    crumbs = [("/", "Home"), (DIY_PATH, "DIY fixes"), (path, short)]
+    write_page(page, layout(page, seo_title, desc, body, "diy", crumbs, extra_head=article + howto + faq + vid))
+
+def page_diy_lid_switch() -> None:
+    page = "diy/whirlpool-washer-lid-switch-replacement/index.html"
+    src = {
+        "app": "https://www.appliancepartspros.com/whirlpool-switch-washer-lid-wp8318084-ap6012742.html",
+        "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-the-lid-switch-in-a-direct-drive-top-load-washer",
+        "video": "https://www.youtube.com/watch?v=Eky6mYK9bZ0",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    drain = href(page, DIY_WASHER_PATH)
+    video = diy_video_html(
+        "Eky6mYK9bZ0",
+        "How To Replace A Kenmore Washer Lid Switch WP8318084, by AppliancePartsPros",
+        'Video: ' + x("video", "How To Replace A Kenmore Washer Lid Switch WP8318084") + ' from AppliancePartsPros (about 2.5 minutes). '
+        'It shows lifting the console, removing the old lid switch, installing the new one and flipping the console back. '
+        'The video lists a putty knife and a 1/4-inch nut driver as the tools, and says the switch replaces older numbers 8318084, 1018522, ES8084, TJ90ES8084 and WP8318084VP on Kenmore, Sears, Whirlpool, Maytag, KitchenAid, Jenn-Air, Amana, Magic Chef, Admiral, Norge and Roper washers.',
+    )
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Washers · Video</p>
+      <h1>Whirlpool top-load washer won't spin or agitate: replace the lid switch (WP8318084)</h1>
+      <p class="lede">The washer fills with water and then stops. It will not agitate, or it agitates but will not spin. On many Whirlpool-built top-load washers, including Kenmore and Maytag models, a failed lid switch is a common cause. The lid switch is a safety switch: it tells the washer the lid is closed. This guide covers the Whirlpool WP8318084 lid switch, with a short replacement video, the checks to do first, and when to call a technician. If your washer drains poorly or leaves water in the tub, start with the <a href="{e(drain)}">washer not draining guide</a>.</p>
+      <p class="meta">Whirlpool, Kenmore and Maytag top-load washers · Easy to medium · about 15 to 60 minutes · Last updated {DIY_VIDEO_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the washer before you open the console or touch the switch.</strong> Sears PartsDirect starts its lid switch procedure the same way.</li>
+        <li><strong>Do not bypass the lid switch to keep using the washer.</strong> It is a safety device. Sears PartsDirect describes it as the switch that prevents the washer from going into spin mode when the lid is open. A bypass defeats that protection.</li>
+        <li>Wear work gloves. The edges under the top and console are sharp.</li>
+        <li>If the tub is full, the washer is heavy. Drain it before you slide it away from the wall.</li>
+      </ul>
+
+      {video}
+
+      <h2>Symptoms that point to the lid switch</h2>
+      <ul>
+        <li>The washer fills, then does not start, agitate or spin. {x("app", "AppliancePartsPros")} says a faulty lid switch is the likely cause when a washer won't start, agitate or spin, and lists "won't start", "timer will not advance" and "will not drain" as symptoms this part fixes.</li>
+        <li>The video's own description lists two symptoms: washer not draining, and washer not spinning.</li>
+        <li>Sears PartsDirect says that if the lid switch does not work, the washer won't spin even when the lid is closed.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Confirm the washer has power</strong> and the cycle is set to run. A washer with no power at all is not a lid switch problem.</li>
+        <li><strong>Check the lid itself.</strong> The switch is pressed by the lid. If the lid is warped, the hinges are loose, or the strike that presses the switch is broken, a new switch may not fix it. Look at how the lid meets the switch area.</li>
+        <li><strong>Find your full model number</strong> before you order. Lid switches are not all the same. Sears PartsDirect notes that some top-load washers use a lid switch/lock assembly instead, and gives separate instructions for those VMW (vertical modular washer) models. Match the part to your model number.</li>
+        <li><strong>See how your console opens.</strong> The video lifts the console. Some consoles are held by screws, and some by clips. Do not force it.</li>
+        <li><strong>Rule out a drain problem.</strong> If the tub stays full of water and the pump runs, the drain path may be blocked. See the <a href="{e(drain)}">washer not draining guide</a>.</li>
+      </ol>
+
+      <h2>Tools and parts</h2>
+      <p>The links below go to specific products, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves", "Protect your hands from sharp cabinet edges.")}</li>
+        <li>{amazon_product_html("putty-knife", "One of the two tools listed in the replacement video, used to release console clips on models that have them.")}</li>
+        <li>{amazon_product_html("nut-driver", 'The video lists a 1/4-inch nut driver.')}</li>
+        <li>{amazon_product_html("screwdriver-set", "For console screws and the ground-wire screw, depending on the model.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights the area under the console while both hands are busy.")}</li>
+        <li>{amazon_part_html("lid-switch", "Whirlpool listing for the 8318084 lid switch. AppliancePartsPros says WP8318084 replaces 8318084. Confirm the fit against your full model number, or", "WP8318084 washer lid switch", "search Amazon for a WP8318084 washer lid switch.")}</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <h3 id="step-1">Step 1. Unplug the washer</h3>
+      <p>Unplug the power cord. Put on work gloves. If you need room behind the washer, drain the tub first and slide the washer forward without straining the hoses.</p>
+
+      <h3 id="step-2">Step 2. Open the control console</h3>
+      <p>The video opens by lifting up the console. On the direct-drive top-loaders Sears PartsDirect describes, you pull the plastic end caps off the sides of the control console, remove the screws at its base, then pull the console slightly forward and swing it up and over the back panel. Your model may use clips instead of screws. Support the console so it does not fall, and do not pull on the wires behind it.</p>
+
+      <h3 id="step-3">Step 3. Remove the old lid switch</h3>
+      <p>Find the lid switch and note how its wires connect. Take a photo before you disconnect anything. Unplug the wire harness. If your switch has a separate ground wire, note where it is screwed down. Release the switch from its mounting. The video shows the removal of the old lid switch at this stage. If the plastic housing is brittle, work gently so you do not break the mounting.</p>
+
+      <h3 id="step-4">Step 4. Install the new lid switch</h3>
+      <p>Set the new switch in the same position as the old one and secure it the same way. Reconnect the wire harness and the ground wire if there is one. The connector is shaped to fit one way. Compare with your photo before you close the console.</p>
+
+      <h3 id="step-5">Step 5. Close the console and test</h3>
+      <p>The video ends by flipping the console back over. Reinstall the console screws or clips and the end caps if you removed them. Plug the washer in. Close the lid and start a cycle. The washer should agitate and later spin with the lid closed. Open the lid during spin: the washer should stop spinning, because that is the safety job of the lid switch. If it still will not agitate or spin, or it spins with the lid open, unplug it and see the section below.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Washer lid switch (Whirlpool, Maytag, KitchenAid, Kenmore and other Whirlpool-built brands)</td><td>WP8318084 (replaces AP6012742, 8318084, 1018522, PS11745957, WP8318084VP)</td><td>AppliancePartsPros lists the genuine Whirlpool WP8318084 lid switch and says it is a safety switch. {x("app", "AppliancePartsPros listing")}</td></tr>
+        </tbody>
+      </table>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>A new lid switch does not fix it, or the washer still will not spin.</li>
+        <li>The washer spins while the lid is open. Stop using it until it is repaired.</li>
+        <li>You see burnt wires or a melted connector at the switch.</li>
+        <li>Your washer uses a lid lock assembly, or the console or cabinet does not open the way the guides describe.</li>
+        <li>The washer is under warranty or owned by your landlord.</li>
+      </ul>
+      {diy_hire_html(page, "washer", "Washer")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why does my washer fill but not spin?</h3>
+      <p>On many Whirlpool-built top-load washers, a failed lid switch is a common cause. AppliancePartsPros says a faulty lid switch is the likely cause when a washer won't start, agitate or spin. A drain problem can also leave a washer unable to spin, so check that too.</p>
+      <h3>Can I bypass the lid switch?</h3>
+      <p>We do not recommend it. The lid switch is a safety device that keeps the washer from spinning with the lid open. Replace a failed switch instead of bypassing it.</p>
+      <h3>Which part number do I need?</h3>
+      <p>This guide covers Whirlpool WP8318084, which AppliancePartsPros says replaces 8318084, 1018522, ES8084, TJ90ES8084 and WP8318084VP. Confirm the fit with your full model number, because some washers use a different lid switch or a lid lock.</p>
+
+      {diy_related_html(page, "whirlpool-washer-lid-switch-replacement", ["washer-not-draining", "whirlpool-dryer-door-switch-replacement", "dryer-drum-not-turning"])}
+    </article>
+    """
+    desc = fit_seo("Whirlpool top-load washer won't spin or agitate? Test and replace the WP8318084 lid switch. Video, safety steps, tools and when to call a pro.", 160)
+    steps = [
+        ("Unplug the washer", "Unplug the power cord and put on work gloves."),
+        ("Open the control console", "Lift the console as the video shows, removing end caps and screws or releasing clips, and support it."),
+        ("Remove the old lid switch", "Photograph the wiring, unplug the harness, release any ground wire, and remove the old switch."),
+        ("Install the new lid switch", "Mount the new switch in the same position and reconnect the harness and ground wire."),
+        ("Close the console and test", "Reinstall the console, plug in the washer, and confirm it agitates and spins with the lid closed and stops when the lid is opened."),
+    ]
+    faqs = [
+        ("Why does my washer fill but not spin?", "On many Whirlpool-built top-load washers, a failed lid switch is a common cause. AppliancePartsPros says a faulty lid switch is the likely cause when a washer won't start, agitate or spin. A drain problem can also leave a washer unable to spin."),
+        ("Can I bypass the lid switch?", "We do not recommend it. The lid switch is a safety device that keeps the washer from spinning with the lid open. Replace a failed switch instead of bypassing it."),
+        ("Which part number do I need?", "This guide covers Whirlpool WP8318084, which AppliancePartsPros says replaces 8318084, 1018522, ES8084, TJ90ES8084 and WP8318084VP. Confirm the fit with your full model number."),
+    ]
+    diy_write_video_guide(
+        page, DIY_LIDSWITCH_PATH,
+        "Whirlpool Washer Lid Switch WP8318084: Washer Won't Spin",
+        "Whirlpool top-load washer won't spin or agitate: replace the lid switch (WP8318084)",
+        desc, body, steps,
+        ["Work gloves", "Putty knife", "1/4-inch nut driver", "Screwdriver", "Headlamp"],
+        ["Washer lid switch WP8318084"],
+        faqs, "How to replace a Whirlpool WP8318084 washer lid switch", "PT1H",
+        {"id": "Eky6mYK9bZ0", "name": "How To Replace A Kenmore Washer Lid Switch WP8318084",
+         "description": "AppliancePartsPros video showing how to replace a Kenmore washer lid switch WP8318084, including lifting the console, removing the old switch and installing the new one.",
+         "thumbnailUrl": "https://i.ytimg.com/vi/Eky6mYK9bZ0/hqdefault.jpg",
+         "uploadDate": "2024-04-27T06:00:13-07:00", "duration": "PT2M29S", "channel": "AppliancePartsPros"},
+    )
+
+def page_diy_door_switch() -> None:
+    page = "diy/whirlpool-dryer-door-switch-replacement/index.html"
+    src = {
+        "app": "https://www.appliancepartspros.com/whirlpool-door-sw-spdt-wp3406107-ap6008561.html",
+        "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-dryer-door-switch",
+        "ifixit": "https://www.ifixit.com/Guide/Whirlpool+Dryer+Door+Switch+Testing+and+Replacement/161933",
+        "video": "https://www.youtube.com/watch?v=9_q-iAfEOjk",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    heat = href(page, DIY_DRYER_PATH)
+    drum = href(page, DIY_DRYERDRUM_PATH)
+    video = diy_video_html(
+        "9_q-iAfEOjk",
+        "How To Replace A Whirlpool Dryer Door Switch WP3406107, by AppliancePartsPros",
+        'Video: ' + x("video", "How To Replace A Whirlpool Dryer Door Switch WP3406107") + ' from AppliancePartsPros (about 2.5 minutes). '
+        'It shows removal of the switch and installation of the new switch. The video lists a 1/4-inch nut driver and a Phillips screwdriver as the tools, '
+        'and lists two symptoms: dryer won\'t start, and dryer won\'t dry clothes.',
+    )
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Dryers · Video</p>
+      <h1>Whirlpool dryer won't start: test and replace the door switch (WP3406107)</h1>
+      <p class="lede">You press Start and nothing happens, even though the dryer has power. Or the dryer keeps running when you open the door. On many Whirlpool, Kenmore and Maytag dryers, the door switch is a common cause. It tells the dryer whether the door is closed. This guide covers the Whirlpool WP3406107 door switch, with a short replacement video, a quick check you can do without tools, and when to call a technician. If the dryer runs but does not heat, see the <a href="{e(heat)}">dryer not heating guide</a>. If the motor runs but the drum does not turn, see the <a href="{e(drum)}">dryer drum not turning guide</a>.</p>
+      <p class="meta">Whirlpool, Kenmore and Maytag dryers · Easy · about 10 to 30 minutes · Last updated {DIY_VIDEO_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Unplug the dryer before you open any panel.</strong> {x("sears", "Sears PartsDirect")} also says to shut off the gas if it is a gas dryer.</li>
+        <li><strong>Gas dryers: do not disturb the gas line.</strong> If you smell gas, leave the home and call your gas utility or 911 from outside.</li>
+        <li>Wear work gloves. Sheet metal edges inside the dryer are sharp.</li>
+        <li>A door switch that lets the dryer run with the door open is a safety problem. Do not keep using the dryer that way.</li>
+      </ul>
+
+      {video}
+
+      <h2>Symptoms that point to the door switch</h2>
+      <ul>
+        <li>The dryer won't start. Sears PartsDirect says that if the door switch fails, the dryer won't start when the door is closed. {x("ifixit", "iFixit")} says the door switch can be the cause when a dryer won't start.</li>
+        <li>The dryer does not stop when you open the door. {x("app", "AppliancePartsPros")} describes the part this way: "Dryer won't stop spinning when door opens or won't start at all?"</li>
+        <li>The video description lists "dryer won't start" and "dryer won't dry clothes".</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Check the power.</strong> Make sure the cord is plugged in and the breaker is on. An electric dryer uses a double breaker. If the dryer has no lights or display at all, check power before you blame the switch.</li>
+        <li><strong>Close the door firmly</strong> and press Start. Make sure the door is fully closed and the latch catches.</li>
+        <li><strong>Try the drum-light test.</strong> Sears PartsDirect says: open the dryer door and press the door switch lever. If the dryer drum light stays on, the door switch is faulty.</li>
+        <li><strong>Optional continuity test, with the dryer unplugged.</strong> iFixit describes testing the switch with a multimeter on the two outermost sockets of the switch connector. With the button not pushed, and with the button pushed, the reading should change. If the reading is wrong, especially with the button pressed, iFixit says to replace the switch. Only do this with the dryer unplugged.</li>
+        <li><strong>Find your full model number</strong> and confirm the door switch part for it. This guide uses WP3406107 as the example.</li>
+      </ol>
+
+      <h2>Tools and parts</h2>
+      <p>The links below go to specific products, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves", "Protect your hands from sharp cabinet edges.")}</li>
+        <li>{amazon_product_html("nut-driver", "The video lists a 1/4-inch nut driver.")}</li>
+        <li>{amazon_product_html("screwdriver-set", "The video lists a Phillips screwdriver. Sears PartsDirect uses a Phillips screwdriver for the lint screen housing screws and a slot screwdriver to release the harness tab.")}</li>
+        <li>{amazon_product_html("putty-knife", "Sears PartsDirect uses a putty knife to release the clips that lock the top panel.")}</li>
+        <li>{amazon_product_html("multimeter", "For the optional continuity test, with the dryer unplugged.")}</li>
+        <li>{amazon_part_html("dryer-door-switch", "Genuine Whirlpool WP3406107 dryer door switch. Confirm the fit against your full model number, or", "WP3406107 dryer door switch", "search Amazon for a WP3406107 dryer door switch.")}</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <p>These steps follow the Sears PartsDirect guide for Kenmore, Whirlpool, Maytag, Amana, Roper, Crosley and Estate dryers with the lint screen housing in the top panel. Your model may differ.</p>
+      <h3 id="step-1">Step 1. Unplug the dryer</h3>
+      <p>Unplug the dryer. If it is a gas dryer, shut off the gas. Put on work gloves.</p>
+
+      <h3 id="step-2">Step 2. Open the top panel</h3>
+      <p>Pull the lint screen out of its housing in the top panel. Use a Phillips screwdriver to remove the 2 screws that secure the lint screen housing to the top panel. Push a putty knife under the lid near the left and right edges of the front to release the clips, then lift the top and prop it securely against the wall (Sears PartsDirect).</p>
+
+      <h3 id="step-3">Step 3. Disconnect and remove the door switch</h3>
+      <p>Use a slot screwdriver to release the locking tab on the door switch wire harness plug, and disconnect the harness. Remove the mounting screws from the existing door switch and pull the switch out (Sears PartsDirect). The video shows removal of the switch at this stage.</p>
+
+      <h3 id="step-4">Step 4. Install the new door switch</h3>
+      <p>Insert the new door switch and secure it with the mounting screws. Plug the wire harness into the new switch and make sure the locking tab engages (Sears PartsDirect).</p>
+
+      <h3 id="step-5">Step 5. Close the dryer and test</h3>
+      <p>Lower the top panel and snap it into place. Reinstall the lint screen housing screws and the lint screen. Plug the dryer in, and turn the gas back on if it is a gas dryer (Sears PartsDirect). Close the door and start the dryer. Then open the door: the dryer should stop. Repeat the drum-light test. If the dryer still will not start, unplug it and see below.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Dryer door switch (Whirlpool, Maytag, KitchenAid, Kenmore and other Whirlpool-built brands)</td><td>WP3406107 (replaces AP6008561, WPW10569603, 3406107, W10569603, 3405100, 3405101, 3406100, 3406101, 528948, PS11741701, WP3406107VP)</td><td>AppliancePartsPros lists the genuine Whirlpool WP3406107 door switch and says a failed door switch can leave a dryer unable to start, or unable to stop when the door opens. {x("app", "AppliancePartsPros listing")}</td></tr>
+        </tbody>
+      </table>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>A new door switch does not fix it, and the dryer still will not start.</li>
+        <li>The dryer keeps running with the door open.</li>
+        <li>You see scorched wiring, or you smell burning.</li>
+        <li>The dryer is a gas dryer and you are not comfortable working around the gas connection.</li>
+        <li>The top panel does not open the way the guide describes.</li>
+        <li>The dryer is under warranty or owned by your landlord.</li>
+      </ul>
+      {diy_hire_html(page, "dryer", "Dryer")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why won't my dryer start?</h3>
+      <p>Check power first. If the dryer has power and the door is closed, a failed door switch is one common cause. Sears PartsDirect says that if the door switch fails, the dryer won't start when the door is closed.</p>
+      <h3>How do I test a dryer door switch?</h3>
+      <p>Sears PartsDirect suggests opening the dryer door and pressing the door switch lever. If the drum light stays on, the door switch is faulty. With the dryer unplugged, a multimeter continuity test can also check the switch.</p>
+      <h3>Which door switch fits my Whirlpool dryer?</h3>
+      <p>This guide uses WP3406107 as the example. AppliancePartsPros says WP3406107 replaces several older numbers, including 3406107, 3405100 and 3405101. Confirm the fit with your full model number.</p>
+
+      {diy_related_html(page, "whirlpool-dryer-door-switch-replacement", ["dryer-not-heating", "dryer-drum-not-turning", "whirlpool-washer-lid-switch-replacement"])}
+    </article>
+    """
+    desc = fit_seo("Whirlpool dryer won't start? Test the door switch with the drum-light check and replace WP3406107. Video, safety steps, tools and when to call a pro.", 160)
+    steps = [
+        ("Unplug the dryer", "Unplug the dryer, and shut off the gas if it is a gas dryer."),
+        ("Open the top panel", "Remove the lint screen and the lint screen housing screws, release the top panel clips with a putty knife, and lift the top."),
+        ("Disconnect and remove the door switch", "Release the harness locking tab, disconnect the harness, remove the mounting screws and pull the switch out."),
+        ("Install the new door switch", "Secure the new switch with its mounting screws and reconnect the harness until the locking tab engages."),
+        ("Close the dryer and test", "Close the top, reinstall the housing screws and lint screen, restore power and gas, and confirm the dryer starts and stops when the door opens."),
+    ]
+    faqs = [
+        ("Why won't my dryer start?", "Check power first. If the dryer has power and the door is closed, a failed door switch is one common cause. Sears PartsDirect says that if the door switch fails, the dryer won't start when the door is closed."),
+        ("How do I test a dryer door switch?", "Sears PartsDirect suggests opening the dryer door and pressing the door switch lever. If the drum light stays on, the door switch is faulty. With the dryer unplugged, a multimeter continuity test can also check the switch."),
+        ("Which door switch fits my Whirlpool dryer?", "This guide uses WP3406107 as the example. AppliancePartsPros says WP3406107 replaces several older numbers, including 3406107, 3405100 and 3405101. Confirm the fit with your full model number."),
+    ]
+    diy_write_video_guide(
+        page, DIY_DOORSWITCH_PATH,
+        "Whirlpool Dryer Door Switch WP3406107: Dryer Won't Start",
+        "Whirlpool dryer won't start: test and replace the door switch (WP3406107)",
+        desc, body, steps,
+        ["Work gloves", "1/4-inch nut driver", "Phillips and slot screwdrivers", "Putty knife", "Multimeter"],
+        ["Dryer door switch WP3406107"],
+        faqs, "How to test and replace a Whirlpool WP3406107 dryer door switch", "PT30M",
+        {"id": "9_q-iAfEOjk", "name": "How To Replace A Whirlpool Dryer Door Switch WP3406107",
+         "description": "AppliancePartsPros video showing how to replace a Whirlpool dryer door switch WP3406107, including removal of the old switch and installation of the new switch.",
+         "thumbnailUrl": "https://i.ytimg.com/vi/9_q-iAfEOjk/hqdefault.jpg",
+         "uploadDate": "2024-05-19T12:00:05-07:00", "duration": "PT2M25S", "channel": "AppliancePartsPros"},
+    )
+
+def page_diy_inlet_valve() -> None:
+    page = "diy/whirlpool-dishwasher-water-inlet-valve-replacement/index.html"
+    src = {
+        "nofill": "https://www.searspartsdirect.com/diy/symptom/how-to-replace-a-dishwasher-heating-element-repair/1234583/dishwasher-won-t-fill/dish001",
+        "sears": "https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-a-dishwasher-water-inlet-valve",
+        "video": "https://www.youtube.com/watch?v=fEnjDquBk8g",
+    }
+
+    def x(key, label):
+        return diy_x(src[key], label)
+
+    drain = href(page, DIY_DISHWASHER_PATH)
+    video = diy_video_html(
+        "fEnjDquBk8g",
+        "Whirlpool Dishwasher Water Inlet Valve Replacement W10875007, by RepairClinic.com",
+        'Video: ' + x("video", "Whirlpool Dishwasher Water Inlet Valve Replacement W10875007") + ' from RepairClinic.com (about 4.5 minutes). '
+        'RepairClinic says the video shows the water inlet valve replacement on a Whirlpool dishwasher, model WDF550SAFS, and that the most common reason for replacing the valve is a dishwasher that is not filling properly. '
+        'The video lists a Phillips head screwdriver as the tool used. Your model may be put together differently, so compare it with the steps below.',
+    )
+    body = f"""
+    <article class="prose hero">
+      <p class="kicker">DIY guide · Dishwashers · Video</p>
+      <h1>Whirlpool dishwasher not filling: replace the water inlet valve (W10875007)</h1>
+      <p class="lede">The dishwasher runs, but little or no water comes into the tub. Sometimes the cause is simple: a closed supply valve or a stuck float. If those are fine, the water inlet valve may have failed. This guide covers the Whirlpool W10875007 water inlet valve, with a replacement video, the free checks to do first, and when to call a technician. If your dishwasher fills but will not drain, see the <a href="{e(drain)}">dishwasher not draining guide</a>.</p>
+      <p class="meta">Whirlpool dishwashers · Medium · about 1 to 2 hours · Last updated {DIY_VIDEO_LABEL}</p>
+
+      <h2>Safety first</h2>
+      <ul>
+        <li><strong>Shut off the power and the water before you open the dishwasher.</strong> {x("sears", "Sears PartsDirect")} says to unplug the dishwasher or shut off its circuit breaker, confirm the control panel does not light up, and close the water supply valve under the sink or in the basement.</li>
+        <li>Put a towel under the inlet valve before you disconnect the water line, and wipe up spilled water.</li>
+        <li>Wear work gloves. The edges of the door and toe panels are sharp.</li>
+        <li>If you see water on the floor or a wet cabinet under the sink, keep the power and water off until you find the leak.</li>
+      </ul>
+
+      {video}
+
+      <h2>Symptoms that point to the water inlet valve</h2>
+      <ul>
+        <li>No water flows into the dishwasher, or the dishwasher does not fill adequately. Sears PartsDirect says that if the water inlet valve doesn't open at all, water can't flow in, and if it opens partially, the water level will be low. A noisy pump is one indication that the water level is low.</li>
+        <li>Water keeps filling the tub even when the dishwasher is off. Sears PartsDirect says that if the inlet valve won't close, water fills the tub even when the dishwasher is off.</li>
+        <li>RepairClinic says the most common reason for replacing this valve is a dishwasher that is not filling properly.</li>
+      </ul>
+
+      <h2>Pre-repair checklist (before you buy anything)</h2>
+      <ol>
+        <li><strong>Make sure the water supply valve is open.</strong> {x("nofill", "Sears PartsDirect")} says to first make sure the water supply cut-off valve is open.</li>
+        <li><strong>Check the overfill float.</strong> Sears PartsDirect says to check whether an object is preventing the overfill float from moving up and down freely. If the float is stuck in its highest position, the fill valve won't let water into the tub. Do this with the power off.</li>
+        <li><strong>Know the other causes.</strong> If those checks do not fix it, Sears PartsDirect says the overfill float switch or the water inlet valve may be broken, and a failed electronic control board or timer could also prevent filling.</li>
+        <li><strong>Make sure the door is latched</strong> and the cycle was started. A dishwasher that never starts is a different problem from one that runs without filling.</li>
+        <li><strong>Find your full model number</strong> and confirm the inlet valve for it. This guide uses W10875007, the part in the RepairClinic video for Whirlpool model WDF550SAFS. Inlet valves differ by model.</li>
+      </ol>
+
+      <h2>Tools and parts</h2>
+      <p>The links below go to specific products, so you can compare before buying.</p>
+      <ul class="diy-tools">
+        <li>{amazon_product_html("gloves", "Protect your hands from sharp panel edges.")}</li>
+        <li>{amazon_product_html("screwdriver-set", "The video lists a Phillips head screwdriver.")}</li>
+        <li>{amazon_product_html("torx-set", "Sears PartsDirect says the inner door panel is held by Torx screws.")}</li>
+        <li>{amazon_product_html("nut-driver", "Sears PartsDirect uses a nut driver on the bottom front access panel and toe panel screws.")}</li>
+        <li>{amazon_product_html("groove-pliers", "Sears PartsDirect uses channel-lock pliers to remove and reconnect the water supply line.")}</li>
+        <li>{amazon_product_html("thread-tape", "Sears PartsDirect lists plumber's tape (Teflon tape) for this repair.")}</li>
+        <li>{amazon_product_html("headlamp", "Lights the space behind the toe panel.")}</li>
+        <li>{amazon_part_html("dw-inlet-valve", "Third-party replacement listing labeled for Whirlpool dishwasher water inlet valve W10875007, not a Whirlpool-branded listing. Confirm the fit against your full model number, or", "W10875007 dishwasher water inlet valve", "search Amazon for a W10875007 dishwasher water inlet valve.")}</li>
+      </ul>
+
+      <h2>Step-by-step</h2>
+      <p>These steps follow the Sears PartsDirect water inlet valve guide. The video shows the same repair on Whirlpool model WDF550SAFS. Your model may differ.</p>
+      <h3 id="step-1">Step 1. Shut off power and water</h3>
+      <p>Unplug the dishwasher or shut off its circuit breaker. Press a control button to confirm the panel does not light up. Close the water supply valve for the dishwasher (Sears PartsDirect).</p>
+
+      <h3 id="step-2">Step 2. Remove the panels</h3>
+      <p>With the door open, remove the Torx screws from the inner door panel, supporting the outer door panel as you remove the last screws. Separate the outer door panel and control panel slightly, rest them down, and disconnect the user interface wire harness before pulling them off. Then use a nut driver to remove the screws holding the bottom front access panel and toe panel, and pull those panels off (Sears PartsDirect).</p>
+
+      <h3 id="step-3">Step 3. Disconnect the water supply line</h3>
+      <p>Place a towel under the water inlet valve. Remove the water supply line from the inlet valve with channel-lock pliers, and wipe up any spilled water (Sears PartsDirect).</p>
+
+      <h3 id="step-4">Step 4. Remove the old water inlet valve</h3>
+      <p>Remove the inlet valve mounting screw and pull the valve out of its bracket. Pull it slightly forward to reach the wire harness and the inlet tube. Release the locking tab and disconnect the wire harness. Release the clamp on the water inlet tube and pull the tube off the valve. Remove the valve (Sears PartsDirect). Take a photo first so you can match the connections.</p>
+
+      <h3 id="step-5">Step 5. Install the new water inlet valve</h3>
+      <p>Connect the water inlet tube to the new valve and secure it with the clamp. Place the valve in the bracket and secure it with the mounting screw. Reconnect the wire harness (Sears PartsDirect).</p>
+
+      <h3 id="step-6">Step 6. Reconnect the water, reassemble and test</h3>
+      <p>Reconnect the water supply line and tighten it with channel-lock pliers. Open the water supply and check that connection for leaks. Reinstall the toe panel and access panel, reconnect the user interface harness, and reinstall the outer door panel and control panel. Sears PartsDirect says to use the longer screws to secure the control panel. Restore power. Run a cycle and confirm the dishwasher fills and that there are no leaks under the sink or at the front of the dishwasher.</p>
+
+      <h2>Parts list</h2>
+      <p>Always confirm the part against your full model number. We list names and numbers as plain text, with no links to parts sellers.</p>
+      <table class="cost-table">
+        <thead><tr><th>Part</th><th>Example part number</th><th>What we saw</th></tr></thead>
+        <tbody>
+          <tr><td>Dishwasher water inlet valve (Whirlpool)</td><td>W10875007</td><td>RepairClinic's replacement video is titled for Whirlpool dishwasher water inlet valve W10875007 and was filmed on Whirlpool model WDF550SAFS. {x("video", "RepairClinic video")}</td></tr>
+        </tbody>
+      </table>
+
+      <h2>When to call a professional</h2>
+      <ul>
+        <li>The supply valve is open and the float moves freely, but a new inlet valve does not fix the fill problem.</li>
+        <li>Water keeps entering the dishwasher when it is off, and you cannot stop it except by closing the supply valve.</li>
+        <li>You find a leak, water damage, or scorched wiring.</li>
+        <li>The door panels or wiring do not come apart the way the guide describes.</li>
+        <li>The dishwasher is under warranty or owned by your landlord.</li>
+      </ul>
+      {diy_hire_html(page, "dishwasher", "Dishwasher")}
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my dishwasher not filling with water?</h3>
+      <p>Start with the water supply valve and the overfill float. Sears PartsDirect says a float stuck in its highest position keeps the fill valve from letting water in. If those are fine, the overfill float switch, the water inlet valve, the control board or the timer may be the cause.</p>
+      <h3>How do I know if the water inlet valve is bad?</h3>
+      <p>Sears PartsDirect says a valve that does not open leaves the dishwasher without water, a valve that opens partially leaves the water level low, and a valve that won't close lets water fill the tub even when the dishwasher is off.</p>
+      <h3>Which inlet valve fits my Whirlpool dishwasher?</h3>
+      <p>This guide uses W10875007, the part in RepairClinic's video for Whirlpool model WDF550SAFS. Inlet valves differ by model, so confirm the part with your full model number.</p>
+
+      {diy_related_html(page, "whirlpool-dishwasher-water-inlet-valve-replacement", ["dishwasher-not-draining", "whirlpool-washer-lid-switch-replacement", "whirlpool-dryer-door-switch-replacement"])}
+    </article>
+    """
+    desc = fit_seo("Whirlpool dishwasher not filling? Check the supply valve and float, then replace the W10875007 water inlet valve. Video, safety steps and tools.", 160)
+    steps = [
+        ("Shut off power and water", "Unplug the dishwasher or turn off its breaker, confirm the panel is dark, and close the water supply valve."),
+        ("Remove the panels", "Remove the outer door panel and control panel, disconnecting the user interface harness, then remove the access panel and toe panel."),
+        ("Disconnect the water supply line", "Put a towel under the valve and remove the supply line with channel-lock pliers."),
+        ("Remove the old water inlet valve", "Remove the mounting screw, disconnect the wire harness and inlet tube, and remove the valve."),
+        ("Install the new water inlet valve", "Connect the inlet tube and clamp, mount the valve in its bracket, and reconnect the wire harness."),
+        ("Reconnect the water, reassemble and test", "Reconnect the supply line, check for leaks, reinstall the panels, restore power, and run a cycle to confirm the dishwasher fills."),
+    ]
+    faqs = [
+        ("Why is my dishwasher not filling with water?", "Start with the water supply valve and the overfill float. Sears PartsDirect says a float stuck in its highest position keeps the fill valve from letting water in. If those are fine, the overfill float switch, the water inlet valve, the control board or the timer may be the cause."),
+        ("How do I know if the water inlet valve is bad?", "Sears PartsDirect says a valve that does not open leaves the dishwasher without water, a valve that opens partially leaves the water level low, and a valve that won't close lets water fill the tub even when the dishwasher is off."),
+        ("Which inlet valve fits my Whirlpool dishwasher?", "This guide uses W10875007, the part in RepairClinic's video for Whirlpool model WDF550SAFS. Inlet valves differ by model, so confirm the part with your full model number."),
+    ]
+    diy_write_video_guide(
+        page, DIY_INLETVALVE_PATH,
+        "Whirlpool Dishwasher Inlet Valve W10875007: Not Filling",
+        "Whirlpool dishwasher not filling: replace the water inlet valve (W10875007)",
+        desc, body, steps,
+        ["Work gloves", "Phillips screwdriver", "Torx screwdriver", "Nut driver", "Channel-lock pliers", "Headlamp"],
+        ["Dishwasher water inlet valve W10875007", "Plumber's tape"],
+        faqs, "How to replace a Whirlpool W10875007 dishwasher water inlet valve", "PT2H",
+        {"id": "fEnjDquBk8g", "name": "Whirlpool Dishwasher Water Inlet Valve Replacement W10875007",
+         "description": "RepairClinic.com video with step-by-step instructions for replacing the water inlet valve on a Whirlpool dishwasher, model WDF550SAFS.",
+         "thumbnailUrl": "https://i.ytimg.com/vi/fEnjDquBk8g/hqdefault.jpg",
+         "uploadDate": "2017-03-08T08:15:06-08:00", "duration": "PT4M39S", "channel": "RepairClinic.com"},
+    )
+
+
 def main() -> None:
     # Keep research/planning files; regenerate HTML output dirs as needed.
     page_home(); remember("index.html")
@@ -12767,6 +13280,9 @@ def main() -> None:
     page_diy_bake_igniter(); remember("diy/oven-bake-igniter-replacement/index.html")
     page_diy_dryer_drum(); remember("diy/dryer-drum-not-turning/index.html")
     page_diy_bake_element(); remember("diy/electric-oven-not-heating/index.html")
+    page_diy_lid_switch(); remember("diy/whirlpool-washer-lid-switch-replacement/index.html")
+    page_diy_door_switch(); remember("diy/whirlpool-dryer-door-switch-replacement/index.html")
+    page_diy_inlet_valve(); remember("diy/whirlpool-dishwasher-water-inlet-valve-replacement/index.html")
     page_404()
     write_robots_and_sitemap()
     write_cname()
